@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세모폰 손님 메뉴판</title>
+<style>
+/*
+VOICE: 카운터 태블릿에서 혼자 넘어가는 종이 메뉴판. 화면 장식 없이 시세표가 주인공.
+IDEA: 매장 디지털 액자 — 엑셀 원본 이미지를 한 장씩, 긴 표는 천천히 내려 보여 줌.
+PICTURE: 시세표·요금표·안내문 이미지 자체가 화면 전부.
+COLOUR and TYPE: 세모폰 디자인 시스템 주황 #F26B21 / 진주황 #C2410C / 피치 #FDEBDD, 작은 표시만 Noto Sans KR 계열.
+LAYOUT: 세로 태블릿 800x1280 전체 화면. 아래 가운데 진행 점, 오른쪽 위 기준 날짜, 왼쪽 아래 작은 전체화면 버튼.
+*/
+:root{--or:#F26B21;--or7:#C2410C;--peach:#FDEBDD;--ink:#1F1F1F;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);overflow:hidden}
+body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff}
+.slide{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s;background:#fff}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.slide img{display:block;margin:0 auto}
+.slide.fit{display:flex;align-items:center;justify-content:center;overflow:hidden;padding-bottom:40px}
+.slide.fit img{max-width:100%;max-height:100%;width:auto;height:auto}
+.slide.scroll img{width:100%;height:auto}
+.slide.scroll::after{content:"";display:block;height:60px}
+.err{padding:60px 24px;text-align:center;font-size:22px}
+#dots{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:5}
+#dots i{display:block;width:10px;height:10px;border-radius:50%;background:#CFCFCF}
+#dots i.on{background:var(--or);width:24px;border-radius:5px}
+#date{position:fixed;bottom:12px;right:8px;z-index:5;padding:4px 10px;border-radius:8px;background:var(--or7);color:#fff;font-size:15px;font-weight:700;display:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+#fs{position:fixed;left:8px;bottom:8px;z-index:5;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(0,0,0,.18);padding:0;cursor:pointer}
+#fs svg{display:block;margin:auto}
+#pause{position:fixed;right:8px;bottom:50px;z-index:5;padding:5px 10px;border-radius:8px;background:rgba(31,31,31,.78);color:#fff;font-size:14px;display:none}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="date"></div>
+<div id="dots"></div>
+<button id="fs" type="button" aria-label="전체화면"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8V2h6M14 2h6v6M20 14v6h-6M8 20H2v-6" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<div id="pause"></div>
+
+<script>
+{
+  /* 순서대로 반복. dated: 매입시세 장(기준 날짜 표시) */
+  var SLIDES = [
+    { src: 'img/iphone.webp', alt: '아이폰 매입시세', dated: true },
+    { src: 'img/samsung.webp', alt: '삼성·LG 매입시세', dated: true },
+    { src: 'img/gagaetong.webp', alt: '가개통·미개봉 매입시세', dated: true },
+    { src: 'img/restore.webp', alt: '데이터 복원 가격표' },
+    { src: 'img/mvno_prepaid.webp', alt: '알뜰폰 선불 요금제' },
+    { src: 'img/mvno_postpaid.webp', alt: '알뜰폰 후불 요금제' },
+    { src: 'img/guide1.webp', alt: '휴대폰 구입 안내' },
+    { src: 'img/guide2.webp', alt: '새 휴대폰 구입 안내' },
+    { src: 'img/guide3.webp', alt: '유심 이동 안내' }
+  ];
+  var SLIDE_MS = 15000;      /* 화면에 다 들어가는 장 */
+  var TOP_HOLD_MS = 3000;    /* 긴 장: 맨 위에서 머무는 시간 */
+  var END_HOLD_MS = 3000;    /* 긴 장: 맨 아래에서 머무는 시간 */
+  var SCROLL_PX_S = 28;      /* 자동 스크롤 속도 (CSS px/초) */
+  var PAUSE_MS = 30000;      /* 터치 후 멈춤 */
+  var FIT_SLACK = 1.06;      /* 화면보다 6%까지 길면 통째로 맞춤 */
+
+  var state = { date: '2026.12.02', v: '20261202' };
+  var stage = document.getElementById('stage');
+  var dotsEl = document.getElementById('dots');
+  var dateEl = document.getElementById('date');
+  var pauseEl = document.getElementById('pause');
+  var els = [];
+  var idx = 0;
+  var phase = '';          /* top | scroll | end | fit */
+  var phaseStart = 0;
+  var pausedUntil = 0;
+  var lastT = 0;
+  var scrollPos = 0;
+
+  function withV(src) { return src + '?v=' + encodeURIComponent(state.v); }
+
+  function build() {
+    for (var i = 0; i < SLIDES.length; i++) {
+      var d = document.createElement('div');
+      d.className = 'slide fit';
+      var img = document.createElement('img');
+      img.alt = SLIDES[i].alt;
+      img.decoding = 'async';
+      (function (img, src, d) {
+        var tried = false;
+        img.onload = function () { layout(d, img); };
+        img.onerror = function () {
+          if (!tried) { tried = true; img.src = src; return; }
+          var m = document.createElement('div');
+          m.className = 'err';
+          m.textContent = img.alt + ' 그림을 불러오지 못했어요.';
+          d.innerHTML = ''; d.appendChild(m);
+        };
+        img.src = withV(src);
+      })(img, SLIDES[i].src, d);
+      d.appendChild(img);
+      stage.appendChild(d);
+      els.push(d);
+      var dot = document.createElement('i');
+      dotsEl.appendChild(dot);
+    }
+  }
+
+  /* 폭에 맞췄을 때 화면보다 많이 길면 scroll 모드, 아니면 통째로 맞춤 */
+  function layout(d, img) {
+    if (!img.naturalWidth) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var hAtWidth = vw * img.naturalHeight / img.naturalWidth;
+    var scroll = hAtWidth > vh * FIT_SLACK;
+    d.className = 'slide ' + (scroll ? 'scroll' : 'fit') + (els[idx] === d ? ' on' : '');
+  }
+  function relayoutAll() {
+    for (var i = 0; i < els.length; i++) {
+      var img = els[i].querySelector('img');
+      if (img) layout(els[i], img);
+    }
+  }
+
+  function isScroll(d) { return d.className.indexOf('scroll') >= 0 && d.scrollHeight - d.clientHeight > 4; }
+
+  function show(i) {
+    var n = SLIDES.length;
+    idx = (i % n + n) % n;
+    for (var k = 0; k < els.length; k++) {
+      if (k === idx) els[k].classList.add('on'); else els[k].classList.remove('on');
+      dotsEl.children[k].className = k === idx ? 'on' : '';
+    }
+    var d = els[idx];
+    d.scrollTop = 0; scrollPos = 0;
+    if (SLIDES[idx].dated) { dateEl.textContent = state.date + ' 기준'; dateEl.style.display = 'block'; }
+    else dateEl.style.display = 'none';
+    phase = 'start'; phaseStart = now();
+  }
+
+  function now() { return Date.now(); }
+
+  function tick(t) {
+    var dt = lastT ? Math.min(100, t - lastT) : 16;
+    lastT = t;
+    var n = now();
+    var d = els[idx];
+    if (pausedUntil > n) {
+      var s = Math.ceil((pausedUntil - n) / 1000);
+      pauseEl.textContent = '멈춤 · ' + s + '초 뒤 자동 넘김';
+      pauseEl.style.display = 'block';
+    } else {
+      if (pausedUntil) {           /* 멈춤이 막 끝남: 이 장을 지금 위치에서 이어서 재생 */
+        pausedUntil = 0; pauseEl.style.display = 'none';
+        scrollPos = d.scrollTop;
+        if (isScroll(d)) { phase = 'scroll'; } else { phase = 'fit'; }
+        phaseStart = n;
+      }
+      if (phase === 'start') {
+        var im = d.querySelector('img');
+        if (!im || (im.complete && im.naturalWidth) || n - phaseStart > 8000) {
+          phase = isScroll(d) ? 'top' : 'fit'; phaseStart = n;
+        }
+      }
+      if (phase === 'fit') {
+        if (isScroll(d) && d.scrollTop < 1) { phase = 'top'; phaseStart = n; }
+        else if (n - phaseStart >= SLIDE_MS) show(idx + 1);
+      } else if (phase === 'top') {
+        if (n - phaseStart >= TOP_HOLD_MS) { phase = 'scroll'; phaseStart = n; scrollPos = d.scrollTop; }
+      } else if (phase === 'scroll') {
+        var max = d.scrollHeight - d.clientHeight;
+        scrollPos = Math.min(max, scrollPos + SCROLL_PX_S * dt / 1000);
+        d.scrollTop = scrollPos;
+        if (scrollPos >= max - 0.5) { phase = 'end'; phaseStart = n; }
+      } else if (phase === 'end') {
+        if (n - phaseStart >= END_HOLD_MS) show(idx + 1);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    pausedUntil = now() + PAUSE_MS;
+  }
+
+  /* 터치: 멈춤 + 좌우 스와이프로 넘김 */
+  var sx = 0, sy = 0, st = 0, multi = false;
+  document.addEventListener('touchstart', function (e) {
+    pause();
+    multi = e.touches.length > 1;
+    if (!multi) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = now(); }
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) multi = true; pause(); }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    pause();
+    if (multi || !e.changedTouches.length) return;
+    var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+    if (zoomed) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && now() - st < 1000) {
+      show(idx + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+  /* 마우스·휠도 멈춤으로 취급 */
+  ['mousedown', 'wheel'].forEach(function (ev) { document.addEventListener(ev, pause, { passive: true }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { pause(); show(idx + 1); }
+    if (e.key === 'ArrowLeft') { pause(); show(idx - 1); }
+  });
+
+  /* 전체화면 (막힌 환경이면 조용히 무시) */
+  document.getElementById('fs').addEventListener('click', function (e) {
+    e.stopPropagation();
+    pausedUntil = 0; pauseEl.style.display = 'none';
+    var d = document.documentElement;
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        var x = document.exitFullscreen || document.webkitExitFullscreen;
+        if (x) { var r = x.call(document); if (r && r.catch) r.catch(function () {}); }
+        return;
+      }
+      var f = d.requestFullscreen || d.webkitRequestFullscreen || d.mozRequestFullScreen;
+      if (f) { var p = f.call(d); if (p && p.catch) p.catch(function () {}); }
+    } catch (err) {}
+  });
+  document.getElementById('fs').addEventListener('touchend', function (e) { e.stopPropagation(); }, { passive: true });
+
+  window.addEventListener('resize', relayoutAll);
+
+  build();
+  show(0);
+  requestAnimationFrame(tick);
+
+  /* 날짜·버전 (data.json) — 매일 시세 갱신 때 이 파일과 img/iphone·samsung·gagaetong.webp만 교체 */
+  try {
+    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        if (typeof d.date === 'string') state.date = d.date;
+        if (SLIDES[idx].dated) dateEl.textContent = state.date + ' 기준';
+        if (d.v && String(d.v) !== state.v) {
+          state.v = String(d.v);
+          for (var i = 0; i < els.length; i++) {
+            var img = els[i].querySelector('img');
+            if (img) img.src = withV(SLIDES[i].src);
+          }
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+}
+</script>
+</body>
+</html>

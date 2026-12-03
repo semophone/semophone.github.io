@@ -46,6 +46,7 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
 {
   /* 순서대로 반복. dated: 매입시세 장(기준 날짜 표시) */
   var SLIDES = [
+    { src: 'img/summary.webp', alt: '고객용 매입가격표', dated: true },
     { src: 'img/iphone.webp', alt: '아이폰 매입시세', dated: true },
     { src: 'img/samsung.webp', alt: '삼성·LG 매입시세', dated: true },
     { src: 'img/gagaetong.webp', alt: '가개통·미개봉 매입시세', dated: true },
@@ -85,22 +86,30 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
       var img = document.createElement('img');
       img.alt = SLIDES[i].alt;
       img.decoding = 'async';
-      (function (img, src, d) {
-        var tried = false;
-        img.onload = function () { layout(d, img); };
+      var dot = document.createElement('i');
+      (function (img, src, d, dot) {
+        img.onload = function () {
+          d.failed = false; img.style.display = ''; dot.style.display = '';
+          var m = d.querySelector('.err'); if (m) d.removeChild(m);
+          layout(d, img);
+        };
         img.onerror = function () {
-          if (!tried) { tried = true; img.src = src; return; }
-          var m = document.createElement('div');
-          m.className = 'err';
-          m.textContent = img.alt + ' 그림을 불러오지 못했어요.';
-          d.innerHTML = ''; d.appendChild(m);
+          if (!d.retried) { d.retried = true; img.src = src; return; }
+          /* 끝내 못 불러온 장은 순환에서 뺀다 (모든 장이 실패할 때만 안내 문구가 보임) */
+          d.failed = true; img.style.display = 'none'; dot.style.display = 'none';
+          if (!d.querySelector('.err')) {
+            var m = document.createElement('div');
+            m.className = 'err';
+            m.textContent = img.alt + ' 그림을 불러오지 못했어요.';
+            d.appendChild(m);
+          }
+          if (els[idx] === d) show(idx + 1);
         };
         img.src = withV(src);
-      })(img, SLIDES[i].src, d);
+      })(img, SLIDES[i].src, d, dot);
       d.appendChild(img);
       stage.appendChild(d);
       els.push(d);
-      var dot = document.createElement('i');
       dotsEl.appendChild(dot);
     }
   }
@@ -122,9 +131,12 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
 
   function isScroll(d) { return d.className.indexOf('scroll') >= 0 && d.scrollHeight - d.clientHeight > 4; }
 
-  function show(i) {
+  function show(i, dir) {
     var n = SLIDES.length;
-    idx = (i % n + n) % n;
+    dir = dir || (i < idx ? -1 : 1);
+    i = (i % n + n) % n;
+    for (var c = 0; c < n && els[i] && els[i].failed; c++) i = ((i + dir) % n + n) % n;
+    idx = i;
     for (var k = 0; k < els.length; k++) {
       if (k === idx) els[k].classList.add('on'); else els[k].classList.remove('on');
       dotsEl.children[k].className = k === idx ? 'on' : '';
@@ -196,14 +208,14 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
     if (zoomed) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && now() - st < 1000) {
-      show(idx + (dx < 0 ? 1 : -1));
+      show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }
   }, { passive: true });
   /* 마우스·휠도 멈춤으로 취급 */
   ['mousedown', 'wheel'].forEach(function (ev) { document.addEventListener(ev, pause, { passive: true }); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { pause(); show(idx + 1); }
-    if (e.key === 'ArrowLeft') { pause(); show(idx - 1); }
+    if (e.key === 'ArrowLeft') { pause(); show(idx - 1, -1); }
   });
 
   /* 전체화면 (막힌 환경이면 조용히 무시) */
@@ -229,7 +241,7 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
   show(0);
   requestAnimationFrame(tick);
 
-  /* 날짜·버전 (data.json) — 매일 시세 갱신 때 이 파일과 img/iphone·samsung·gagaetong.webp만 교체 */
+  /* 날짜·버전 (data.json) — 매일 시세 갱신 때 이 파일과 img/summary·iphone·samsung·gagaetong.webp만 교체 */
   try {
     fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -241,7 +253,7 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
           state.v = String(d.v);
           for (var i = 0; i < els.length; i++) {
             var img = els[i].querySelector('img');
-            if (img) img.src = withV(SLIDES[i].src);
+            if (img) { els[i].retried = false; img.src = withV(SLIDES[i].src); }
           }
         }
       })

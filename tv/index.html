@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>세모폰 TV</title>
+<style>
+@font-face{font-family:"SemoSans";font-weight:500;font-display:block;src:url("fonts/semosans-500.woff2") format("woff2");}
+@font-face{font-family:"SemoSans";font-weight:700;font-display:block;src:url("fonts/semosans-700.woff2") format("woff2");}
+@font-face{font-family:"SemoSans";font-weight:900;font-display:block;src:url("fonts/semosans-900.woff2") format("woff2");}
+:root{
+  --orange:#F26B21; --orange-d:#C2410C; --peach:#FDEBDD; --hl:#FFCFB0;
+  --ink:#1F1F1F; --ink7:#333D4B; --mute:#767676; --line:#E5E8EB; --yellow:#F5B82E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;cursor:none;}
+body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:var(--ink);
+  word-break:keep-all;-webkit-font-smoothing:antialiased;user-select:none;}
+::-webkit-scrollbar{display:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff;}
+
+/* ---------- 장면 ---------- */
+#scenes{position:absolute;left:0;top:0;width:1920px;height:900px;overflow:hidden;}
+.scene{position:absolute;inset:0;padding:84px 120px 0;opacity:0;visibility:hidden;
+  transform:translateX(60px);transition:opacity .9s ease, transform 1.1s cubic-bezier(.2,.7,.2,1), visibility 0s linear .9s;}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .25s, transform 1.1s cubic-bezier(.2,.7,.2,1) .25s, visibility 0s;}
+.scene.off{opacity:0;transform:translateX(-60px);}
+.scene .in{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+.scene.on .in{opacity:1;transform:none;}
+.scene.on .d1{transition-delay:.45s}.scene.on .d2{transition-delay:.65s}.scene.on .d3{transition-delay:.85s}
+.scene.on .d4{transition-delay:1.05s}.scene.on .d5{transition-delay:1.25s}
+
+.logo{position:absolute;right:120px;top:84px;text-align:right;line-height:1}
+.logo b{display:block;font-size:56px;font-weight:900;letter-spacing:-1px;color:var(--ink)}
+.logo i{display:block;font-style:normal;font-size:20px;font-weight:700;letter-spacing:9px;margin-top:8px;color:var(--orange-d);margin-right:-9px}
+.kicker{display:flex;align-items:center;gap:22px;font-size:52px;font-weight:900;color:var(--orange-d);letter-spacing:-1px;line-height:1}
+.kicker:before{content:"";width:16px;height:56px;background:var(--orange);border-radius:3px}
+.title{font-size:120px;font-weight:900;line-height:1.14;letter-spacing:-4px;margin-top:44px}
+.hl{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 94%,transparent 94%);padding:0 6px;margin:0 -6px}
+.sub{font-size:56px;font-weight:700;line-height:1.35;color:var(--ink7);margin-top:40px;letter-spacing:-1px}
+.deco{position:absolute;right:-240px;top:-300px;width:760px;height:760px;border-radius:50%;background:var(--peach);z-index:-1}
+.scene>*{position:relative}
+.scene>.deco,.scene>.logo{position:absolute}
+
+/* 1 브랜드 */
+.s-brand{background:linear-gradient(125deg,#F47A33 0%,var(--orange) 45%,var(--orange-d) 100%);color:#fff;display:flex;align-items:center;gap:80px;padding:0 120px}
+.s-brand .bl{flex:1}
+.s-brand .since{font-size:60px;font-weight:700;letter-spacing:-1px;opacity:.95}
+.s-brand .since b{background:#fff;color:var(--orange-d);border-radius:10px;padding:0 16px;margin-right:14px;font-weight:900}
+.s-brand .market{font-size:104px;font-weight:900;letter-spacing:-3px;margin-top:34px;line-height:1}
+.s-brand .name{font-size:250px;font-weight:900;letter-spacing:-10px;line-height:1;margin-top:20px;margin-left:-8px}
+.s-brand .eng{font-size:40px;font-weight:700;letter-spacing:22px;margin-top:22px;opacity:.9}
+.s-brand .cards{width:840px;display:flex;flex-direction:column;gap:30px}
+.card{display:flex;align-items:center;gap:40px;background:#fff;color:var(--ink);border-radius:28px;height:200px;padding:0 44px;
+  box-shadow:0 18px 40px rgba(120,40,0,.22)}
+.card .ic{flex:none;width:136px;height:136px;border-radius:50%;background:var(--peach);color:var(--orange-d);display:flex;align-items:center;justify-content:center}
+.card .ic svg{width:84px;height:84px}
+.card span{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1}
+
+/* 2 매입 */
+.steps{display:flex;align-items:center;gap:36px;margin-top:70px}
+.step{display:flex;align-items:center;gap:30px;background:#fff;border:4px solid var(--line);border-radius:28px;height:170px;padding:0 44px 0 30px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.step .n{width:104px;height:104px;border-radius:50%;background:var(--orange);color:#fff;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.step span{font-size:64px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
+.arrow{width:60px;height:60px;color:var(--orange);flex:none}
+.safe{display:flex;align-items:center;gap:28px;margin-top:56px;background:var(--peach);border-radius:24px;padding:26px 40px;font-size:54px;font-weight:700;letter-spacing:-1px;width:max-content}
+.safe svg{width:72px;height:72px;color:var(--orange-d);flex:none}
+.fine{font-size:48px;font-weight:500;color:var(--mute);margin-top:30px;letter-spacing:-1px}
+
+/* 3 판매 · 4 복원 · 5 알뜰폰 : 좌 글 / 우 그림 */
+.split{display:flex;align-items:center;height:100%;padding-bottom:40px}
+.split .tx{flex:1}
+.split .art{flex:none;width:640px;height:640px;margin-right:20px}
+.split .title{font-size:128px}
+.tags{display:flex;gap:22px;margin-top:52px;flex-wrap:wrap}
+.tag{font-size:52px;font-weight:900;padding:18px 36px;border-radius:999px;background:var(--peach);color:var(--ink);letter-spacing:-1px}
+
+.s-dark{background:#1B1B1D;color:#fff}
+.s-dark .logo b{color:#fff}.s-dark .logo i{color:#FF9A5C}
+.s-dark .kicker{color:#FF9A5C}
+.s-dark .sub{color:#D7D9DE}
+.s-dark .hl{background:linear-gradient(transparent 62%,rgba(242,107,33,.75) 62%,rgba(242,107,33,.75) 94%,transparent 94%)}
+.s-dark .tag{background:#2E2F33;color:#fff}
+.s-dark .deco{background:#26262A}
+
+/* QR 장면 */
+.s-qr{display:flex;align-items:center;gap:80px;padding:0 120px}
+.s-qr .tx{flex:1}
+.s-qr .title{font-size:112px}
+.qrbox{flex:none;background:#fff;border-radius:36px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,.14);border:4px solid var(--line);text-align:center}
+.qrbox svg{display:block;width:620px;height:620px;shape-rendering:crispEdges}
+.howto{display:flex;align-items:center;gap:26px;margin-top:54px;font-size:54px;font-weight:700;color:var(--ink);letter-spacing:-1px}
+.howto .cam{width:96px;height:96px;border-radius:24px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.howto .cam svg{width:60px;height:60px}
+.ccard{display:flex;align-items:center;gap:30px;margin-top:50px;background:var(--peach);border-radius:28px;padding:28px 40px;width:max-content}
+.ccard .av{width:110px;height:110px;border-radius:50%;background:var(--orange);color:#fff;font-size:56px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ccard b{display:block;font-size:56px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.ccard em{display:block;font-style:normal;font-size:56px;font-weight:700;color:var(--ink);margin-top:8px;letter-spacing:0}
+
+/* ---------- 하단 고정 바 ---------- */
+#bar{position:absolute;left:0;top:900px;width:1920px;height:180px;background:#161618;color:#fff;display:flex;align-items:center;padding:0 72px 0 84px;gap:0}
+#bar:before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--orange)}
+#prog{position:absolute;left:0;top:0;height:8px;width:0;background:var(--yellow);z-index:2}
+#clock{display:flex;align-items:baseline;gap:18px;min-width:420px;white-space:nowrap}
+#clock .ap{font-size:52px;font-weight:700;color:#C9CBD1}
+#clock .hm{font-size:112px;font-weight:900;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+.vr{width:3px;height:104px;background:#3A3B40;margin:0 52px;flex:none}
+#hours{font-size:48px;font-weight:700;line-height:1.3;white-space:nowrap}
+#hours span{color:#C9CBD1;font-weight:500;display:inline-block;width:284px}
+#tel{margin-left:auto;font-size:72px;font-weight:900;letter-spacing:-1px;color:var(--yellow);white-space:nowrap;font-variant-numeric:tabular-nums}
+#tel small{font-size:56px;margin-right:14px;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes"></div>
+  <div id="bar">
+    <div id="prog"></div>
+    <div id="clock"><span class="ap"></span><span class="hm"></span></div>
+    <div class="vr"></div>
+    <div id="hours"><div><span>평일</span>09:00–21:00</div><div><span>주말·공휴일</span>12:00–21:00</div></div>
+    <div id="tel"><small>☎</small>010-4837-5447</div>
+  </div>
+</div>
+
+<script>
+/* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
+var APP_VERSION = "1.0-20261204";
+
+/* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
+var I = {
+  swap:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="6" width="22" height="40" rx="5"/><path d="M29 39h6"/><path d="M6 54h46m-6-6 6 6-6 6"/><path d="M58 22H50m-40 0h4M8 16l-4 6 4 6"/></svg>',
+  rescue:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="4" width="28" height="50" rx="5"/><path d="M24 4l4 12-6 8 7 10-3 8"/><circle cx="46" cy="46" r="14" fill="#FDEBDD"/><path d="M53 41a8 8 0 1 0 1 7"/><path d="M54 35v6h-6"/></svg>',
+  sim:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5h20l12 12v38a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/><rect x="21" y="27" width="22" height="22" rx="3"/><path d="M21 38h22M32 27v22"/></svg>',
+  arrow:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12l20 20-20 20"/></svg>',
+  shield:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l22 8v16c0 15-9.5 25-22 30C19.5 54 10 44 10 29V13z"/><path d="M22 31l7 7 13-14"/></svg>',
+  camera:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a4 4 0 0 1 4-4h8l4-6h16l4 6h8a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><circle cx="32" cy="34" r="10"/></svg>'
+};
+
+/* ---------- 큰 그림 (판매·복원·알뜰폰) ---------- */
+var ART = {
+  sale:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#FDEBDD"/>'+
+    '<rect x="190" y="80" width="240" height="460" rx="44" fill="#fff" stroke="#1F1F1F" stroke-width="14"/>'+
+    '<rect x="214" y="122" width="192" height="360" rx="14" fill="#FFF6EF"/>'+
+    '<rect x="282" y="98" width="56" height="10" rx="5" fill="#1F1F1F"/>'+
+    '<rect x="244" y="170" width="132" height="18" rx="9" fill="#F7C9AB"/><rect x="244" y="210" width="100" height="18" rx="9" fill="#F7C9AB"/>'+
+    '<rect x="244" y="250" width="120" height="18" rx="9" fill="#F7C9AB"/>'+
+    '<circle cx="440" cy="430" r="104" fill="#F26B21"/><path d="M392 430l34 34 64-70" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  rescue:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#26262A"/>'+
+    '<rect x="200" y="110" width="230" height="430" rx="42" fill="#2F3036" stroke="#8B8E97" stroke-width="12"/>'+
+    '<path d="M300 116l26 92-48 60 60 84-30 70" fill="none" stroke="#C9CBD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<g transform="translate(58 92)"><rect width="150" height="130" rx="26" fill="#F26B21"/><circle cx="48" cy="46" r="14" fill="#fff"/><path d="M22 106l38-38 24 24 18-16 30 30z" fill="#fff"/></g>'+
+    '<g transform="translate(442 210)"><rect width="150" height="130" rx="26" fill="#fff"/><circle cx="75" cy="50" r="22" fill="#F26B21"/><path d="M33 110c6-24 24-36 42-36s36 12 42 36z" fill="#F26B21"/></g>'+
+    '<g transform="translate(90 380)"><path d="M0 26A26 26 0 0 1 26 0h108a26 26 0 0 1 26 26v62a26 26 0 0 1-26 26H58l-30 26v-26A26 26 0 0 1 0 88z" fill="#F5B82E"/>'+
+    '<circle cx="48" cy="57" r="10" fill="#1F1F1F"/><circle cx="80" cy="57" r="10" fill="#1F1F1F"/><circle cx="112" cy="57" r="10" fill="#1F1F1F"/></g>'+
+    '</svg>',
+  mvno:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#FDEBDD"/>'+
+    '<path d="M180 90h200l90 90v330a40 40 0 0 1-40 40H180a40 40 0 0 1-40-40V130a40 40 0 0 1 40-40z" fill="#fff" stroke="#1F1F1F" stroke-width="14" stroke-linejoin="round"/>'+
+    '<rect x="200" y="270" width="200" height="190" rx="22" fill="#F5B82E" stroke="#1F1F1F" stroke-width="10"/>'+
+    '<path d="M200 365h200M300 270v190M200 318h52M348 318h52M200 412h52M348 412h52" stroke="#1F1F1F" stroke-width="8"/>'+
+    '<circle cx="470" cy="160" r="96" fill="#F26B21"/>'+
+    '<text x="470" y="180" text-anchor="middle" font-size="64" font-weight="900" fill="#fff" font-family="SemoSans,sans-serif">₩</text>'+
+    '<path d="M470 268v70m-30-30 30 30 30-30" fill="none" stroke="#F26B21" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+var QR = { naver: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\"><path fill=\"#fff\" d=\"M0 0h37v37h-37z\"/><path stroke=\"#111\" d=\"M4 4.5h7m4 0h2m1 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m2 0h1m3 0h2m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h4m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m1 0h4m-18 1h1m2 0h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h1m-27 1h1m1 0h3m6 0h1m3 0h2m2 0h6m1 0h3m-29 1h3m2 0h3m2 0h3m1 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m-28 1h1m2 0h2m3 0h1m1 0h2m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m-28 1h3m1 0h5m3 0h1m1 0h3m1 0h2m2 0h1m2 0h1m1 0h1m-28 1h2m1 0h1m2 0h1m4 0h1m4 0h1m4 0h1m1 0h1m1 0h1m-27 1h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m3 0h1m-29 1h1m1 0h2m1 0h1m5 0h1m2 0h2m3 0h5m1 0h1m-24 1h2m2 0h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h1m3 0h2m-29 1h2m2 0h2m1 0h1m1 0h3m1 0h2m3 0h5m1 0h3m1 0h1m-25 1h4m5 0h1m1 0h1m4 0h1m3 0h1m1 0h1m1 0h1m-25 1h1m3 0h10m5 0h3m2 0h1m-29 1h2m1 0h4m2 0h2m1 0h1m4 0h2m1 0h7m1 0h1m-21 1h1m1 0h2m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m3 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m4 0h1m1 0h3m1 0h4m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h7m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h2m5 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h4m5 0h2m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-29 1h7m6 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1\"/></svg>\n", vcard: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 77 77\"><path fill=\"#fff\" d=\"M0 0h77v77h-77z\"/><path stroke=\"#111\" d=\"M4 4.5h7m2 0h2m1 0h1m6 0h3m5 0h3m2 0h2m2 0h1m2 0h1m2 0h1m3 0h1m3 0h1m1 0h1m1 0h1m2 0h4m1 0h7m-69 1h1m5 0h1m2 0h4m2 0h3m1 0h1m1 0h2m2 0h2m3 0h1m6 0h3m5 0h1m1 0h1m2 0h4m1 0h1m6 0h1m5 0h1m-69 1h1m1 0h3m1 0h1m1 0h1m5 0h2m1 0h2m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m3 0h4m1 0h2m1 0h1m4 0h4m3 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m1 0h1m1 0h2m2 0h4m3 0h2m1 0h1m2 0h4m1 0h1m4 0h1m1 0h2m3 0h2m2 0h1m6 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h1m2 0h5m2 0h2m2 0h7m2 0h2m5 0h1m1 0h4m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h5m2 0h1m4 0h1m1 0h3m3 0h1m1 0h1m1 0h1m4 0h1m4 0h3m1 0h2m1 0h2m3 0h1m5 0h1m-69 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-61 1h1m5 0h2m3 0h1m1 0h3m1 0h1m3 0h1m2 0h1m3 0h2m2 0h2m2 0h1m1 0h1m3 0h2m4 0h1m1 0h2m-60 1h1m1 0h5m2 0h1m4 0h6m1 0h1m2 0h1m4 0h8m2 0h1m3 0h2m1 0h1m3 0h2m1 0h1m1 0h3m4 0h5m-67 1h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m4 0h5m1 0h4m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m1 0h4m3 0h1m1 0h1m1 0h2m-67 1h1m1 0h1m1 0h3m2 0h1m4 0h2m3 0h1m2 0h5m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m3 0h5m1 0h1m1 0h1m-68 1h2m1 0h1m4 0h3m2 0h1m2 0h2m1 0h1m4 0h1m5 0h3m1 0h2m1 0h2m6 0h1m5 0h4m1 0h2m3 0h5m1 0h1m-67 1h3m1 0h3m1 0h2m3 0h1m3 0h2m3 0h4m6 0h7m2 0h1m3 0h2m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-67 1h4m1 0h2m1 0h1m5 0h5m1 0h1m1 0h6m3 0h2m3 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h4m4 0h1m1 0h1m1 0h1m1 0h3m-69 1h2m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m3 0h1m3 0h3m1 0h3m2 0h1m1 0h3m3 0h1m3 0h1m3 0h4m1 0h1m5 0h1m2 0h2m1 0h1m1 0h1m-69 1h1m2 0h1m1 0h1m4 0h6m1 0h1m1 0h1m2 0h1m5 0h1m3 0h1m1 0h1m2 0h3m5 0h2m1 0h2m1 0h5m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m-69 1h1m2 0h1m2 0h4m3 0h1m4 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h4m1 0h2m6 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-68 1h1m2 0h2m5 0h1m1 0h5m2 0h1m3 0h1m1 0h3m1 0h4m1 0h1m1 0h3m3 0h1m4 0h2m1 0h1m3 0h1m4 0h2m2 0h5m-69 1h2m1 0h1m2 0h1m2 0h2m4 0h5m4 0h1m1 0h2m1 0h1m2 0h2m5 0h1m3 0h2m2 0h3m2 0h2m5 0h1m3 0h4m-63 1h2m2 0h3m1 0h1m1 0h5m2 0h1m6 0h4m4 0h3m8 0h1m1 0h1m4 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-67 1h1m2 0h1m2 0h1m3 0h1m1 0h5m5 0h4m2 0h3m1 0h2m3 0h1m1 0h1m4 0h2m2 0h1m7 0h3m1 0h4m2 0h1m-67 1h1m2 0h2m2 0h1m2 0h2m1 0h1m5 0h1m2 0h1m1 0h4m3 0h5m5 0h2m3 0h1m3 0h6m4 0h2m3 0h3m-66 1h1m1 0h3m2 0h1m2 0h1m1 0h3m2 0h5m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m1 0h2m1 0h4m1 0h2m3 0h1m1 0h1m1 0h1m-69 1h1m6 0h1m2 0h2m2 0h2m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m4 0h9m5 0h1m1 0h2m1 0h3m2 0h2m1 0h4m-66 1h2m1 0h7m5 0h1m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m5 0h3m2 0h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h5m1 0h1m1 0h1m-69 1h1m2 0h1m3 0h1m1 0h1m2 0h1m3 0h5m1 0h9m1 0h1m2 0h5m2 0h1m1 0h1m3 0h1m1 0h7m3 0h1m2 0h1m1 0h1m-65 1h3m2 0h1m1 0h2m1 0h4m6 0h4m6 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h4m1 0h4m1 0h4m1 0h2m2 0h1m-69 1h1m1 0h1m9 0h4m5 0h1m1 0h2m2 0h1m4 0h2m1 0h2m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m-63 1h2m2 0h1m4 0h2m4 0h1m1 0h1m1 0h5m5 0h1m2 0h4m1 0h1m2 0h1m5 0h1m2 0h1m3 0h2m2 0h2m1 0h1m1 0h2m-69 1h1m1 0h1m1 0h1m6 0h4m1 0h3m1 0h10m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m2 0h3m8 0h1m2 0h1m1 0h1m1 0h2m1 0h2m-68 1h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h1m1 0h1m1 0h2m4 0h2m1 0h1m6 0h1m3 0h2m2 0h3m4 0h1m1 0h5m4 0h2m-65 1h2m3 0h1m1 0h1m6 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h5m7 0h2m1 0h1m1 0h2m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-68 1h1m1 0h1m1 0h6m2 0h3m1 0h3m3 0h2m1 0h2m3 0h7m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m2 0h2m2 0h8m-66 1h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h8m2 0h3m1 0h2m1 0h1m3 0h2m2 0h1m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h1m1 0h3m-68 1h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m2 0h2m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m1 0h4m1 0h1m9 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m3 0h1m1 0h1m3 0h6m1 0h1m1 0h1m3 0h1m2 0h3m3 0h2m1 0h2m1 0h4m1 0h2m1 0h7m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m-69 1h2m1 0h6m1 0h2m1 0h5m1 0h1m3 0h2m1 0h4m1 0h6m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h6m1 0h1m-68 1h5m3 0h1m4 0h2m5 0h3m3 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h3m1 0h2m1 0h2m2 0h2m1 0h2m6 0h2m1 0h1m-69 1h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m5 0h6m1 0h1m2 0h4m1 0h1m2 0h2m3 0h2m3 0h1m1 0h4m1 0h1m2 0h1m1 0h1m5 0h1m-67 1h1m3 0h2m2 0h5m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h5m1 0h4m1 0h1m1 0h6m1 0h2m1 0h1m3 0h3m1 0h2m-60 1h2m1 0h1m1 0h1m6 0h1m1 0h2m2 0h4m1 0h4m1 0h1m1 0h2m3 0h1m3 0h2m5 0h3m2 0h2m1 0h4m2 0h1m2 0h2m-67 1h3m3 0h1m2 0h1m2 0h3m2 0h1m2 0h3m1 0h1m1 0h2m5 0h2m1 0h1m2 0h1m7 0h1m1 0h1m5 0h1m3 0h2m3 0h2m-67 1h2m1 0h1m2 0h2m1 0h3m3 0h1m2 0h1m3 0h3m3 0h4m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h6m-68 1h1m1 0h3m2 0h1m3 0h3m5 0h1m1 0h3m2 0h5m1 0h1m1 0h2m1 0h3m2 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-68 1h1m2 0h1m1 0h1m1 0h3m9 0h1m2 0h2m2 0h1m1 0h6m6 0h2m1 0h2m3 0h1m1 0h1m1 0h1m7 0h4m-62 1h1m1 0h1m4 0h2m1 0h1m2 0h1m3 0h3m2 0h2m3 0h1m3 0h2m2 0h1m3 0h2m1 0h1m3 0h1m4 0h1m1 0h3m1 0h1m3 0h1m3 0h1m-67 1h1m3 0h2m2 0h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h6m5 0h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m-69 1h1m1 0h2m5 0h1m1 0h2m1 0h3m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h3m1 0h4m1 0h2m2 0h2m1 0h6m4 0h3m1 0h1m2 0h2m-68 1h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h2m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m2 0h4m1 0h3m1 0h1m2 0h2m2 0h1m-69 1h3m1 0h1m4 0h2m2 0h1m2 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m2 0h3m5 0h1m2 0h1m2 0h1m-68 1h2m1 0h1m1 0h2m2 0h2m4 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m1 0h5m3 0h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h3m1 0h2m-67 1h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h4m3 0h1m1 0h1m3 0h1m5 0h3m4 0h2m2 0h2m1 0h1m4 0h3m4 0h2m-68 1h1m2 0h1m1 0h2m1 0h4m1 0h2m3 0h6m1 0h2m2 0h1m4 0h1m2 0h1m1 0h1m2 0h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m-65 1h1m2 0h3m1 0h3m6 0h2m1 0h2m1 0h7m2 0h5m3 0h3m5 0h3m1 0h2m1 0h3m4 0h1m1 0h1m1 0h1m1 0h2m-69 1h2m2 0h1m1 0h2m3 0h3m3 0h2m1 0h6m1 0h1m1 0h4m1 0h2m1 0h1m2 0h1m6 0h1m3 0h2m4 0h1m1 0h1m2 0h2m1 0h2m-67 1h1m1 0h1m1 0h2m9 0h1m4 0h1m1 0h1m2 0h2m1 0h5m2 0h2m1 0h2m1 0h2m1 0h5m2 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m-69 1h3m2 0h2m1 0h4m1 0h2m1 0h3m2 0h4m2 0h1m2 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h4m1 0h1m2 0h5m1 0h5m1 0h1m1 0h1m-69 1h6m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h2m2 0h1m4 0h1m1 0h1m2 0h2m1 0h4m2 0h2m1 0h3m3 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-69 1h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m4 0h1m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m3 0h2m-69 1h1m7 0h1m2 0h1m4 0h1m4 0h1m3 0h1m2 0h1m1 0h2m5 0h3m1 0h1m7 0h1m1 0h4m3 0h1m1 0h1m2 0h1m1 0h2m-67 1h1m2 0h2m1 0h1m3 0h5m3 0h5m2 0h2m1 0h2m2 0h6m1 0h5m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h5m1 0h1m-59 1h1m4 0h1m1 0h1m1 0h3m6 0h3m3 0h1m3 0h1m1 0h1m2 0h4m4 0h3m2 0h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m-69 1h7m2 0h2m4 0h2m1 0h2m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m4 0h4m1 0h1m3 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h3m-69 1h1m5 0h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m1 0h3m4 0h1m2 0h3m1 0h3m2 0h3m3 0h1m1 0h1m-67 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h6m2 0h2m2 0h2m2 0h1m2 0h2m2 0h1m1 0h1m2 0h7m2 0h1m-69 1h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h1m1 0h2m3 0h10m2 0h2m2 0h1m3 0h3m1 0h3m1 0h1m3 0h2m2 0h1m1 0h3m-65 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h7m7 0h1m4 0h1m1 0h2m1 0h1m2 0h1m-67 1h1m5 0h1m2 0h3m6 0h1m3 0h2m1 0h1m1 0h2m3 0h4m2 0h3m3 0h2m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m-66 1h7m1 0h1m2 0h3m1 0h3m1 0h2m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h4m5 0h1m1 0h3m1 0h2m1 0h1m2 0h1m5 0h1m3 0h1\"/></svg>\n" };
+var LOGO = '<div class="logo"><b>세모폰</b><i>SEMOPHONE</i></div>';
+
+/* ---------- 장면 목록: 순서대로 반복. 새 장면은 여기 한 줄 추가 ---------- */
+var SCENES = [
+  { id:'brand', sec:12, cls:'s-brand', html:
+    '<div class="bl"><div class="since in d1"><b>Since 2011</b></div>'+
+    '<div class="market in d2">스마트폰 거래소</div><div class="name in d2">세모폰</div><div class="eng in d3">SEMOPHONE</div></div>'+
+    '<div class="cards">'+
+      '<div class="card in d2"><div class="ic">'+I.swap+'</div><span>중고폰 매입·판매</span></div>'+
+      '<div class="card in d3"><div class="ic">'+I.rescue+'</div><span>파손폰 데이터 복원</span></div>'+
+      '<div class="card in d4"><div class="ic">'+I.sim+'</div><span>알뜰폰·선불폰 개통</span></div>'+
+    '</div>' },
+
+  { id:'buy', sec:12, cls:'s-buy', html: '<div class="deco"></div>'+LOGO+
+    '<div class="kicker in d1">중고폰 매입</div>'+
+    '<div class="title in d1">최고가 매입 · <span class="hl">당일 현금 입금</span></div>'+
+    '<div class="steps">'+
+      '<div class="step in d2"><div class="n">1</div><span>상태 검수</span></div><div class="arrow in d2">'+I.arrow+'</div>'+
+      '<div class="step in d3"><div class="n">2</div><span>계약서 작성</span></div><div class="arrow in d3">'+I.arrow+'</div>'+
+      '<div class="step in d4"><div class="n">3</div><span>바로 입금</span></div>'+
+    '</div>'+
+    '<div class="safe in d5">'+I.shield+'개인정보는 복원 불가능하게 완전 초기화해 드려요</div>'+
+    '<div class="fine in d5">※ 50만원 이상 매입 시 신분증을 꼭 지참해 주세요</div>' },
+
+  { id:'sale', sec:12, cls:'s-sale', html: LOGO+
+    '<div class="split"><div class="tx">'+
+      '<div class="kicker in d1">중고폰 판매</div>'+
+      '<div class="title in d1">검수 끝난 중고폰<br><span class="hl">합리적인 가격</span></div>'+
+      '<div class="sub in d2">매장에서 직접 보고, 만져 보고 고르세요</div>'+
+      '<div class="tags in d3"><span class="tag">아이폰</span><span class="tag">갤럭시</span></div>'+
+    '</div><div class="art in d2">'+ART.sale+'</div></div>' },
+
+  { id:'rescue', sec:12, cls:'s-dark', html: LOGO+
+    '<div class="split"><div class="tx">'+
+      '<div class="kicker in d1">데이터 복원</div>'+
+      '<div class="title in d1">고장·파손된 폰 속<br><span class="hl">사진·연락처·카톡</span><br>살려드려요</div>'+
+      '<div class="tags in d3"><span class="tag">침수</span><span class="tag">전원 불량</span><span class="tag">액정 파손</span></div>'+
+    '</div><div class="art in d2">'+ART.rescue+'</div></div>' },
+
+  { id:'mvno', sec:12, cls:'s-mvno', html: LOGO+
+    '<div class="split"><div class="tx">'+
+      '<div class="kicker in d1">알뜰폰·선불폰 개통</div>'+
+      '<div class="title in d1">쓰던 폰 그대로,<br>통신비는 <span class="hl">확 줄이고</span></div>'+
+      '<div class="tags in d3"><span class="tag">미납·선불·외국인 개통 상담</span></div>'+
+    '</div><div class="art in d2">'+ART.mvno+'</div></div>' },
+
+  { id:'qr-naver', sec:20, cls:'s-qr', html:
+    '<div class="tx">'+
+      '<div class="kicker in d1">네이버 플레이스</div>'+
+      '<div class="title in d1">네이버에서<br><span class="hl">세모폰</span><br>저장해 두세요</div>'+
+      '<div class="sub in d2">길찾기 · 영업시간 · 리뷰를 한 번에</div>'+
+      '<div class="howto in d3"><div class="cam">'+I.camera+'</div>폰 카메라로 QR을 비춰 주세요</div>'+
+    '</div><div class="qrbox in d2">'+QR.naver+'</div>' },
+
+  { id:'qr-contact', sec:20, cls:'s-qr', html:
+    '<div class="tx">'+
+      '<div class="kicker in d1">연락처 저장</div>'+
+      '<div class="title in d1"><span class="hl">전화번호</span><br>저장해 가세요</div>'+
+      '<div class="sub in d2">폰 카메라로 찍으면 바로 저장돼요</div>'+
+      '<div class="ccard in d3"><div class="av">세</div><div><b>세모폰 스마트폰 거래소</b><em>010-4837-5447</em></div></div>'+
+    '</div><div class="qrbox in d2">'+QR.vcard+'</div>' }
+];
+
+/* ---------- 화면 크기 맞추기 (1920×1080 → 화면 전체) ---------- */
+var stage = document.getElementById('stage');
+function fit(){
+  var sx = window.innerWidth/1920, sy = window.innerHeight/1080;
+  stage.style.transform = 'scale('+sx+','+sy+')';
+}
+window.addEventListener('resize', fit); fit();
+
+/* ---------- 장면 만들기·돌리기 ---------- */
+var box = document.getElementById('scenes'), prog = document.getElementById('prog');
+var els = SCENES.map(function(s){
+  var d = document.createElement('section');
+  d.className = 'scene ' + (s.cls||''); d.id = 'scene-' + s.id; d.innerHTML = s.html;
+  box.appendChild(d); return d;
+});
+var cur = -1, timer = null;
+function show(i){
+  var prev = cur; cur = (i + SCENES.length) % SCENES.length;
+  if (prev >= 0 && prev !== cur){
+    var p = els[prev]; p.classList.remove('on'); p.classList.add('off');
+    setTimeout(function(){ p.classList.remove('off'); }, 1000);
+  }
+  els[cur].classList.add('on');
+  var ms = (SCENES[cur].sec || 12) * 1000;
+  prog.style.transition = 'none'; prog.style.width = '0';
+  void prog.offsetWidth;
+  prog.style.transition = 'width ' + ms + 'ms linear'; prog.style.width = '1920px';
+  clearTimeout(timer); timer = setTimeout(function(){ show(cur + 1); }, ms);
+}
+/* 주소 뒤 #qr-contact 처럼 붙이면 그 장면에서 멈춤 (점검용) */
+var hold = (location.hash || '').slice(1);
+var holdIdx = SCENES.map(function(s){ return s.id; }).indexOf(hold);
+if (holdIdx >= 0){ cur = -1; els[holdIdx].classList.add('on'); cur = holdIdx; }
+else show(0);
+
+/* ---------- 시계 (한국 시간 고정) ---------- */
+var cAp = document.querySelector('#clock .ap'), cHm = document.querySelector('#clock .hm');
+function tick(){
+  var k = new Date(Date.now() + 9*3600*1000);
+  var h = k.getUTCHours(), m = k.getUTCMinutes();
+  cAp.textContent = h < 12 ? '오전' : '오후';
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  cHm.textContent = h12 + ':' + (m < 10 ? '0' : '') + m;
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- 5분마다 새 버전 확인 → 바뀌었으면 새로고침 ---------- */
+function checkVersion(){
+  if (!window.fetch) return;
+  fetch('version.json?t=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (j && j.version && j.version !== APP_VERSION){
+        location.replace(location.pathname + '?v=' + encodeURIComponent(j.version) + location.hash);
+      }
+    })['catch'](function(){});
+}
+setInterval(checkVersion, 5*60*1000);
+setTimeout(checkVersion, 20*1000);
+</script>
+</body>
+</html>

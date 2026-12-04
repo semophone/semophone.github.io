@@ -1321,11 +1321,12 @@ function copyText(t){
   return Promise.resolve(legacy());}
 /* 카톡·MMS 인사말 (v2.2) */
 function greetText(){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(C&&C.name?C.name+' 고객님, ':'')+'이용해 주셔서 감사합니다.\n오늘 거래하신 계약서 보내드려요 😊\n\n'+
+ '2011년부터 부평에서 중고폰 매입·판매를 해 온 세모폰입니다.\n폰 바꾸실 때나 주변에 폰 파실 분 계시면 편하게 연락 주세요!\n\n'+
  '📞 010-4837-5447\n'+
  '📍 인천 부평구 체육관로 18, 대경프라자 403호\n'+
  '🕘 평일 09:00~21:00 / 주말·공휴일 12:00~21:00\n'+
  '📱 중고폰 매입·판매 · 데이터 복원 · 알뜰폰·선불폰 개통\n'+
- '🔗 네이버 플레이스 https://naver.me/FRLk6x6Y';}
+ '🔗 https://naver.me/FRLk6x6Y';}
 function shareGreet(){
   var can=!!(navigator.share&&(!navigator.canShare||navigator.canShare({text:greetText()})));
   if(can){return navigator.share({text:greetText()}).catch(function(e){if(e&&e.name!=='AbortError')copyText(greetText()).then(function(){toast('공유창을 열 수 없어 인사말을 복사했어요. 채팅창에 붙여넣어 주세요',5000);});});}

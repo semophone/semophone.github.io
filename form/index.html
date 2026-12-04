@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v4.5</title>
+<title>세모폰 전자서류 v5.0</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -287,6 +287,8 @@ input,select,textarea{font:inherit;color:inherit}
 .ktabs{display:flex;gap:8px;max-width:1240px;margin:12px auto 0;padding:0 16px}
 .ktabs button{flex:1;border:2px solid var(--o);background:#fff;color:var(--o);border-radius:12px;min-height:56px;font-size:19px;font-weight:800}
 .ktabs button.on{background:var(--o);color:#fff}
+.authbar{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;font-weight:700}.authbar button{border:0;background:#fff;color:var(--o);border-radius:999px;padding:3px 10px;margin-left:4px;font-weight:700;cursor:pointer}
+.authwarn{background:#fff1e6;border:1px solid var(--o);color:#a33f00;border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px;font-weight:700}
 .tabstat{margin-left:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:14px!important;font-weight:700}
 .tabstat.warn{background:#fff3cd;color:#7a4b00}
 #staff[data-k="mvno"] .kdev{display:none}
@@ -481,7 +483,7 @@ body.remote #idHd{color:var(--o)}
 
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
-  <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span></div>
+  <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
   <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="unopened">미개봉 자급제</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="mvno">알뜰폰 개통</button></div>
   <div class="wrap">
     <div class="card kdev">
@@ -810,7 +812,8 @@ body.remote #idHd{color:var(--o)}
     </div>
     <div style="font-size:16px;color:#777;margin-top:22px">직원이 PC에서 서류를 보내면 맞는 서류가 자동으로 열려요.</div>
     <div class="mode" id="cMode" style="margin-top:8px"></div>
-    <div class="pwline" style="justify-content:center;margin-top:22px;font-size:13px;color:#999">매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" type="button" style="min-height:32px;padding:4px 12px;font-size:13px">[직원] 설정</button></div></div>
+    <div class="authwarn hide" id="authWarnT">[직원] 이 태블릿이 로그인되어 있지 않아요. 아래 [직원] 로그인을 눌러 주세요.</div>
+    <div class="pwline" style="justify-content:center;margin-top:22px;font-size:13px;color:#999"><span class="hide" id="tAuthWrap">로그인: <b id="tAuthSt"></b><button class="btn sub" id="bLoginT" type="button" style="min-height:32px;padding:4px 12px;font-size:13px">[직원] 로그인</button> · </span>매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" type="button" style="min-height:32px;padding:4px 12px;font-size:13px">[직원] 설정</button></div></div>
   <div id="rFoot"><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
 </div>
 
@@ -831,6 +834,15 @@ body.remote #idHd{color:var(--o)}
   <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px"><input type="checkbox" id="pwShow"> 비밀번호 보이기</label>
   <div class="err" id="pwErr"></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray" id="pwN">닫기</button><button class="btn" id="pwY">저장</button></div>
+</div></div>
+<div class="modal hide" id="loginM"><div class="box" style="max-width:440px">
+  <div style="font-size:24px;font-weight:800;color:var(--o);margin:4px 0 4px">세모폰 직원 로그인</div>
+  <div id="loginSub" style="font-size:15px;color:#666;margin-bottom:12px">직원 계정으로 로그인해 주세요.</div>
+  <input id="lgEm" type="email" autocomplete="username" placeholder="이메일" class="big" style="height:54px;font-size:19px;width:100%">
+  <input id="lgPw" type="password" autocomplete="current-password" placeholder="비밀번호" class="big" style="height:54px;font-size:19px;width:100%;margin-top:8px">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><input type="checkbox" id="lgKeep" checked> 로그인 유지</label>
+  <div class="err" id="lgErr"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray hide" id="lgN" type="button">닫기</button><button class="btn" id="lgY" type="button">로그인</button></div>
 </div></div>
 <div class="modal hide" id="tmo"><div class="box" style="max-width:480px">
   <div style="font-size:24px;font-weight:800;color:var(--red);margin:6px 0 8px">1분 뒤 초기화됩니다</div>
@@ -894,12 +906,16 @@ body.remote #idHd{color:var(--o)}
    FIREBASE_PATH: 기기 정보를 둘 자리. 남이 짐작하기 어렵게 바꿔 두면 더 안전해요. */
 var FIREBASE_DB_URL='https://semophone-dfb47-default-rtdb.asia-southeast1.firebasedatabase.app';
 var FIREBASE_PATH='pending/s786505b49ab501d3';
+/* v5.0 직원 로그인 (Firebase Authentication) — Firebase 콘솔 → 프로젝트 설정 → 일반의 '웹 API 키'를 넣으면 켜져요.
+   비워 두면 로그인 없이 예전처럼 동작해요. 계정 이메일 앞부분(@ 앞)으로 담당자 이름을 정해요. */
+var FIREBASE_API_KEY='';
+var STAFF_NAMES={yongmin:'이용민',sujin:'최수진',sumin:'이수민'};
 </script>
 
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v4.5 (2026.12)',sealed:'SMP-F02e v4.5 (2026.12)',mvno:'SMP-F03e v4.5 (2026.12)',unopened:'SMP-F04e v4.5 (2026.12)',preact:'SMP-F05e v4.5 (2026.12)'};
+var VERS={used:'SMP-F01e v5.0 (2026.12)',sealed:'SMP-F02e v5.0 (2026.12)',mvno:'SMP-F03e v5.0 (2026.12)',unopened:'SMP-F04e v5.0 (2026.12)',preact:'SMP-F05e v5.0 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
 var KN={used:'중고폰',unopened:'미개봉 자급제',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 개통'};
@@ -1063,6 +1079,38 @@ var Crypt=(function(){
   return {ok:ok,pw:pw,setPw:setPw,enc:enc,dec:dec};
 })();
 
+/* ---------- v5.0 직원 로그인 (Firebase Authentication REST) ---------- */
+var FA=(function(){
+  var LS='semophone_auth_v1',on=!!FIREBASE_API_KEY,pend=null,subs=[];
+  function load(){try{return JSON.parse(localStorage.getItem(LS)||sessionStorage.getItem(LS)||'null');}catch(e){return null;}}
+  var s=on?load():null;
+  function save(v){s=v;try{localStorage.removeItem(LS);sessionStorage.removeItem(LS);if(v)(v.keep===false?sessionStorage:localStorage).setItem(LS,JSON.stringify(v));}catch(e){}subs.forEach(function(f){try{f(v);}catch(e){}});}
+  function nameOf(v){if(!v)return '';var lp=String(v.email||'').split('@')[0].toLowerCase();return STAFF_NAMES[lp]||v.dn||lp;}
+  function errMsg(j){var m=(j&&j.error&&j.error.message)||'';
+    if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m))return '이메일 또는 비밀번호가 맞지 않아요';
+    if(/TOO_MANY_ATTEMPTS/.test(m))return '여러 번 틀려서 잠시 막혔어요. 잠시 뒤 다시 해 주세요';
+    if(/USER_DISABLED/.test(m))return '사용 중지된 계정이에요';
+    if(/API_KEY|PASSWORD_LOGIN_DISABLED|OPERATION_NOT_ALLOWED/.test(m))return 'Firebase 로그인 설정을 확인해 주세요 ('+m+')';
+    return m||'로그인하지 못했어요';}
+  function signIn(email,pw,keep){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw,returnSecureToken:true})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(errMsg(j));return j;},function(){throw new Error('로그인 서버에 연결하지 못했어요');});})
+      .then(function(j){save({id:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000,email:j.email||email,uid:j.localId,dn:j.displayName||'',keep:keep!==false});return s;});}
+  function refresh(){
+    if(pend)return pend;if(!s||!s.rt)return Promise.resolve(null);
+    pend=fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(s.rt)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error('refresh');e.fatal=r.status===400||r.status===401||r.status===403;throw e;}return j;});})
+      .then(function(j){save(Object.assign({},s,{id:j.id_token,rt:j.refresh_token||s.rt,exp:Date.now()+(+j.expires_in||3600)*1000}));return s.id;},
+        function(e){if(e&&e.fatal)save(null);return null;})
+      .then(function(t){pend=null;return t;});
+    return pend;}
+  function token(){if(!on||!s)return Promise.resolve(null);if(s.exp-120000>Date.now())return Promise.resolve(s.id);return refresh();}
+  function aurl(u){return token().then(function(t){return t?u+(u.indexOf('?')<0?'?':'&')+'auth='+encodeURIComponent(t):u;});}
+  function afetch(u,opt){return aurl(u).then(function(x){return fetch(x,opt);});}
+  if(on)setInterval(function(){if(s)token();},5*60000);
+  return {on:on,user:function(){return s;},name:function(){return nameOf(s);},email:function(){return s?s.email:'';},signIn:signIn,signOut:function(){save(null);},token:token,aurl:aurl,afetch:afetch,sub:function(f){subs.push(f);}};
+})();
+
 /* ---------- 전달 계층 (transport) ----------
    JSON 하나만 오가요: {id, ts, d(거래일), m(담당), r(비고), p:[[재고번호,펫네임,일련번호,IMEI,IMEI2,색상,실매입가,차감항목,특이사항],...], x?(암호화된 대신입력), st?('done'|'timeout'),
      k?(서류 종류 sealed|mvno), sd?·sa?(미개봉: 확정기변 기한·차액), mc?·mp?·mj?·mu?(알뜰폰: 통신사·요금제·가입비 면제·유심비 면제)}
@@ -1084,48 +1132,62 @@ var Transport=(function(){
   var memo=null,subs=[];
   function lsGet(){try{var s=localStorage.getItem(LS);return s?JSON.parse(s):null;}catch(e){return memo;}}
   function lsSet(v){memo=v;try{if(v)localStorage.setItem(LS,JSON.stringify(v));else localStorage.removeItem(LS);}catch(e){}subs.forEach(function(f){f(v);});}
+  /* v5.0: Firebase에는 {id, ts, k, v:2, e(매장 비밀번호로 암호화한 나머지 전부), st?}만 올라가요 */
+  var AADP='pending|';
+  function httpErr(r){return new Error(r.status===401||r.status===403?'권한 없음 — 직원 로그인이 필요해요 (HTTP '+r.status+')':'HTTP '+r.status);}
   function send(o){o=clean(o);
     if(!url){lsSet(o);return Promise.resolve(true);}
-    return fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return true;});}
+    if(!Crypt.ok()||!Crypt.pw())return Promise.reject(new Error('매장 비밀번호를 먼저 설정해 주세요 (기기 정보도 암호화해서 보내요)'));
+    var body=Object.assign({},o);delete body.id;delete body.ts;delete body.st;
+    return Crypt.enc(body,AADP+o.id).then(function(e){var w={id:o.id,ts:o.ts,v:2,e:e};if(o.k)w.k=o.k;
+      return FA.afetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(w)});})
+      .then(function(r){if(!r.ok)throw httpErr(r);return true;});}
   function clear(){
     if(!url){lsSet(null);return Promise.resolve(true);}
-    return fetch(url,{method:'DELETE'}).then(function(r){return r.ok;});}
+    return FA.afetch(url,{method:'DELETE'}).then(function(r){return r.ok;});}
+  function opn(raw){
+    if(!raw)return null;
+    if(typeof raw.e!=='string'||!raw.e)return clean(raw);
+    var id=String(raw.id||''),ts=+raw.ts||0;
+    return Crypt.dec(raw.e,AADP+id).then(function(b){var o=Object.assign({},b,{id:id,ts:ts});if(raw.k)o.k=raw.k;if(raw.st)o.st=raw.st;return clean(o);},
+      function(){var r={id:id,ts:ts,ef:Crypt.pw()?'bad':'nopw',p:[]};if(raw.k)r.k=raw.k;if(raw.st==='done'||raw.st==='timeout')r.st=raw.st;return r;});}
   function get(){
     if(!url)return Promise.resolve(clean(lsGet()));
-    return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(clean);}
+    return FA.afetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw httpErr(r);return r.json();}).then(opn);}
   function mark(id,st){ // 태블릿 → PC 상태 알림(완료/시간초과). 20초 뒤 노드 삭제
     return get().then(function(cur){
       if(!cur||cur.id!==id)return false;
       var pr;
       if(!url){cur.st=st;lsSet(cur);pr=Promise.resolve(true);}
-      else pr=fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({st:st})}).then(function(r){return r.ok;});
+      else pr=FA.afetch(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({st:st})}).then(function(r){return r.ok;});
       return pr.then(function(ok){
         if(!ok)return clear();
         setTimeout(function(){get().then(function(c){if(c&&c.id===id&&c.st)clear();},function(){});},20000);return true;});
     }).catch(function(){return clear().catch(function(){return false;});});}
   function listen(cb){
     var lastKey='?';
-    function emit(v){var k=v?v.id+'/'+v.ts+'/'+(v.st||''):'';if(k!==lastKey){lastKey=k;cb(v);}}
+    function emit(v){var k=v?v.id+'/'+v.ts+'/'+(v.st||'')+'/'+(v.ef||''):'';if(k!==lastKey){lastKey=k;cb(v);}}
     function poll(){get().then(emit,function(){});}
     if(!url){
       subs.push(function(v){emit(clean(v));});
       window.addEventListener('storage',function(e){if(e.key===LS||e.key===null)poll();});
       setInterval(poll,2000);poll();return;}
     var es=null;
-    if(window.EventSource){try{es=new EventSource(url);
-      es.addEventListener('put',poll);es.addEventListener('patch',poll);
-      es.onerror=function(){};}catch(e){es=null;}}
-    setInterval(poll,es?10000:2000);poll();
+    function openES(){FA.aurl(url).then(function(u){try{if(es)es.close();es=new EventSource(u);
+      es.addEventListener('put',poll);es.addEventListener('patch',poll);es.addEventListener('auth_revoked',function(){openES();});
+      es.onerror=function(){};}catch(e){es=null;}});}
+    if(window.EventSource){openES();if(FA.on)setInterval(openES,50*60000);FA.sub(function(){openES();});}
+    setInterval(poll,window.EventSource?10000:2000);poll();
   }
   /* v3.0: 태블릿 상태 {k(서류 종류), s(단계), ts} — 손님 개인정보는 넣지 않아요 */
   var surl=base?base+'/'+FIREBASE_PATH+'_status.json':'',LSS='semophone_tabstat_v1';
   function putStatus(o){
     if(!surl){try{localStorage.setItem(LSS,JSON.stringify(o));}catch(e){}return Promise.resolve(true);}
-    return fetch(surl,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return true;});}
+    return FA.afetch(surl,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return true;});}
   function getStatus(){
     if(!surl){var v=null;try{v=JSON.parse(localStorage.getItem(LSS)||'null');}catch(e){}return Promise.resolve(v);}
-    return fetch(surl,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
-  return {send:send,clear:clear,get:get,mark:mark,listen:listen,putStatus:putStatus,getStatus:getStatus,mode:url?'Firebase 실시간 전달 ('+base.replace(/^https?:\/\//,'')+')':'같은 기기 테스트 모드 (Firebase 주소 미설정 — 같은 브라우저의 다른 탭으로만 전달)'};
+    return FA.afetch(surl,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  return {send:send,clear:clear,get:get,mark:mark,listen:listen,putStatus:putStatus,getStatus:getStatus,fb:!!url,mode:url?'Firebase 실시간 전달 ('+base.replace(/^https?:\/\//,'')+')':'같은 기기 테스트 모드 (Firebase 주소 미설정 — 같은 브라우저의 다른 탭으로만 전달)'};
 })();
 
 /* ---------- v3.1 비대면 1회용 링크 ----------
@@ -1151,7 +1213,7 @@ var RT=(function(){
   var base=(FIREBASE_DB_URL||'').replace(/\/+$/,'');
   var mp=base+'/'+FIREBASE_PATH+'_remote',fp=base+'/'+FIREBASE_PATH+'_rfile';
   function j(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
-  function req(u,m,body){return fetch(u,{method:m,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(j);}
+  function req(u,m,body){return FA.afetch(u,{method:m,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(j);}
   return {
     list:function(){return req(mp+'.json','GET');},
     get:function(t){return req(mp+'/'+t+'.json','GET');},
@@ -1397,7 +1459,7 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v4.5 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'미개봉 자급제 매매계약서 v4.5 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v4.5 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v4.5 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v4.5 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
+var STOPSUB={used:'중고폰 매매계약서 v5.0 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'미개봉 자급제 매매계약서 v5.0 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v5.0 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v5.0 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v5.0 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
 function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];
@@ -1491,6 +1553,7 @@ function staffInit(){
   }
   $('bSend').onclick=function(){
     $('smsg').textContent='';
+    if(Transport.fb&&(!Crypt.ok()||!Crypt.pw())){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 기기 정보도 매장 비밀번호로 암호화해서 보내요.';return;}
     if(SK==='mvno'){
       if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 골라 주세요.';return;}
       var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 적어 주세요.';return;}
@@ -1948,7 +2011,7 @@ function custInit(){
   window.addEventListener('popstate',onPop);
   window.addEventListener('beforeunload',function(e){if((isTablet&&(D||tInt)||isRemote)&&step>=1&&step<=NSTEP){e.preventDefault();e.returnValue='';return '';}});
 }
-function pwDialogT(){pwDialog();var y=$('pwY').onclick;$('pwY').onclick=function(){y();pwRefresh();};}
+function pwDialogT(){pwDialog();var y=$('pwY').onclick;$('pwY').onclick=function(){y();pwRefresh();efShown='';banner('');if(isTablet)Transport.get().then(onPending,function(){});};}
 /* 단계 이동 + 안드로이드 뒤로가기 */
 function showStep(n){
   step=n;var inF=n>=1&&n<=NSTEP,sec=inF?secOf(n):'';
@@ -2392,8 +2455,13 @@ function attach(v,r,resend){
   refreshDyn();renderPreview();if(!tInt)timerStart();
   toast(sw?'서류가 「'+KN[vk]+'」(으)로 바뀌었어요':(resend?'직원이 서류를 고쳐서 다시 보냈어요':(secOf(step)==='preview'?'정보가 왔어요. 서류를 확인해 주세요':'직원이 정보를 보냈어요')),sw?5000:2600);}
 var opening=false,doneIds={},sess=0;
+var efShown='';
 function onPending(v){
   if(!isTablet||previewOnly)return;
+  if(v&&v.ef){if(!v.st&&efShown!==v.id+v.ef){efShown=v.id+v.ef;
+      var em=v.ef==='nopw'?'[직원] 이 태블릿에 매장 비밀번호가 없어서 PC에서 보낸 서류를 열 수 없어요. 서류 고르는 화면 아래 [직원] 설정에서 PC와 같은 비밀번호를 넣어 주세요.':'[직원] 매장 비밀번호가 PC와 달라서 PC에서 보낸 서류를 열 수 없어요. 서류 고르는 화면 아래 [직원] 설정에서 PC와 같은 비밀번호로 맞춰 주세요.';
+      banner(em);toast(em,7000);}
+    return;}
   if(v&&(v.st||doneIds[v.id]))return; // 완료·시간초과된 서류
   if(v&&!D&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
   if(!v||opening)return;
@@ -2438,7 +2506,37 @@ function route(){
     setInterval(function(){if(isTablet&&!previewOnly)pushStatus(true);},60000);return;}
   $('cust').classList.add('hide');$('staff').classList.remove('hide');
 }
-staffInit();route();
+/* ---------- v5.0 로그인 화면 ---------- */
+function loginOpen(forTablet){
+  $('lgErr').textContent='';$('lgPw').value='';if(!$('lgEm').value&&FA.email())$('lgEm').value=FA.email();
+  $('loginSub').textContent=forTablet?'매장 태블릿 계정으로 한 번만 로그인해 두면 계속 유지돼요.':'직원 계정으로 로그인해 주세요. 담당자 이름이 자동으로 들어가요.';
+  $('lgKeep').parentNode.classList.toggle('hide',!!forTablet);$('lgKeep').checked=true;
+  $('lgN').classList.toggle('hide',!forTablet);$('lgN').onclick=function(){$('loginM').classList.add('hide');};
+  $('loginM').classList.remove('hide');setTimeout(function(){($('lgEm').value?$('lgPw'):$('lgEm')).focus();},50);
+  function go(){var em=$('lgEm').value.trim(),pw=$('lgPw').value;if(!em||!pw){$('lgErr').textContent='이메일과 비밀번호를 넣어 주세요';return;}
+    $('lgY').disabled=true;$('lgY').textContent='로그인 중…';$('lgErr').textContent='';
+    FA.signIn(em,pw,forTablet?true:$('lgKeep').checked).then(function(){$('lgY').disabled=false;$('lgY').textContent='로그인';$('loginM').classList.add('hide');authUI();toast(forTablet?'태블릿이 로그인됐어요':FA.name()+'님, 로그인됐어요');},
+      function(e){$('lgY').disabled=false;$('lgY').textContent='로그인';$('lgErr').textContent=e&&e.message||'로그인하지 못했어요';});}
+  $('lgY').onclick=go;$('lgPw').onkeydown=function(e){if(e.key==='Enter')go();};$('lgEm').onkeydown=function(e){if(e.key==='Enter')$('lgPw').focus();};}
+function authUI(){
+  if(!FA.on)return;
+  var u=FA.user(),nm=FA.name();
+  if(!isTablet&&!isRemote){
+    $('authBar').classList.toggle('hide',!u);$('authNm').textContent=nm;
+    var sel=$('sMgr');
+    if(u&&nm){if(![].some.call(sel.options,function(o){return o.value===nm;})){var op=document.createElement('option');op.textContent=nm;sel.appendChild(op);}sel.value=nm;sel.disabled=true;sel.title='로그인한 직원 이름이 자동으로 들어가요';}
+    else{sel.disabled=false;sel.title='';}
+    if(!u)loginOpen(false);}
+  if(isTablet){$('tAuthWrap').classList.remove('hide');$('tAuthSt').textContent=u?(FA.email()||'됨'):'안 됨';$('tAuthSt').className=u?'on':'off';
+    $('bLoginT').textContent=u?'[직원] 다시 로그인':'[직원] 로그인';$('authWarnT').classList.toggle('hide',!!u);}
+}
+function authInit(){
+  if(!FA.on)return;
+  $('bLogout').onclick=function(){if(window.confirm('로그아웃할까요?'))FA.signOut();};
+  $('bLoginT').onclick=function(){loginOpen(true);};
+  FA.sub(function(){authUI();});
+  FA.token();authUI();}
+staffInit();route();authInit();
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
 window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(location.hash))route();});

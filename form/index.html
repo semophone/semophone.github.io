@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v2.1</title>
+<title>세모폰 전자서류 v2.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -270,7 +270,7 @@ input,select,textarea{font:inherit;color:inherit}
 
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide">
-  <div class="top"><b>세모폰 전자서류 · 직원용</b><span>중고폰 매매계약서 v2.1 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기</span></div>
+  <div class="top"><b>세모폰 전자서류 · 직원용</b><span>중고폰 매매계약서 v2.2 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기</span></div>
   <div class="wrap">
     <div class="card">
       <div class="c1h"><h2>1. UPM 출고 엑셀 행 붙여넣기 · 또는 직접 입력</h2><button class="btn blue" id="bMan" type="button">직접 입력</button></div>
@@ -508,7 +508,7 @@ input,select,textarea{font:inherit;color:inherit}
       카톡·MMS 버튼을 누르면 손님 번호 <b id="outPhone"></b> 이(가) 자동으로 복사돼요.<br>
       <b>카톡</b>: 공유창에서 카카오톡 선택 / 처음 손님이면 친구추가 → 연락처로 추가에 번호 붙여넣기<br>
       <b>MMS</b>: 메시지 앱 선택 후 받는 사람에 번호 붙여넣기<br>
-      <b>전화번호 저장</b>: 연락처 파일(<span id="outVcf"></span>)이 받아져요. 알림·다운로드에서 열면 연락처 저장 화면이 떠요
+      <b>전화번호 저장</b>: 연락처 파일이 받아져요 (저장 이름: <span id="outVcf"></span>). 알림·다운로드에서 열면 연락처 저장 화면이 떠요
     </div>
     <button class="btn gray" id="bNew" style="width:100%;min-height:64px;font-size:21px;margin-top:18px">새 서류 (입력·서명 모두 지우기)</button>
     <button class="btn sub" id="bBack" style="width:100%;margin-top:10px">고칠 게 있어요 (서명 화면으로)</button>
@@ -578,7 +578,7 @@ var FIREBASE_PATH='pending/s786505b49ab501d3';
 <script>
 (function(){
 'use strict';
-var VER='SMP-F01e v2.1 (2026.12)';
+var VER='SMP-F01e v2.2 (2026.12)';
 var CARRIERS=['SKT','KT','LGU+','알뜰폰'];
 var BANKS=['국민','신한','우리','하나','농협','IBK기업','카카오뱅크','토스뱅크','케이뱅크','새마을금고','우체국','SC제일','수협','신협','iM뱅크(대구)','부산','경남','광주','전북','기타 직접입력'];
 var ETC='기타 직접입력',ETC2='직접 입력';
@@ -1305,7 +1305,7 @@ function finish(){
   .then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});})
   .then(function(blob){cap.innerHTML='';outBlob=blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
     outName='매매계약서_'+C.name.replace(/[\\\/:*?"<>|\s]/g,'')+'_'+st.file+'.png';
-    $('outImg').src=outUrl;$('outName').textContent=outName;$('outPhone').textContent=C.phone;$('outVcf').textContent=vcfName()+'.vcf';
+    $('outImg').src=outUrl;$('outName').textContent=outName;$('outPhone').textContent=C.phone;$('outVcf').textContent=vcfName();
     b.disabled=false;b.textContent='작성 완료';
     timerStop();if(curId)doneIds[curId]=1;go(6);
     if(!previewOnly&&curId)Transport.mark(curId,'done');})
@@ -1324,12 +1324,18 @@ function shareOut(kind){
     if(can){return navigator.share({files:[file],title:'세모폰 매매계약서'}).then(function(){toast(pre+(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요':'메시지 앱에서 번호를 붙여넣어 주세요'),4000);},function(e){if(e&&e.name!=='AbortError')toast('공유창을 열 수 없어요: '+e.message);});}
     download();toast(pre+'이 기기는 공유창을 못 열어서 이미지를 저장했어요. '+(kind==='kakao'?'카카오톡':'메시지')+' 앱에서 사진으로 보내 주세요.',6000);
   });}
-function vcfName(){var n=new Date();return '매입_'+C.name+'_'+pad(n.getMonth()+1)+pad(n.getDate());}
+/* 연락처 저장 이름: "홍길동님 S26U매입 261203" (v2.2) */
+function shortModel(t){t=String(t||'').replace(/\(.*?\)/g,' ').replace(/갤럭시|galaxy/gi,' ').replace(/\d+\s*(GB|TB|기가|테라)\b/gi,' ').replace(/(블랙|화이트|실버|그레이|블루|그린|핑크|퍼플|골드|레드|옐로우|티타늄\S*|색상\S*)/g,' ');
+  t=t.replace(/울트라|ultra/gi,'U').replace(/프로\s*맥스|pro\s*max/gi,'PM').replace(/플러스|plus|\+/gi,'+').replace(/프로|pro/gi,'P').replace(/아이폰|iphone/gi,'아이폰');
+  t=t.replace(/\s+/g,'').toUpperCase();return t.slice(0,10)||'폰';}
+function vcfName(){var n=new Date(),ps=(D&&D.p)||[],m=ps.length?shortModel(ps[0][1]||ps[0][0]):'';
+  if(ps.length>1)m+='외'+(ps.length-1);
+  return C.name+'님 '+m+'매입 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());}
 function saveVcf(){
   var nm=vcfName(),tel=C.phone;
   var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:'+nm+';;;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
   var blob=new Blob([v],{type:'text/x-vcard;charset=utf-8'}),u=URL.createObjectURL(blob);
-  var a=document.createElement('a');a.href=u;a.download=nm.replace(/[\\\/:*?"<>|\s]/g,'')+'.vcf';document.body.appendChild(a);a.click();
+  var a=document.createElement('a');a.href=u;a.download=nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf';document.body.appendChild(a);a.click();
   setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
   toast('연락처 파일을 받았어요. 알림(또는 다운로드)에서 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',6000);}
 /* C → 화면 */

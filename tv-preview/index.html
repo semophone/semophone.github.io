@@ -60,6 +60,8 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 .card span{font-size:62px;font-weight:900;letter-spacing:-2px;line-height:1.1;white-space:nowrap}
 
 /* 2 매입: 종이 바탕, 밝은 요소는 아래 주황 단계 띠 하나 */
+.s-buy .buyart{position:absolute;right:64px;bottom:276px;width:450px;height:450px}
+.s-buy .buyart svg{width:100%;height:100%}
 .s-buy .title{font-size:176px;line-height:1.06;margin-top:16px;letter-spacing:-5px}
 .steps{position:absolute;left:0;right:0;bottom:0;height:244px;background:var(--orange);display:flex;padding:0 120px}
 .steps .st{flex:auto;display:flex;align-items:center;gap:24px;padding-left:40px;border-left:3px solid rgba(31,27,22,.18)}
@@ -179,7 +181,7 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 <script>
 /* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
-var APP_VERSION = "3.8.2-20261205";
+var APP_VERSION = "3.9-20261205";
 
 /* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
 var SEMO = "<svg viewBox=\"671 313 472 472\" fill=\"currentColor\"><path d=\"M1133.9 500.2L1131.2 488.6L1127.8 477.2L1123.9 466L1119.4 455.1L1114.4 444.3L1108.8 433.8L1102.6 423.7L1096 413.8L1088.9 404.3L1081.3 395.2L1073.2 386.5L1064.8 378.2L1055.9 370.4L1046.6 363L1036.9 356.1L1026.9 349.7L1016.6 343.8L1006 338.4L995.2 333.6L984.1 329.4L972.8 325.7L961.3 322.7L949.7 320.2L938 318.3L926.2 317L914.4 316.3L902.5 316.2L890.6 316.7L878.8 317.8L867.1 319.5L855.4 321.9L843.9 324.8L832.6 328.3L821.4 332.3L810.5 337L799.8 342.2L789.4 347.9L779.4 354.1L769.6 360.9L760.2 368.1L751.2 375.8L742.6 384L734.4 392.6L726.6 401.6L719.4 411L712.6 420.7L706.3 430.8L700.6 441.2L745.9 464.8L750.4 456.7L755.3 448.8L760.6 441.2L766.3 433.9L772.3 426.9L778.7 420.2L785.4 413.8L792.4 407.8L799.8 402.2L807.4 396.9L815.2 392L823.3 387.5L831.7 383.5L840.2 379.9L848.9 376.7L857.7 374L866.7 371.7L875.8 369.9L884.9 368.6L894.2 367.7L903.4 367.3L912.7 367.4L921.9 367.9L931.1 368.9L940.2 370.4L949.3 372.3L958.2 374.7L967 377.6L975.7 380.9L984.2 384.7L992.4 388.8L1000.5 393.4L1008.3 398.4L1015.8 403.8L1023 409.5L1030 415.7L1036.6 422.1L1042.9 428.9L1048.8 436L1054.4 443.5L1059.5 451.1L1064.3 459.1L1068.7 467.2L1072.6 475.6L1076.1 484.2L1079.2 492.9L1081.8 501.8L1083.9 510.8ZM1133.9 500.2M681.1 418.2L693.1 504.8L774.1 471.9ZM681.1 418.2M679.4 596.8L682.2 608.3L685.5 619.7L689.5 630.9L693.9 641.9L699 652.6L704.6 663.1L710.7 673.3L717.3 683.1L724.5 692.6L732.1 701.7L740.1 710.4L748.6 718.7L757.5 726.6L766.8 734L776.4 740.9L786.4 747.3L796.7 753.2L807.3 758.5L818.2 763.3L829.3 767.5L840.6 771.2L852 774.3L863.6 776.8L875.3 778.7L887.1 780L899 780.7L910.9 780.8L922.7 780.3L934.5 779.1L946.3 777.4L957.9 775.1L969.4 772.2L980.8 768.7L991.9 764.6L1002.8 760L1013.5 754.8L1023.9 749.1L1034 742.8L1043.8 736.1L1053.1 728.8L1062.2 721.1L1070.8 712.9L1079 704.3L1086.7 695.3L1094 686L1100.7 676.2L1107 666.1L1112.8 655.8L1067.4 632.2L1062.9 640.2L1058 648.1L1052.8 655.7L1047.1 663L1041.1 670.1L1034.7 676.8L1028 683.1L1020.9 689.1L1013.6 694.8L1006 700.1L998.1 704.9L990 709.4L981.7 713.4L973.2 717.1L964.5 720.2L955.6 723L946.6 725.2L937.6 727L928.4 728.4L919.2 729.3L909.9 729.7L900.7 729.6L891.4 729.1L882.2 728L873.1 726.6L864 724.6L855.1 722.2L846.3 719.3L837.7 716L829.2 712.3L820.9 708.1L812.9 703.5L805.1 698.5L797.6 693.2L790.3 687.4L783.4 681.3L776.8 674.8L770.5 668L764.5 660.9L759 653.5L753.8 645.8L749 637.9L744.7 629.7L740.7 621.3L737.2 612.8L734.2 604L731.6 595.2L729.4 586.2ZM679.4 596.8M1132.2 678.7L1120.2 592.1L1039.3 625ZM1132.2 678.7\"/><path fill-rule=\"evenodd\" d=\"M863.5 667L949.9 667C965.8 667 978.7 654.1 978.7 638.2L978.7 458.8C978.7 442.9 965.8 430 949.9 430L863.5 430C847.5 430 834.6 442.9 834.6 458.8L834.6 638.2C834.6 654.1 847.5 667 863.5 667ZM863.5 667M864.9 651.1L948.4 651.1C956.4 651.1 962.9 644.7 962.9 636.7L962.9 460.2C962.9 452.3 956.4 445.8 948.4 445.8L864.9 445.8C856.9 445.8 850.5 452.3 850.5 460.2L850.5 636.7C850.5 644.7 856.9 651.1 864.9 651.1ZM864.9 651.1M914.6 460.2C914.6 455.9 911.1 452.3 906.7 452.3C902.3 452.3 898.8 455.9 898.8 460.2C898.8 464.6 902.3 468.2 906.7 468.2C911.1 468.2 914.6 464.6 914.6 460.2\"/></svg>";
@@ -206,6 +208,16 @@ var SLOGAN = "<svg viewBox=\"308 1434 1197 74\" fill=\"currentColor\"><path d=\"
 
 /* ---------- 큰 그림 (판매·복원·알뜰폰) ---------- */
 var ART = {
+  buy:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#EFE9DF"/>'+
+    '<rect x="180" y="70" width="280" height="500" rx="46" fill="#fff" stroke="#1F1B16" stroke-width="14"/>'+
+    '<path d="M290 114h60" stroke="#1F1B16" stroke-width="12" stroke-linecap="round"/>'+
+    '<rect x="226" y="430" width="188" height="18" rx="9" fill="#E6DFD3"/><rect x="226" y="466" width="120" height="18" rx="9" fill="#E6DFD3"/>'+
+    '<g transform="translate(70 222)"><rect width="470" height="170" rx="30" fill="#fff" stroke="#1F1B16" stroke-width="12"/>'+
+    '<circle cx="88" cy="85" r="50" fill="#F26B21"/><path d="M64 86l17 17 32-34" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<text x="162" y="80" font-family="SemoSans,sans-serif" font-weight="900" font-size="56" fill="#1F1B16" letter-spacing="-2">입금 완료</text>'+
+    '<text x="164" y="130" font-family="SemoSans,sans-serif" font-weight="700" font-size="34" fill="#7A7064" letter-spacing="-1">중고폰 매입대금</text></g>'+
+    '<path d="M560 168l34-30M572 214h44M548 128l10-40" stroke="#F26B21" stroke-width="14" stroke-linecap="round"/>'+
+    '</svg>',
   rescue:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#211F1C"/>'+
     '<rect x="200" y="110" width="230" height="430" rx="42" fill="#2F3036" stroke="#8B8E97" stroke-width="12"/>'+
     '<path d="M300 116l26 92-48 60 60 84-30 70" fill="none" stroke="#C9CBD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
@@ -240,6 +252,7 @@ var SCENES = [
   { id:'buy', sec:12, cls:'s-buy', html:
     '<div class="kicker in d1">중고폰 삽니다</div>'+
     '<div class="title in d1"><span class="hl">비싸게 사고,</span><br>바로 입금 합니다.</div>'+
+    '<div class="buyart in d2">'+ART.buy+'</div>'+
     '<div class="steps in d2">'+
       '<div class="st"><i>1</i><b>접수</b></div>'+
       '<div class="st"><i>2</i><b>검수·가격 안내</b></div>'+

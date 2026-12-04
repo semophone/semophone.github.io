@@ -126,7 +126,7 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 <script>
 /* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
-var APP_VERSION = "1.1-20261204";
+var APP_VERSION = "1.2-20261204";
 
 /* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
 var I = {
@@ -230,11 +230,20 @@ var SCENES = [
 
 /* ---------- 화면 크기 맞추기 (1920×1080 → 화면 전체) ---------- */
 var stage = document.getElementById('stage');
+function viewSize(){
+  /* 일부 TV 브라우저(Fully Kiosk)는 1920px 폭으로 그려 놓고 실제로는 960×540만 보여 준다.
+     실제로 보이는 크기(visualViewport·screen) 중 가장 작은 값을 기준으로 맞춘다. */
+  var w = window.innerWidth, h = window.innerHeight, vv = window.visualViewport;
+  if (vv && vv.width && vv.height) { w = Math.min(w, vv.width); h = Math.min(h, vv.height); }
+  if (screen && screen.width && screen.height && screen.width < w * 0.9) { w = screen.width; h = Math.min(h, screen.height); }
+  return { w: w, h: h };
+}
 function fit(){
-  var sx = window.innerWidth/1920, sy = window.innerHeight/1080;
+  var v = viewSize();
+  var sx = v.w/1920, sy = v.h/1080;
   stage.style.transform = 'scale('+sx+','+sy+')';
 }
-window.addEventListener('resize', fit); fit();
+window.addEventListener('resize', fit); if(window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
 /* ---------- TV 글자 확대(텍스트 줌) 보정 ----------
    일부 TV 브라우저는 시스템 글꼴 크기 설정 때문에 글자만 크게 키운다.
@@ -273,7 +282,7 @@ if(/[?&]debug/.test(location.search)){setInterval(function(){
   var c=document.createElement('canvas').getContext('2d');c.font='700 100px SemoSans';
   d.textContent='inner '+window.innerWidth+'x'+window.innerHeight+'  dpr '+window.devicePixelRatio+
    '\nscreen '+screen.width+'x'+screen.height+'  textzoom-fix '+tzApplied.toFixed(3)+
-   '\nstage '+Math.round(stage.getBoundingClientRect().width)+'x'+Math.round(stage.getBoundingClientRect().height);
+   '\nvv '+(window.visualViewport?Math.round(visualViewport.width)+'x'+Math.round(visualViewport.height):'-')+'  fit '+viewSize().w+'x'+viewSize().h+'\nstage '+Math.round(stage.getBoundingClientRect().width)+'x'+Math.round(stage.getBoundingClientRect().height);
 },1000);}
 
 /* ---------- 장면 만들기·돌리기 ---------- */

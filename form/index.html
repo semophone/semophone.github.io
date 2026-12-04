@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v3.3</title>
+<title>세모폰 전자서류 v3.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -359,6 +359,8 @@ a.tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;marg
 #rFoot{display:none;text-align:center;padding:8px 12px 28px}
 body.remote #rFoot{display:block}
 body.remote #f_dep{display:none!important}
+.paynote{margin:-2px 0 10px;padding:9px 12px;background:#fff7f1;border-left:4px solid var(--o);border-radius:6px;font-size:clamp(15px,4.2vw,18px);font-weight:700;color:#333;word-break:keep-all}
+body.remote #tDone{display:none!important}
 /* ===== v3.3: 확인사항 레이아웃 고정 · 가독성 · 전화 버튼 ===== */
 .ckc{font-size:clamp(17px,4.7vw,20px);line-height:1.6;padding:16px 14px;margin-top:12px;gap:12px}
 .ckc .st{flex:0 0 5.6em;width:5.6em;text-align:center;white-space:nowrap;font-size:14px;align-self:center;padding:4px 0;border-radius:999px;background:#f3eeea}
@@ -595,6 +597,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
         <input class="big hide" id="cBankEtc" style="margin-top:8px" maxlength="20" placeholder="은행 이름 직접 입력"><div class="err"></div></div>
       <div class="fld" id="f_acct"><div class="q"><span class="req">*</span> 계좌번호 <small>숫자만</small></div>
         <input class="big" id="cAcct" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="20" placeholder="숫자만 입력"><div class="err"></div></div>
+      <div class="fld" id="f_dep"><p class="paynote">이 계좌로 10분 안팎에 입금돼요.</p><div class="q"><span class="req">*</span> 입금 확인 방법</div><div class="chips c2" id="cDep"></div><div class="err"></div></div>
       <div class="fld" id="f_holder"><div class="q">예금주</div><div class="rob" id="holderShow"></div><div class="err"></div>
         <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700">미성년자 매입 대금은 법정대리인 계좌로만 지급합니다. 법정대리인 명의 계좌를 적어 주세요.</div></div>
       <label class="tog" id="hdTog"><input type="checkbox" id="hd"> 예금주가 판매자와 달라요</label>
@@ -606,7 +609,6 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
           <input class="big hide" id="hWhyEtc" style="margin-top:8px" maxlength="40" placeholder="사유 직접 입력"><div class="err"></div></div>
         <p class="hint">다음 단계에서 예금주 입금 요청 동의가 필요해요.</p>
       </div>
-      <div class="fld" id="f_dep"><div class="q">입금 확인 방법 <small>선택</small></div><div class="chips c2" id="cDep"></div><div class="err"></div></div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
     </div></section>
@@ -674,6 +676,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
   </div>
   <div id="cDone" class="done hide">
     <h2 style="color:var(--o);margin:4px 0 10px">작성이 끝났어요</h2>
+    <div class="rdone" id="tDone"><div class="rd1">수고하셨습니다.</div><div class="rd2" id="tDone2">10분 내로 입금 예정입니다.</div></div>
     <div class="rdone hide" id="rDone"><div class="rd1">수고하셨습니다.</div><div class="rd2">10분 내로 입금 예정입니다.</div><div class="rd3">아래 [이미지 저장]으로 계약서를 보관하실 수 있어요.</div><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
     <img id="outImg" alt="작성된 서류">
     <div id="outName" style="font-size:13px;color:#777;margin-top:4px"></div>
@@ -774,7 +777,7 @@ var FIREBASE_PATH='pending/s786505b49ab501d3';
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v3.3 (2026.12)',sealed:'SMP-F02e v3.3 (2026.12)',mvno:'SMP-F03e v3.3 (2026.12)'};
+var VERS={used:'SMP-F01e v3.4 (2026.12)',sealed:'SMP-F02e v3.4 (2026.12)',mvno:'SMP-F03e v3.4 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
 var KN={used:'중고폰 매매',sealed:'미개봉·유심기변',mvno:'알뜰폰 개통'};
@@ -804,7 +807,6 @@ function nlbr(t){return esc(t).replace(/\n/g,'<br>');}
 function isEvent(n){return /^\[(선착순 행사|비대면 혜택)\]/.test(n.t);}
 var NOTICES={};
 NOTICES.used=[
-  {r:0,nr:1,t:'거래대금은 10분 안팎으로 입금돼요.\n바쁘시면 입금 후 문자로 알려 드려요.'},
   {r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
   {r:1,t:'기기변경 또는 해지를 마친 공기계로 매입해요. 개통 중인 경우 다른 서류를 작성해야 하고 매입가가 낮아져요.'},
   {r:1,t:'변심으로 인한 판매 취소는 할 수 없어요.'},
@@ -813,7 +815,6 @@ NOTICES.used=[
   {r:0,t:EV_USED},
   {r:0,t:EV_REMOTE}];
 NOTICES.sealed=[
-  {r:0,nr:1,t:'거래대금은 10분 안팎으로 입금돼요.\n바쁘시면 입금 후 문자로 알려 드려요.'},
   {r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
   {r:1,t:'판매 후 취소는 절대 불가해요. 신중한 결정 부탁드려요.'},
   {r:1,t:'판매 후 정지, 분실 등으로 기기를 못 쓰게 되면 거래액과 추가 발생 비용(배송비, 배상금 등)을 부담하셔야 해요.'},
@@ -1221,7 +1222,7 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v3.3 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기',sealed:'미개봉·유심기변 매매계약서 v3.3 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v3.3 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
+var STOPSUB={used:'중고폰 매매계약서 v3.4 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기',sealed:'미개봉·유심기변 매매계약서 v3.4 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v3.4 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
 function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];
@@ -1482,6 +1483,7 @@ var FLD={
     if(u.phone&&!vTel(u.phone))return '!사용자 연락처를 끝까지 적어 주세요';return '';}},
   urel:{s:'info',vis:function(){return C.us==='diff';},chk:function(){return C.u.rel&&(C.u.rel!==ETC||C.u.relEtc)?'':'판매자와의 관계를 골라 주세요';}},
   bank:{s:'info',chk:function(){return C.bank&&(C.bank!==ETC||C.bankEtc)?'':'은행을 골라 주세요';}},
+  dep:{s:'info',vis:function(){return !isRemote&&KIND!=='mvno';},chk:function(){return C.dep?'':'입금 확인 방법을 골라 주세요';}},
   acct:{s:'info',chk:function(){return !C.acct?'계좌번호를 적어 주세요':(C.acct.length>=8?'':'!계좌번호를 끝까지 적어 주세요');}},
   hname:{s:'info',vis:function(){return hdOnC(C);},chk:function(){return C.h.name?'':'예금주 이름을 적어 주세요';}},
   hrel:{s:'info',vis:function(){return hdOnC(C);},chk:function(){return C.h.rel&&(C.h.rel!==ETC||C.h.relEtc)?'':'관계를 골라 주세요';}},
@@ -1655,7 +1657,7 @@ function custInit(){
   chips($('uRel'),REL_U,function(v){C.u.rel=v;C.relAuto=false;onAny(['urel']);});
   chips($('cBank'),BANKS,function(v){C.bank=v;onAny(['bank']);});
   chips($('cBuy'),BUY,function(v){C.buy=v;onAny(['buy']);});
-  chips($('cDep'),['입금 후 문자 주세요','입금 확인하고 갈게요'],function(v){C.dep=v?(v.indexOf('문자')>0?'sms':'wait'):'';onAny();});
+  chips($('cDep'),['입금 후 문자 주세요','입금 확인하고 갈게요'],function(v){C.dep=v?(v.indexOf('문자')>0?'sms':'wait'):'';onAny(['dep']);});
   chips($('hRel'),REL_H,function(v){C.h.rel=v;onAny(['hrel']);});
   chips($('hWhy'),WHY_H,function(v){C.h.why=v;onAny(['hwhy']);});
   chips($('gRel'),REL_G,function(v){C.g.rel=v;onAny(['grel']);});
@@ -1935,6 +1937,7 @@ function finish(){
   .then(function(blob){if(!isRemote)return blob;b.textContent='보내는 중…';return remoteUpload(blob,st).then(function(){return blob;});})
   .then(function(blob){cap.innerHTML='';outBlob=blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
     outName=({used:'매매계약서_',sealed:'미개봉매매계약서_',mvno:'알뜰폰개통서류_'})[KIND]+(C.name||'').replace(/[\\\/:*?"<>|\s]/g,'')+'_'+st.file+(blob.type==='image/jpeg'?'.jpg':'.png');
+    $('tDone2').textContent=KIND==='mvno'?'개통 서류를 보내 드릴게요.':'10분 내로 입금 예정입니다.';
     $('outImg').src=outUrl;$('outName').textContent=outName;$('outPhone').textContent=C.phone;$('outVcf').textContent=vcfName();
     b.disabled=false;b.textContent='작성 완료';
     timerStop();if(curId)doneIds[curId]=1;go(DONE);

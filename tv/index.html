@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>세모폰 TV</title>
-<style>
+<style>html,body{-webkit-text-size-adjust:none;text-size-adjust:none}
 @font-face{font-family:"SemoSans";font-weight:500;font-display:block;src:url("fonts/semosans-500.woff2") format("woff2");}
 @font-face{font-family:"SemoSans";font-weight:700;font-display:block;src:url("fonts/semosans-700.woff2") format("woff2");}
 @font-face{font-family:"SemoSans";font-weight:900;font-display:block;src:url("fonts/semosans-900.woff2") format("woff2");}
@@ -126,7 +126,7 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 <script>
 /* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
-var APP_VERSION = "1.0-20261204";
+var APP_VERSION = "1.1-20261204";
 
 /* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
 var I = {
@@ -235,6 +235,46 @@ function fit(){
   stage.style.transform = 'scale('+sx+','+sy+')';
 }
 window.addEventListener('resize', fit); fit();
+
+/* ---------- TV 글자 확대(텍스트 줌) 보정 ----------
+   일부 TV 브라우저는 시스템 글꼴 크기 설정 때문에 글자만 크게 키운다.
+   캔버스(확대 영향 없음)와 실제 글자 폭을 비교해 비율만큼 되돌린다. */
+var tzApplied = 1;
+function fixTextZoom(){
+  try{
+    var t='가나다라마바사아자차';
+    var sp=document.createElement('span');
+    sp.style.cssText='position:absolute;left:-9999px;top:0;white-space:nowrap;font:700 100px SemoSans;letter-spacing:0';
+    sp.textContent=t; document.body.appendChild(sp);
+    real=sp.offsetWidth; document.body.removeChild(sp);
+    var c=document.createElement('canvas').getContext('2d'); c.font='700 100px SemoSans';
+    var ideal=c.measureText(t).width;
+    if(!ideal||!real) return;
+    var r=real/ideal;
+    if(r>0.97&&r<1.03) return;
+    var k=1/r;
+    for(var i=0;i<document.styleSheets.length;i++){
+      var rules; try{rules=document.styleSheets[i].cssRules;}catch(e){continue;}
+      for(var j=0;j<rules.length;j++){
+        var st=rules[j].style; if(!st||!st.fontSize) continue;
+        var m=/^([\d.]+)px$/.exec(st.fontSize); if(!m) continue;
+        if(!rules[j]._orig) rules[j]._orig=parseFloat(m[1]);
+        st.fontSize=(rules[j]._orig*k).toFixed(2)+'px';
+      }
+    }
+    tzApplied=k;
+  }catch(e){}
+}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fixTextZoom);} 
+setTimeout(fixTextZoom,1500);
+if(/[?&]debug/.test(location.search)){setInterval(function(){
+  var d=document.getElementById('dbg'); if(!d){d=document.createElement('div');d.id='dbg';
+  d.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#000;color:#0f0;font:bold 28px monospace;padding:10px;white-space:pre';document.body.appendChild(d);}
+  var c=document.createElement('canvas').getContext('2d');c.font='700 100px SemoSans';
+  d.textContent='inner '+window.innerWidth+'x'+window.innerHeight+'  dpr '+window.devicePixelRatio+
+   '\nscreen '+screen.width+'x'+screen.height+'  textzoom-fix '+tzApplied.toFixed(3)+
+   '\nstage '+Math.round(stage.getBoundingClientRect().width)+'x'+Math.round(stage.getBoundingClientRect().height);
+},1000);}
 
 /* ---------- 장면 만들기·돌리기 ---------- */
 var box = document.getElementById('scenes'), prog = document.getElementById('prog');

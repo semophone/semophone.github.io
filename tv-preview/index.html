@@ -110,12 +110,22 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 #blogo svg{width:76px;height:76px;color:var(--cream);flex:none}
 #blogo b{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1}
 /* ---------- 아래 바: 날짜·시각 | 삼산동 날씨 ---------- */
-#infobar{font-size:42px;padding:0 48px;font-weight:700;line-height:1;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
+#infobar{font-size:42px;padding:0 40px;font-weight:700;line-height:1;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
 #infobar .it{display:flex;align-items:center;flex:none}
-#infobar .it span{color:var(--cream2);font-weight:500;margin-right:12px}
-#infobar .vr{height:48px;margin:0 22px;background:rgba(239,233,222,.2)}
+#infobar .it span{color:var(--cream2);font-weight:500;margin-right:.28em}
+#infobar .cl{display:none}
+#infobar.compact .fl{display:none}
+#infobar.compact .cl{display:inline}
+#infobar .vr{height:1.1em;margin:0 .45em;background:rgba(239,233,222,.2)}
 #wx{display:flex;align-items:center}
 #wx.off{display:none}
+#aq{display:flex;align-items:center}
+#aq.off{display:none}
+#infobar em,#infobar span i{font-style:normal}
+#wxi{display:inline-flex;width:1.15em;height:1.15em;margin-right:.32em;color:var(--cream)}
+#wxi svg{width:100%;height:100%;display:block}
+#wxt{margin-left:.38em}
+.lv1{color:#6fb7ff}.lv2{color:#7bd389}.lv3{color:#ffb347}.lv4{color:#ff6b6b}
 #infobar #now span{margin-right:0}
 #infobar #now .d{color:var(--cream);font-weight:500}
 #infobar #now .t{color:#fff;font-weight:700}
@@ -139,14 +149,15 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
     <div id="pause"><i></i><i></i>멈춤</div>
   <div class="bar" id="infobar">
     <div id="prog"></div>
-    <div id="wx" class="off"><b class="it" id="wxs"></b><i class="vr"></i><b class="it" id="wxt"></b><i class="vr"></i><b class="it"><span>습도</span><em id="wxh" style="font-style:normal"></em></b><i class="vr"></i><b class="it"><span>자외선</span><em id="wxu" style="font-style:normal"></em></b><i class="vr"></i></div>
+    <div id="wx" class="off"><b class="it" id="wxc"><i id="wxi"></i><em id="wxs"></em><em id="wxt"></em></b><i class="vr"></i><b class="it"><span>습도</span><em id="wxh"></em></b><i class="vr"></i><b class="it"><span><i class="fl">자외선 지수</i><i class="cl">자외선</i></span><em id="wxu"></em></b><i class="vr"></i></div>
+    <div id="aq" class="off"><b class="it"><span>미세먼지</span><em id="aq10"></em></b><i class="vr"></i><b class="it"><span><i class="fl">초미세먼지</i><i class="cl">초미세</i></span><em id="aq25"></em></b><i class="vr"></i></div>
     <div id="now" class="it"><span class="d"></span><i class="vr"></i><span class="t"></span><span class="ms"></span></div>
   </div>
 </div>
 
 <script>
 /* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
-var APP_VERSION = "3.4-20261204";
+var APP_VERSION = "3.5-20261204";
 
 /* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
 var SEMO = "<svg viewBox=\"671 313 472 472\" fill=\"currentColor\"><path d=\"M1133.9 500.2L1131.2 488.6L1127.8 477.2L1123.9 466L1119.4 455.1L1114.4 444.3L1108.8 433.8L1102.6 423.7L1096 413.8L1088.9 404.3L1081.3 395.2L1073.2 386.5L1064.8 378.2L1055.9 370.4L1046.6 363L1036.9 356.1L1026.9 349.7L1016.6 343.8L1006 338.4L995.2 333.6L984.1 329.4L972.8 325.7L961.3 322.7L949.7 320.2L938 318.3L926.2 317L914.4 316.3L902.5 316.2L890.6 316.7L878.8 317.8L867.1 319.5L855.4 321.9L843.9 324.8L832.6 328.3L821.4 332.3L810.5 337L799.8 342.2L789.4 347.9L779.4 354.1L769.6 360.9L760.2 368.1L751.2 375.8L742.6 384L734.4 392.6L726.6 401.6L719.4 411L712.6 420.7L706.3 430.8L700.6 441.2L745.9 464.8L750.4 456.7L755.3 448.8L760.6 441.2L766.3 433.9L772.3 426.9L778.7 420.2L785.4 413.8L792.4 407.8L799.8 402.2L807.4 396.9L815.2 392L823.3 387.5L831.7 383.5L840.2 379.9L848.9 376.7L857.7 374L866.7 371.7L875.8 369.9L884.9 368.6L894.2 367.7L903.4 367.3L912.7 367.4L921.9 367.9L931.1 368.9L940.2 370.4L949.3 372.3L958.2 374.7L967 377.6L975.7 380.9L984.2 384.7L992.4 388.8L1000.5 393.4L1008.3 398.4L1015.8 403.8L1023 409.5L1030 415.7L1036.6 422.1L1042.9 428.9L1048.8 436L1054.4 443.5L1059.5 451.1L1064.3 459.1L1068.7 467.2L1072.6 475.6L1076.1 484.2L1079.2 492.9L1081.8 501.8L1083.9 510.8ZM1133.9 500.2M681.1 418.2L693.1 504.8L774.1 471.9ZM681.1 418.2M679.4 596.8L682.2 608.3L685.5 619.7L689.5 630.9L693.9 641.9L699 652.6L704.6 663.1L710.7 673.3L717.3 683.1L724.5 692.6L732.1 701.7L740.1 710.4L748.6 718.7L757.5 726.6L766.8 734L776.4 740.9L786.4 747.3L796.7 753.2L807.3 758.5L818.2 763.3L829.3 767.5L840.6 771.2L852 774.3L863.6 776.8L875.3 778.7L887.1 780L899 780.7L910.9 780.8L922.7 780.3L934.5 779.1L946.3 777.4L957.9 775.1L969.4 772.2L980.8 768.7L991.9 764.6L1002.8 760L1013.5 754.8L1023.9 749.1L1034 742.8L1043.8 736.1L1053.1 728.8L1062.2 721.1L1070.8 712.9L1079 704.3L1086.7 695.3L1094 686L1100.7 676.2L1107 666.1L1112.8 655.8L1067.4 632.2L1062.9 640.2L1058 648.1L1052.8 655.7L1047.1 663L1041.1 670.1L1034.7 676.8L1028 683.1L1020.9 689.1L1013.6 694.8L1006 700.1L998.1 704.9L990 709.4L981.7 713.4L973.2 717.1L964.5 720.2L955.6 723L946.6 725.2L937.6 727L928.4 728.4L919.2 729.3L909.9 729.7L900.7 729.6L891.4 729.1L882.2 728L873.1 726.6L864 724.6L855.1 722.2L846.3 719.3L837.7 716L829.2 712.3L820.9 708.1L812.9 703.5L805.1 698.5L797.6 693.2L790.3 687.4L783.4 681.3L776.8 674.8L770.5 668L764.5 660.9L759 653.5L753.8 645.8L749 637.9L744.7 629.7L740.7 621.3L737.2 612.8L734.2 604L731.6 595.2L729.4 586.2ZM679.4 596.8M1132.2 678.7L1120.2 592.1L1039.3 625ZM1132.2 678.7\"/><path fill-rule=\"evenodd\" d=\"M863.5 667L949.9 667C965.8 667 978.7 654.1 978.7 638.2L978.7 458.8C978.7 442.9 965.8 430 949.9 430L863.5 430C847.5 430 834.6 442.9 834.6 458.8L834.6 638.2C834.6 654.1 847.5 667 863.5 667ZM863.5 667M864.9 651.1L948.4 651.1C956.4 651.1 962.9 644.7 962.9 636.7L962.9 460.2C962.9 452.3 956.4 445.8 948.4 445.8L864.9 445.8C856.9 445.8 850.5 452.3 850.5 460.2L850.5 636.7C850.5 644.7 856.9 651.1 864.9 651.1ZM864.9 651.1M914.6 460.2C914.6 455.9 911.1 452.3 906.7 452.3C902.3 452.3 898.8 455.9 898.8 460.2C898.8 464.6 902.3 468.2 906.7 468.2C911.1 468.2 914.6 464.6 914.6 460.2\"/></svg>";
@@ -371,7 +382,7 @@ var WD = ['일','월','화','수','목','금','토'], lastDate = '', lastT = '';
 function p2(n){ return (n < 10 ? '0' : '') + n; }
 function tick(){
   var k = new Date(Date.now() + 9*3600*1000);
-  var ds = k.getUTCFullYear() + '년 ' + (k.getUTCMonth()+1) + '월 ' + k.getUTCDate() + '일 (' + WD[k.getUTCDay()] + ')';
+  var ds = (k.getUTCMonth()+1) + '월 ' + k.getUTCDate() + '일 (' + WD[k.getUTCDay()] + ')';
   if (ds !== lastDate){ nowD.textContent = ds; lastDate = ds; }
   var ts = p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes()) + ':' + p2(k.getUTCSeconds());
   if (ts !== lastT){ nowT.textContent = ts; lastT = ts; }
@@ -381,37 +392,87 @@ function tick(){
 function loop(){ tick(); (window.requestAnimationFrame || function(f){ setTimeout(f, 50); })(loop); }
 loop();
 
-/* ---------- 날씨 (Open-Meteo, 10분마다, 실패하면 마지막 값 유지) ---------- */
-var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5075&longitude=126.7365&current=temperature_2m,relative_humidity_2m,weather_code,uv_index&timezone=Asia%2FSeoul';
+/* ---------- 날씨·미세먼지 (Open-Meteo, 10분마다, 실패하면 마지막 값 유지) ---------- */
+var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5075&longitude=126.7365&current=temperature_2m,relative_humidity_2m,weather_code,uv_index,is_day&timezone=Asia%2FSeoul';
+var AQ_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5075&longitude=126.7365&current=pm10,pm2_5&timezone=Asia%2FSeoul';
 function wxName(c){
   if (c === 0) return '맑음';
-  if (c === 1) return '대체로 맑음';
-  if (c === 2) return '구름 많음';
+  if (c === 1) return '맑음';
+  if (c === 2) return '구름';
   if (c === 3) return '흐림';
   if (c === 45 || c === 48) return '안개';
   if (c >= 51 && c <= 57) return '이슬비';
   if ((c >= 61 && c <= 67)) return '비';
   if (c >= 80 && c <= 82) return '소나기';
   if (c >= 71 && c <= 77) return '눈';
-  if (c === 85 || c === 86) return '소낙눈';
+  if (c === 85 || c === 86) return '눈';
   if (c >= 95) return '뇌우';
   return '';
 }
+var SV = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">';
+var CLOUD = '<path d="M14 36h20a8 8 0 0 0 1-15.9A11 11 0 0 0 14.2 19 8.5 8.5 0 0 0 14 36z"/>';
+var CLOUD_HI = '<path d="M14 30h20a8 8 0 0 0 1-15.9A11 11 0 0 0 14.2 13 8.5 8.5 0 0 0 14 30z"/>';
+var SUN = '<circle cx="24" cy="24" r="8"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M11.3 36.7l2.8-2.8M33.9 14.1l2.8-2.8"/>';
+var MOON = '<path d="M36 30.5A14 14 0 0 1 17.5 12 14 14 0 1 0 36 30.5z"/>';
+var SUNCLOUD = '<circle cx="17" cy="16" r="6"/><path d="M17 4v3M5 16h3M8.5 7.5l2 2M25.5 7.5l-2 2"/><path d="M18 40h17a7 7 0 0 0 .8-13.9A9.5 9.5 0 0 0 18 25.5 7.3 7.3 0 0 0 18 40z"/>';
+var MOONCLOUD = '<path d="M25 15A9 9 0 0 1 13 4a9 9 0 1 0 12 11z"/><path d="M18 40h17a7 7 0 0 0 .8-13.9A9.5 9.5 0 0 0 18 25.5 7.3 7.3 0 0 0 18 40z"/>';
+function wxIcon(c, day){
+  var b;
+  if (c === 0) b = day ? SUN : MOON;
+  else if (c === 1 || c === 2) b = day ? SUNCLOUD : MOONCLOUD;
+  else if (c === 3) b = CLOUD;
+  else if (c === 45 || c === 48) b = '<path d="M8 16h32M6 24h36M10 32h28M14 40h20"/>';
+  else if (c >= 51 && c <= 57) b = CLOUD_HI + '<path d="M17 37v1M25 37v1M33 37v1M21 43v1M29 43v1"/>';
+  else if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) b = CLOUD_HI + '<path d="M18 35l-2 6M26 35l-2 6M34 35l-2 6"/>';
+  else if ((c >= 71 && c <= 77) || c === 85 || c === 86) b = CLOUD_HI + '<path d="M17 38h0M25 38h0M33 38h0M21 44h0M29 44h0" stroke-width="5"/>';
+  else if (c >= 95) b = CLOUD_HI + '<path d="M25 32l-5 7h7l-4 7"/>';
+  else b = CLOUD;
+  return SV + b + '</svg>';
+}
+function lv(v, a, b, c){
+  var n = v <= a ? 1 : v <= b ? 2 : v <= c ? 3 : 4;
+  return '<em class="lv' + n + '">' + ['좋음','보통','나쁨','매우 나쁨'][n-1] + '</em>';
+}
+function setAq(id, html){ var e = document.getElementById(id); e.outerHTML = html.replace('<em ', '<em id="' + id + '" '); }
 function loadWeather(){
   if (!window.fetch) return;
   fetch(WX_URL, { cache:'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){
       var c = j && j.current; if (!c || typeof c.temperature_2m !== 'number') return;
+      document.getElementById('wxi').innerHTML = wxIcon(c.weather_code, c.is_day !== 0);
       document.getElementById('wxs').textContent = wxName(c.weather_code);
       document.getElementById('wxt').textContent = c.temperature_2m.toFixed(1) + '°C';
       document.getElementById('wxh').textContent = Math.round(c.relative_humidity_2m) + '%';
       var u = Math.round(typeof c.uv_index === 'number' ? c.uv_index : 0);
-      document.getElementById('wxu').textContent = u + ' (' + (u <= 2 ? '낮음' : u <= 5 ? '보통' : u <= 7 ? '높음' : u <= 10 ? '매우 높음' : '위험') + ')';
+      document.getElementById('wxu').textContent = (u <= 2 ? '낮음' : u <= 5 ? '보통' : u <= 7 ? '높음' : u <= 10 ? '매우 높음' : '위험');
       document.getElementById('wx').className = '';
+    })['catch'](function(){});
+  fetch(AQ_URL, { cache:'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      var c = j && j.current; if (!c || typeof c.pm10 !== 'number' || typeof c.pm2_5 !== 'number') return;
+      setAq('aq10', lv(Math.round(c.pm10), 30, 45, 75));
+      setAq('aq25', lv(Math.round(c.pm2_5), 15, 25, 37));
+      document.getElementById('aq').className = '';
     })['catch'](function(){});
 }
 loadWeather(); setInterval(loadWeather, 10*60*1000);
+/* 정보 바 폭 맞추기: 42px에서 시작해 1px씩 줄임(최소 34px), 그래도 넘치면 짧은 이름으로 */
+var barEl = document.getElementById('infobar'), barSig = '';
+function barRight(){ var k = stage.getBoundingClientRect().width / 1920 || 1; var sb = stage.getBoundingClientRect(); return (document.getElementById('now').getBoundingClientRect().right - sb.left) / k; }
+function fitBar(force){
+  var sig = barEl.textContent.replace(/[0-9]/g, '0');
+  if (!force && sig === barSig) return; barSig = sig;
+  var LIM = 1880;
+  barEl.className = 'bar';
+  for (var pass = 0; pass < 2; pass++){
+    for (var f = 42; f >= 34; f--){ barEl.style.fontSize = f + 'px'; if (barRight() <= LIM) return; }
+    barEl.className = 'bar compact';
+  }
+}
+setInterval(function(){ fitBar(false); }, 1000);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitBar(true); });
 
 /* ---------- SEMOPHONE 을 세모폰 글자 폭에 정확히 맞추기 ---------- */
 function fitEng(){

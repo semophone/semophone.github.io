@@ -1320,30 +1320,30 @@ function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true;},function(){return legacy();});
   return Promise.resolve(legacy());}
 /* 카톡·MMS 인사말 (v2.2) */
-var GREET='안녕하세요. 스마트폰 거래소 세모폰 입니다.\n오늘 거래하신 계약서 보내드려요. 감사합니다 😊\n\n'+
+function greetText(){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(C&&C.name?C.name+' 고객님, ':'')+'이용해 주셔서 감사합니다.\n오늘 거래하신 계약서 보내드려요 😊\n\n'+
  '📞 010-4837-5447\n'+
  '📍 인천 부평구 체육관로 18, 대경프라자 403호\n'+
  '🕘 평일 09:00~21:00 / 주말·공휴일 12:00~21:00\n'+
  '📱 중고폰 매입·판매 · 데이터 복원 · 알뜰폰·선불폰 개통\n'+
- '🔗 네이버 플레이스 https://naver.me/FRLk6x6Y';
+ '🔗 네이버 플레이스 https://naver.me/FRLk6x6Y';}
 function shareGreet(){
-  var can=!!(navigator.share&&(!navigator.canShare||navigator.canShare({text:GREET})));
-  if(can){return navigator.share({text:GREET}).catch(function(e){if(e&&e.name!=='AbortError')copyText(GREET).then(function(){toast('공유창을 열 수 없어 인사말을 복사했어요. 채팅창에 붙여넣어 주세요',5000);});});}
-  copyText(GREET).then(function(ok){toast(ok?'인사말을 복사했어요. 채팅창에 붙여넣어 주세요':'복사에 실패했어요',5000);});}
+  var can=!!(navigator.share&&(!navigator.canShare||navigator.canShare({text:greetText()})));
+  if(can){return navigator.share({text:greetText()}).catch(function(e){if(e&&e.name!=='AbortError')copyText(greetText()).then(function(){toast('공유창을 열 수 없어 인사말을 복사했어요. 채팅창에 붙여넣어 주세요',5000);});});}
+  copyText(greetText()).then(function(ok){toast(ok?'인사말을 복사했어요. 채팅창에 붙여넣어 주세요':'복사에 실패했어요',5000);});}
 function shareOut(kind){
   var file=null;try{file=new File([outBlob],outName,{type:'image/png'});}catch(e){}
   var can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
   copyText(C.phone.replace(/-/g,'')).then(function(ok){
     var pre=ok?'번호 '+C.phone+' 복사됨. ':'';
-    if(can){var data={files:[file],title:'세모폰 매매계약서',text:GREET};if(navigator.canShare&&!navigator.canShare(data))data={files:[file],title:'세모폰 매매계약서'};return navigator.share(data).then(function(){toast(pre+(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요':'메시지 앱에서 번호를 붙여넣어 주세요'),4000);},function(e){if(e&&e.name!=='AbortError')toast('공유창을 열 수 없어요: '+e.message);});}
+    if(can){var data={files:[file],title:'세모폰 매매계약서',text:greetText()};if(navigator.canShare&&!navigator.canShare(data))data={files:[file],title:'세모폰 매매계약서'};return navigator.share(data).then(function(){toast(pre+(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요':'메시지 앱에서 번호를 붙여넣어 주세요'),4000);},function(e){if(e&&e.name!=='AbortError')toast('공유창을 열 수 없어요: '+e.message);});}
     download();toast(pre+'이 기기는 공유창을 못 열어서 이미지를 저장했어요. '+(kind==='kakao'?'카카오톡':'메시지')+' 앱에서 사진으로 보내 주세요.',6000);
   });}
 /* 연락처 저장 이름: "홍길동님 S26U매입 261203" (v2.2) */
 function shortModel(t){t=String(t||'').replace(/\(.*?\)/g,' ').replace(/갤럭시|galaxy/gi,' ').replace(/\d+\s*(GB|TB|기가|테라)\b/gi,' ').replace(/(블랙|화이트|실버|그레이|블루|그린|핑크|퍼플|골드|레드|옐로우|티타늄\S*|색상\S*)/g,' ');
-  t=t.replace(/울트라|ultra/gi,'U').replace(/프로\s*맥스|pro\s*max/gi,'PM').replace(/플러스|plus|\+/gi,'+').replace(/프로|pro/gi,'P').replace(/아이폰|iphone/gi,'아이폰');
+  t=t.replace(/울트라|ultra/gi,'U').replace(/프로\s*맥스|pro\s*max/gi,'PM').replace(/플러스|plus|\+/gi,'+').replace(/프로|pro/gi,'P').replace(/아이폰|iphone/gi,'').replace(/(^|\s)Z\s*(?=플립|폴드|flip|fold)/gi,'$1');
   t=t.replace(/\s+/g,'').toUpperCase();return t.slice(0,10)||'폰';}
 function vcfName(){var n=new Date(),ps=(D&&D.p)||[],m=ps.length?shortModel(ps[0][1]||ps[0][0]):'';
-  if(ps.length>1)m+='외'+(ps.length-1);
+  if(ps.length>1)m+='외';
   return C.name+'님 '+m+'매입 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());}
 function saveVcf(){
   var nm=vcfName(),tel=C.phone;

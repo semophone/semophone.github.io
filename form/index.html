@@ -387,6 +387,7 @@ input,select,textarea{font:inherit;color:inherit}
       <div id="ckList"></div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev disabled>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
+      <div class="pwline" style="justify-content:center;margin-top:22px;font-size:13px;color:#999">매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" style="min-height:32px;padding:4px 12px;font-size:13px">[직원] 설정</button></div>
     </div></section>
 
     <!-- ② 정보 입력 -->
@@ -515,8 +516,7 @@ input,select,textarea{font:inherit;color:inherit}
     <button class="btn gray" id="bNew" style="width:100%;min-height:64px;font-size:21px;margin-top:18px">새 서류 (입력·서명 모두 지우기)</button>
     <button class="btn sub" id="bBack" style="width:100%;margin-top:10px">고칠 게 있어요 (서명 화면으로)</button>
   </div>
-  <div id="cWait" class="wait hide"><div style="font-size:40px;color:var(--o);font-weight:800">세모폰</div><br><span id="cWaitT">직원이 PC에서 서류를 보내면<br>여기에 자동으로 떠요.</span><div class="mode" id="cMode" style="margin-top:30px"></div>
-    <div class="pwline" style="justify-content:center;margin-top:24px">매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" style="min-height:38px;padding:6px 14px;font-size:15px">[직원] 설정</button></div></div>
+  <div id="cWait" class="wait hide"><div style="font-size:40px;color:var(--o);font-weight:800">세모폰</div><br><span id="cWaitT">직원이 PC에서 서류를 보내면<br>여기에 자동으로 떠요.</span><div class="mode" id="cMode" style="margin-top:30px"></div></div>
 </div>
 
 <div class="modal hide" id="cfm"><div class="box" style="max-width:420px">
@@ -1048,7 +1048,7 @@ function refreshDyn(){
   var all=noticeAll(C);$('ckAll').classList.toggle('on',all);$('ckAll').setAttribute('aria-checked',all);
 }
 var pvT=null;
-function renderPreview(){clearTimeout(pvT);pvT=setTimeout(function(){if(!D)return;
+function renderPreview(){clearTimeout(pvT);pvT=setTimeout(function(){if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=step===3?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">기기 정보를 기다리는 중이에요</b><br>직원이 기기 확인을 마치고 보내면<br>여기에 계약서가 자동으로 떠요.</div>':'';return;}
   var pv=step===3?$('pv2'):(step===5?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,C,strokes.length?sigData():null,null);
   var w=pv.clientWidth-20,s=Math.min(1,w/794);sc.style.transform='scale('+s+')';sc.style.width='794px';sc.style.height=(sc.scrollHeight*s)+'px';},100);}
@@ -1112,9 +1112,10 @@ function custInit(){
   $('bNew').onclick=function(){confirmBox('입력한 정보와 서명을 모두 지울까요?',newDoc);};
   $('tmoK').onclick=function(){tDeadline+=TMO.ext;$('tmo').classList.add('hide');toast('작성 시간을 10분 늘렸어요');};
   $('bPwT').onclick=pwDialogT;
+  ['input','click'].forEach(function(ev){$('cForm').addEventListener(ev,function(e){if(isTablet&&!tInt&&step>=1&&step<=5&&!(e.target&&e.target.closest&&e.target.closest('.pwline')))timerStart();},true);});
   window.addEventListener('resize',renderPreview);
   window.addEventListener('popstate',onPop);
-  window.addEventListener('beforeunload',function(e){if(isTablet&&D&&step>=1&&step<=5){e.preventDefault();e.returnValue='';return '';}});
+  window.addEventListener('beforeunload',function(e){if(isTablet&&(D||tInt)&&step>=1&&step<=5){e.preventDefault();e.returnValue='';return '';}});
 }
 function pwDialogT(){pwDialog();var y=$('pwY').onclick;$('pwY').onclick=function(){y();pwRefresh();};}
 /* 단계 이동 + 안드로이드 뒤로가기 */
@@ -1128,18 +1129,19 @@ function showStep(n){
   if(n===3||n===5)renderPreview();
   if(n===5)setTimeout(sizeSig,0);
   window.scrollTo(0,0);}
-function go(n){history.pushState({ef:n,id:curId},'');showStep(n);}
+function go(n){history.pushState({ef:n,id:sess},'');showStep(n);}
 function next(){
+  if(step>=3&&!D){toast('직원이 PC에서 기기 정보를 보내면 넘어갈 수 있어요',4000);return;}
   if(step>=1&&step<=4){if(!validateStep(step))return;go(step+1);return;}
   if(step===5)finish();}
 function prev(){if(step<=1){toast('첫 단계예요');return;}history.back();}
 function onPop(e){
   if(!isTablet&&!previewOnly)return;
   var st=e.state||{};
-  if(!D||step===0){history.pushState({ef:0,id:null},'');return;}
-  if(st.id!==curId||typeof st.ef!=='number'||st.ef<1){history.pushState({ef:step,id:curId},'');if(step===1)toast('첫 단계예요');return;}
-  if(st.ef>step&&st.ef<=6){for(var i=step;i<st.ef&&i<=5;i++){if(!validateStep(i,true)){history.replaceState({ef:step,id:curId},'');return;}}}
-  if(st.ef===6&&!outUrl){history.replaceState({ef:step,id:curId},'');return;}
+  if(step===0){history.pushState({ef:0,id:null},'');return;}
+  if(st.id!==sess||typeof st.ef!=='number'||st.ef<1){history.pushState({ef:step,id:sess},'');if(step===1)toast('첫 단계예요');return;}
+  if(st.ef>step&&st.ef<=6){for(var i=step;i<st.ef&&i<=5;i++){if(!validateStep(i,true)){history.replaceState({ef:step,id:sess},'');return;}}}
+  if(st.ef===6&&!outUrl){history.replaceState({ef:step,id:sess},'');return;}
   showStep(st.ef);}
 
 /* 20분 자동 초기화 */
@@ -1390,9 +1392,15 @@ function resetForm(){
 function newDoc(){timerStop();resetForm();D=null;curId=null;
   if(previewOnly){previewOnly=false;$('cust').classList.add('hide');$('staff').classList.remove('hide');return;}
   showWait();}
-function showWait(){$('cust').classList.remove('hide');$('staff').classList.add('hide');D=null;showStep(0);$('cMode').textContent=Transport.mode;pwRefresh();
+function showWait(){if(isTablet){startBlank();return;}$('cust').classList.remove('hide');$('staff').classList.add('hide');D=null;showStep(0);$('cMode').textContent=Transport.mode;pwRefresh();
   try{history.replaceState({ef:0,id:null},'');}catch(e){}
   if(isTablet)Transport.get().then(onPending,function(){});}
+/* v2.2: 태블릿은 PC에서 보내기 전에도 ①·② 단계를 먼저 진행 — 기기 정보는 도착하면 붙음 */
+function startBlank(){timerStop();resetForm();D=null;curId=null;sess=Date.now();
+  $('cust').classList.remove('hide');$('staff').classList.add('hide');pwRefresh();
+  try{history.replaceState({ef:1,id:sess},'');}catch(e){}
+  showStep(1);
+  Transport.get().then(onPending,function(){});}
 function banner(t){var b=$('pwBanner');b.textContent=t;b.classList.toggle('hide',!t);}
 function loadPre(v){
   if(!v||!v.x)return Promise.resolve({pre:null,msg:''});
@@ -1401,19 +1409,24 @@ function loadPre(v){
 function openCustomer(data,pre,msg){
   data.p=realP(data.p);D=data;curId=data.id;$('staff').classList.add('hide');$('cust').classList.remove('hide');
   if(!custReady){custInit();custReady=true;}
-  resetForm();applyPre(pre,false);banner(msg||'');
+  resetForm();applyPre(pre,false);banner(msg||'');sess=Date.now();
   timerStart();
-  try{if(history.state&&history.state.ef===0)history.replaceState({ef:1,id:curId},'');else history.pushState({ef:1,id:curId},'');}catch(e){}
+  try{if(history.state&&history.state.ef===0)history.replaceState({ef:1,id:sess},'');else history.pushState({ef:1,id:sess},'');}catch(e){}
   showStep(1);
 }
-var opening=false,doneIds={};
+var opening=false,doneIds={},sess=0;
 function onPending(v){
   if(!isTablet||previewOnly)return;
   if(v&&(v.st||doneIds[v.id]))return; // 완료·시간초과된 서류
-  if(v&&step===0&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
+  if(v&&!D&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
   if(v&&step===0&&!opening){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0)return;openCustomer(v,r.pre,r.msg);toast('새 서류가 왔어요');});return;}
+  if(v&&!D&&step>=1&&step<=5&&!opening){opening=true;
+    loadPre(v).then(function(r){opening=false;if(D||step<1||step>5)return;
+      D={id:v.id,ts:v.ts,d:v.d,m:v.m,r:v.r,p:realP(v.p)};curId=v.id;
+      applyPre(r.pre,true);if(r.msg)banner(r.msg);refreshDyn();renderPreview();if(!tInt)timerStart();
+      toast(step===3?'기기 정보가 왔어요. 계약서를 확인해 주세요':'직원이 기기 정보를 보냈어요');},function(){opening=false;});return;}
   if(v&&D&&v.id!==curId&&step>=1&&step<=5){
-    loadPre(v).then(function(r){D={id:v.id,ts:v.ts,d:v.d,m:v.m,r:v.r,p:realP(v.p)};curId=v.id;try{history.replaceState({ef:step,id:curId},'');}catch(e){}
+    loadPre(v).then(function(r){D={id:v.id,ts:v.ts,d:v.d,m:v.m,r:v.r,p:realP(v.p)};curId=v.id;try{history.replaceState({ef:step,id:sess},'');}catch(e){}
       applyPre(r.pre,true);if(r.msg)banner(r.msg);refreshDyn();renderPreview();toast('직원이 서류를 고쳐서 다시 보냈어요');});}
 }
 function route(){

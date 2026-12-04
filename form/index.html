@@ -1410,6 +1410,7 @@ var opening=false,doneIds={};
 function onPending(v){
   if(!isTablet||previewOnly)return;
   if(v&&(v.st||doneIds[v.id]))return; // 완료·시간초과된 서류
+  if(v&&step===0&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
   if(v&&step===0&&!opening){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0)return;openCustomer(v,r.pre,r.msg);toast('새 서류가 왔어요');});return;}
   if(v&&D&&v.id!==curId&&step>=1&&step<=5){
     loadPre(v).then(function(r){D={id:v.id,ts:v.ts,d:v.d,m:v.m,r:v.r,p:realP(v.p)};curId=v.id;try{history.replaceState({ef:step,id:curId},'');}catch(e){}

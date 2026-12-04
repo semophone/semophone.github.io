@@ -241,24 +241,29 @@ body{font:16px/1.4 "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고
   show(0);
   requestAnimationFrame(tick);
 
-  /* 날짜·버전 (data.json) — 매일 시세 갱신 때 이 파일과 img/summary·iphone·samsung·gagaetong.webp만 교체 */
-  try {
-    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d) return;
-        if (typeof d.date === 'string') state.date = d.date;
-        if (SLIDES[idx].dated) dateEl.textContent = state.date + ' 기준';
-        if (d.v && String(d.v) !== state.v) {
-          state.v = String(d.v);
-          for (var i = 0; i < els.length; i++) {
-            var img = els[i].querySelector('img');
-            if (img) { els[i].retried = false; img.src = withV(SLIDES[i].src); }
+  /* 날짜·버전 (data.json) — 매일 시세 갱신 때 이 파일과 img/summary·iphone·samsung·gagaetong.webp만 교체.
+     페이지를 켜 둔 채로도 바뀌도록 5분마다 다시 확인한다. */
+  function checkData() {
+    try {
+      fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          if (typeof d.date === 'string') state.date = d.date;
+          if (SLIDES[idx].dated) dateEl.textContent = state.date + ' 기준';
+          if (d.v && String(d.v) !== state.v) {
+            state.v = String(d.v);
+            for (var i = 0; i < els.length; i++) {
+              var img = els[i].querySelector('img');
+              if (img) { els[i].retried = false; img.src = withV(SLIDES[i].src); }
+            }
           }
-        }
-      })
-      .catch(function () {});
-  } catch (e) {}
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  checkData();
+  setInterval(checkData, 5 * 60 * 1000);
 }
 </script>
 </body>

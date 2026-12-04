@@ -389,19 +389,9 @@ input,select,textarea{font:inherit;color:inherit}
       <div class="nav"><button class="btn gray" data-prev disabled>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
     </div></section>
 
-    <!-- ② 계약서 확인 -->
-    <section class="stp hide" data-s="2">
-      <div class="f" style="padding-bottom:8px">
-        <h2 class="sh">② 계약서 확인</h2>
-        <p class="lead">파실 기기와 금액을 확인해 주세요. 계약서를 위아래로 밀어서 볼 수 있어요.</p>
-      </div>
-      <div class="pv" id="pv2"><div class="sc"></div></div>
-      <div class="f"><div class="esum"></div><div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div></div>
-    </section>
-
-    <!-- ③ 정보 입력 -->
-    <section class="stp hide" data-s="3"><div class="f">
-      <h2 class="sh">③ 판매자 정보 입력</h2>
+    <!-- ② 정보 입력 -->
+    <section class="stp hide" data-s="2"><div class="f">
+      <h2 class="sh">② 판매자 정보 입력</h2>
       <div class="fld" id="f_name"><div class="q"><span class="req">*</span> 성함</div>
         <input class="big" id="cName" autocomplete="off" maxlength="20" placeholder="홍길동"><div class="err"></div></div>
       <div class="fld" id="f_birth"><div class="q"><span class="req">*</span> 법정 생년월일 <small>6자리(900101) 또는 8자리(19900101)</small></div>
@@ -461,6 +451,16 @@ input,select,textarea{font:inherit;color:inherit}
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
     </div></section>
+
+    <!-- ③ 계약서 확인 -->
+    <section class="stp hide" data-s="3">
+      <div class="f" style="padding-bottom:8px">
+        <h2 class="sh">③ 계약서 확인</h2>
+        <p class="lead">입력하신 정보와 파실 기기·금액을 확인해 주세요. 계약서를 위아래로 밀어서 볼 수 있어요.</p>
+      </div>
+      <div class="pv" id="pv2"><div class="sc"></div></div>
+      <div class="f"><div class="esum"></div><div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div></div>
+    </section>
 
     <!-- ④ 동의 -->
     <section class="stp hide" data-s="4"><div class="f">
@@ -940,7 +940,7 @@ function staffInit(){
 
 /* ---------- 손님 화면 ---------- */
 var D=null,C=null,previewOnly=false,outBlob=null,outUrl=null,outName='',step=0,curId=null,isTablet=false,custReady=false;
-var NSTEP=5,STEP_NAME=['','고객 확인사항','계약서 확인','정보 입력','동의','서명'];
+var NSTEP=5,STEP_NAME=['','고객 확인사항','정보 입력','계약서 확인','동의','서명'];
 function blankC(){return {cf:[],cfr:false,us:'',u:{},hd:false,h:{},g:{},relAuto:false};}
 C=blankC();
 function chips(el,list,cb){el.innerHTML=list.map(function(x){return '<button type="button" class="chip" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
@@ -950,25 +950,25 @@ function show(id,on){$(id).classList.toggle('hide',!on);}
 
 /* 필드 검사 정의: s=단계, vis=보일 때만 검사, chk=오류 문구('' 정상, '!'로 시작=잘못 적음) */
 var FLD={
-  name:{s:3,chk:function(){return C.name?'':'성함을 적어 주세요';}},
-  birth:{s:3,chk:function(){if(!C.birth)return '생년월일을 적어 주세요';if(!vBirth(C.birth,tradeDate()))return '!6자리(예: 900101) 또는 8자리로 바르게 적어 주세요';if(isMinorC(C)&&!C.g.on)return '!만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요';return '';}},
-  grel:{s:3,vis:guardOn,chk:function(){return C.g.rel&&(C.g.rel!==ETC||C.g.relEtc)?'':'관계를 골라 주세요';}},
-  gname:{s:3,vis:guardOn,chk:function(){return C.g.name?'':'법정대리인 성함을 적어 주세요';}},
-  gphone:{s:3,vis:guardOn,chk:function(){return !C.g.phone?'연락처를 적어 주세요':(vTel(C.g.phone)?'':'!연락처를 끝까지 적어 주세요');}},
-  ghow:{s:3,vis:guardOn,chk:function(){return C.g.how?'':'확인 방법을 골라 주세요';}},
-  gstaff:{s:3,vis:guardOn,chk:function(){return C.g.staff&&(C.g.staff!==ETC2||C.g.staffEtc)?'':'확인 직원을 골라 주세요';}},
-  phone:{s:3,chk:function(){return !C.phone?'휴대폰 번호를 적어 주세요':(vMobile(C.phone)?'':'!휴대폰 번호를 끝까지 적어 주세요');}},
-  us:{s:3,chk:function(){return C.us?'':'둘 중 하나를 골라 주세요';}},
-  uany:{s:3,vis:function(){return C.us==='diff';},chk:function(){var u=C.u;
+  name:{s:2,chk:function(){return C.name?'':'성함을 적어 주세요';}},
+  birth:{s:2,chk:function(){if(!C.birth)return '생년월일을 적어 주세요';if(!vBirth(C.birth,tradeDate()))return '!6자리(예: 900101) 또는 8자리로 바르게 적어 주세요';if(isMinorC(C)&&!C.g.on)return '!만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요';return '';}},
+  grel:{s:2,vis:guardOn,chk:function(){return C.g.rel&&(C.g.rel!==ETC||C.g.relEtc)?'':'관계를 골라 주세요';}},
+  gname:{s:2,vis:guardOn,chk:function(){return C.g.name?'':'법정대리인 성함을 적어 주세요';}},
+  gphone:{s:2,vis:guardOn,chk:function(){return !C.g.phone?'연락처를 적어 주세요':(vTel(C.g.phone)?'':'!연락처를 끝까지 적어 주세요');}},
+  ghow:{s:2,vis:guardOn,chk:function(){return C.g.how?'':'확인 방법을 골라 주세요';}},
+  gstaff:{s:2,vis:guardOn,chk:function(){return C.g.staff&&(C.g.staff!==ETC2||C.g.staffEtc)?'':'확인 직원을 골라 주세요';}},
+  phone:{s:2,chk:function(){return !C.phone?'휴대폰 번호를 적어 주세요':(vMobile(C.phone)?'':'!휴대폰 번호를 끝까지 적어 주세요');}},
+  us:{s:2,chk:function(){return C.us?'':'둘 중 하나를 골라 주세요';}},
+  uany:{s:2,vis:function(){return C.us==='diff';},chk:function(){var u=C.u;
     if(!u.name&&!u.birth&&!u.phone)return '다른 항목을 하나 이상 적어 주세요 (모두 같으면 위에서 [모두 같아요])';
     if(u.birth&&!vBirth(u.birth,tradeDate()))return '!사용자 생년월일을 6자리 또는 8자리로 적어 주세요';
     if(u.phone&&!vTel(u.phone))return '!사용자 연락처를 끝까지 적어 주세요';return '';}},
-  urel:{s:3,vis:function(){return C.us==='diff';},chk:function(){return C.u.rel&&(C.u.rel!==ETC||C.u.relEtc)?'':'판매자와의 관계를 골라 주세요';}},
-  bank:{s:3,chk:function(){return C.bank&&(C.bank!==ETC||C.bankEtc)?'':'은행을 골라 주세요';}},
-  acct:{s:3,chk:function(){return !C.acct?'계좌번호를 적어 주세요':(C.acct.length>=8?'':'!계좌번호를 끝까지 적어 주세요');}},
-  hname:{s:3,vis:function(){return hdOnC(C);},chk:function(){return C.h.name?'':'예금주 이름을 적어 주세요';}},
-  hrel:{s:3,vis:function(){return hdOnC(C);},chk:function(){return C.h.rel&&(C.h.rel!==ETC||C.h.relEtc)?'':'관계를 골라 주세요';}},
-  hwhy:{s:3,vis:function(){return hdOnC(C);},chk:function(){return C.h.why&&(C.h.why!==ETC2||C.h.whyEtc)?'':'사유를 골라 주세요';}},
+  urel:{s:2,vis:function(){return C.us==='diff';},chk:function(){return C.u.rel&&(C.u.rel!==ETC||C.u.relEtc)?'':'판매자와의 관계를 골라 주세요';}},
+  bank:{s:2,chk:function(){return C.bank&&(C.bank!==ETC||C.bankEtc)?'':'은행을 골라 주세요';}},
+  acct:{s:2,chk:function(){return !C.acct?'계좌번호를 적어 주세요':(C.acct.length>=8?'':'!계좌번호를 끝까지 적어 주세요');}},
+  hname:{s:2,vis:function(){return hdOnC(C);},chk:function(){return C.h.name?'':'예금주 이름을 적어 주세요';}},
+  hrel:{s:2,vis:function(){return hdOnC(C);},chk:function(){return C.h.rel&&(C.h.rel!==ETC||C.h.relEtc)?'':'관계를 골라 주세요';}},
+  hwhy:{s:2,vis:function(){return hdOnC(C);},chk:function(){return C.h.why&&(C.h.why!==ETC2||C.h.whyEtc)?'':'사유를 골라 주세요';}},
   ag2:{s:4,chk:function(){return C.ag2?'':'동의에 체크해 주세요';}},
   agU:{s:4,vis:function(){return otherOwnerC(C);},chk:function(){return C.agU?'':'동의에 체크해 주세요';}},
   agH:{s:4,vis:function(){return hdOnC(C);},chk:function(){return C.agH?'':'동의에 체크해 주세요';}},
@@ -1049,7 +1049,7 @@ function refreshDyn(){
 }
 var pvT=null;
 function renderPreview(){clearTimeout(pvT);pvT=setTimeout(function(){if(!D)return;
-  var pv=step===2?$('pv2'):(step===5?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
+  var pv=step===3?$('pv2'):(step===5?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,C,strokes.length?sigData():null,null);
   var w=pv.clientWidth-20,s=Math.min(1,w/794);sc.style.transform='scale('+s+')';sc.style.width='794px';sc.style.height=(sc.scrollHeight*s)+'px';},100);}
 function onAny(keys){refreshDyn();recheck(keys||[]);renderPreview();}
@@ -1125,7 +1125,7 @@ function showStep(n){
   var pr='';for(var i=1;i<=NSTEP;i++)pr+='<i class="'+(i===n?'on':(i<n?'dn':''))+'">'+i+'</i>';
   $('prog').innerHTML=n>=1&&n<=5?pr:'';
   $('stepTxt').textContent=n>=1&&n<=5?n+'/'+NSTEP+' · '+STEP_NAME[n]:(n===6?'완료':'');
-  if(n===2||n===5)renderPreview();
+  if(n===3||n===5)renderPreview();
   if(n===5)setTimeout(sizeSig,0);
   window.scrollTo(0,0);}
 function go(n){history.pushState({ef:n,id:curId},'');showStep(n);}

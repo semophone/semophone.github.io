@@ -45,33 +45,51 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 /* 1 브랜드 */
 .s-brand{background:linear-gradient(125deg,#F47A33 0%,var(--orange) 45%,var(--orange-d) 100%);color:#fff;display:flex;align-items:center;gap:80px;padding:0 120px}
-.s-brand .bl{flex:1}
-.s-brand .since{font-size:60px;font-weight:700;letter-spacing:-1px;opacity:.95}
-.s-brand .since b{background:#fff;color:var(--orange-d);border-radius:10px;padding:0 16px;margin-right:14px;font-weight:900}
-.s-brand .market{font-size:104px;font-weight:900;letter-spacing:-3px;margin-top:34px;line-height:1}
-.s-brand .name{font-size:250px;font-weight:900;letter-spacing:-10px;line-height:1;margin-top:20px;margin-left:-8px}
-.s-brand .eng{font-size:40px;font-weight:700;letter-spacing:22px;margin-top:22px;opacity:.9}
-.s-brand .cards{width:840px;display:flex;flex-direction:column;gap:30px}
+.s-brand .bl{flex:1;display:flex;flex-direction:column;align-items:center;color:#FFF5E6}
+.s-brand .bl svg{display:block}
+/* 공식 로고(면조명 스티커) 비율 그대로: 원본 좌표 × 0.6 */
+.s-brand .b-ic{width:283px;height:283px}
+.s-brand .b-wm{width:646px;height:213px;margin-top:93px}
+.s-brand .b-sub{width:718px;height:44px;margin-top:70px;opacity:.92}
+.s-brand .cards{width:840px;display:flex;flex-direction:column;gap:30px;align-self:flex-end;margin-bottom:46px}
 .card{display:flex;align-items:center;gap:40px;background:#fff;color:var(--ink);border-radius:28px;height:200px;padding:0 44px;
   box-shadow:0 18px 40px rgba(120,40,0,.22)}
 .card .ic{flex:none;width:136px;height:136px;border-radius:50%;background:var(--peach);color:var(--orange-d);display:flex;align-items:center;justify-content:center}
 .card .ic svg{width:84px;height:84px}
+.card .ic.semo svg{width:100px;height:100px}
 .card span{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1}
 
-/* 2 매입 */
-.steps{display:flex;align-items:center;gap:36px;margin-top:70px}
-.step{display:flex;align-items:center;gap:30px;background:#fff;border:4px solid var(--line);border-radius:28px;height:170px;padding:0 44px 0 30px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.step .n{width:104px;height:104px;border-radius:50%;background:var(--orange);color:#fff;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
-.step span{font-size:64px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
-.arrow{width:60px;height:60px;color:var(--orange);flex:none}
-.safe{display:flex;align-items:center;gap:28px;margin-top:56px;background:var(--peach);border-radius:24px;padding:26px 40px;font-size:54px;font-weight:700;letter-spacing:-1px;width:max-content}
-.safe svg{width:72px;height:72px;color:var(--orange-d);flex:none}
-.fine{font-size:48px;font-weight:500;color:var(--mute);margin-top:30px;letter-spacing:-1px}
+/* 2 매입: 노랑+검정 (매입 포스터와 같은 톤), 4단계 큰 순서도 */
+.s-buy{background:#FBBF24}
+.s-buy .kicker{color:#1F1F1F}.s-buy .kicker:before{background:#1F1F1F}
+.s-buy .title{font-size:132px;line-height:1.1;margin-top:34px;letter-spacing:-4px}
+.s-buy .hl{background:linear-gradient(transparent 60%,#fff 60%,#fff 92%,transparent 92%)}
+.flow{position:absolute;left:120px;right:120px;bottom:34px;display:flex;align-items:flex-start;justify-content:space-between}
+.fstep{width:390px;display:flex;flex-direction:column;align-items:center}
+.fstep .c{position:relative;width:250px;height:250px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(120,70,0,.18);color:#1F1F1F}
+.fstep .c svg{width:160px;height:160px}
+.fstep .n{position:absolute;left:-6px;top:-2px;width:78px;height:78px;border-radius:50%;background:#1F1F1F;color:#FBBF24;
+  font-size:46px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.fstep b{display:block;margin-top:24px;font-size:60px;font-weight:900;letter-spacing:-2px;line-height:1.1;white-space:nowrap;color:#1F1F1F}
+.farr{flex:none;width:54px;height:80px;margin-top:85px;color:#1F1F1F}
+
+/* 3 판매: 매입과 같은 패밀리 — 흰 바탕 + 노란 원(포스터 톤) */
+.s-sale2{background:#fff}
+.s-sale2 .kicker{color:#1F1F1F}.s-sale2 .kicker:before{background:#FBBF24}
+.s-sale2 .title{font-size:124px;line-height:1.08;margin-top:28px;letter-spacing:-4px}
+.s-sale2 .hl{background:linear-gradient(transparent 58%,#FBBF24 58%,#FBBF24 92%,transparent 92%)}
+.s-sale2 .sub{font-size:54px;font-weight:700;color:#333D4B;margin-top:22px}
+.s-sale2 .flow{bottom:30px}
+.s-sale2 .fstep{width:420px}
+.s-sale2 .fstep .c{width:220px;height:220px;background:#FBBF24;box-shadow:none}
+.s-sale2 .fstep .c svg{width:140px;height:140px}
+.s-sale2 .fstep b{margin-top:20px;font-size:50px;letter-spacing:-2.5px}
 
 /* 3 판매 · 4 복원 · 5 알뜰폰 : 좌 글 / 우 그림 */
 .split{display:flex;align-items:center;height:100%;padding-bottom:40px}
 .split .tx{flex:1}
-.split .art{flex:none;width:640px;height:640px;margin-right:20px}
+.split .art{flex:none;width:580px;height:580px;margin-right:30px;align-self:flex-end;margin-bottom:6px}
 .split .title{font-size:128px}
 .tags{display:flex;gap:22px;margin-top:52px;flex-wrap:wrap}
 .tag{font-size:52px;font-weight:900;padding:18px 36px;border-radius:999px;background:var(--peach);color:var(--ink);letter-spacing:-1px}
@@ -86,10 +104,11 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 /* QR 장면 */
 .s-qr{display:flex;align-items:center;gap:80px;padding:0 120px}
+.s-qr .qrbox{align-self:flex-end;margin-bottom:40px}
 .s-qr .tx{flex:1}
 .s-qr .title{font-size:112px}
 .qrbox{flex:none;background:#fff;border-radius:36px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,.14);border:4px solid var(--line);text-align:center}
-.qrbox svg{display:block;width:620px;height:620px;shape-rendering:crispEdges}
+.qrbox svg{display:block;width:556px;height:556px;shape-rendering:crispEdges}
 .howto{display:flex;align-items:center;gap:26px;margin-top:54px;font-size:54px;font-weight:700;color:var(--ink);letter-spacing:-1px}
 .howto .cam{width:96px;height:96px;border-radius:24px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .howto .cam svg{width:60px;height:60px}
@@ -102,9 +121,20 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 #bar{position:absolute;left:0;top:900px;width:1920px;height:180px;background:#161618;color:#fff;display:flex;align-items:center;padding:0 72px 0 84px;gap:0}
 #bar:before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--orange)}
 #prog{position:absolute;left:0;top:0;height:8px;width:0;background:var(--yellow);z-index:2}
-#clock{display:flex;align-items:baseline;gap:18px;min-width:420px;white-space:nowrap}
-#clock .ap{font-size:52px;font-weight:700;color:#C9CBD1}
-#clock .hm{font-size:112px;font-weight:900;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+#blogo{display:flex;align-items:center;gap:22px;white-space:nowrap;color:#fff}
+#blogo svg{width:104px;height:104px;color:var(--orange);flex:none}
+#blogo b{font-size:76px;font-weight:900;letter-spacing:2px;line-height:1}
+/* 시계: 오른쪽 위, 모든 장면 공통 */
+#clock{position:absolute;right:48px;top:34px;z-index:5;background:rgba(22,22,24,.92);color:#fff;border-radius:30px;
+  padding:16px 40px 20px;font-size:136px;font-weight:900;letter-spacing:-2px;line-height:1;white-space:nowrap;
+  font-variant-numeric:tabular-nums;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#clock:before{content:"";position:absolute;left:40px;right:40px;bottom:0;height:8px;border-radius:4px 4px 0 0;background:var(--orange)}
+/* 멈춤 표시 (스페이스바) */
+#pause{position:absolute;left:28px;top:24px;z-index:6;display:none;align-items:center;gap:12px;background:rgba(22,22,24,.85);color:#fff;
+  border-radius:16px;padding:10px 20px;font-size:32px;font-weight:700;line-height:1}
+#pause.on{display:flex}
+#pause i{display:block;width:8px;height:28px;background:#fff;border-radius:2px}
+#pause i+i{margin-left:-4px;margin-right:4px}
 .vr{width:3px;height:104px;background:#3A3B40;margin:0 52px;flex:none}
 #hours{font-size:48px;font-weight:700;line-height:1.3;white-space:nowrap}
 #hours span{color:#C9CBD1;font-weight:500;display:inline-block;width:284px}
@@ -115,9 +145,11 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 <body>
 <div id="stage">
   <div id="scenes"></div>
+  <div id="clock">00:00</div>
+  <div id="pause"><i></i><i></i>멈춤</div>
   <div id="bar">
     <div id="prog"></div>
-    <div id="clock"><span class="ap"></span><span class="hm"></span></div>
+    <div id="blogo"></div>
     <div class="vr"></div>
     <div id="hours"><div><span>평일</span>09:00–21:00</div><div><span>주말·공휴일</span>12:00–21:00</div></div>
     <div id="tel"><small>☎</small>010-4837-5447</div>
@@ -126,27 +158,33 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 
 <script>
 /* 세모폰 TV 화면 — 버전은 version.json 과 같아야 함 */
-var APP_VERSION = "1.2-20261204";
+var APP_VERSION = "2.0-20261204";
 
 /* ---------- 직접 그린 아이콘 (64×64, 선 굵기 4) ---------- */
+var SEMO = "<svg viewBox=\"671 313 472 472\" fill=\"currentColor\"><path d=\"M1133.9 500.2L1131.2 488.6L1127.8 477.2L1123.9 466L1119.4 455.1L1114.4 444.3L1108.8 433.8L1102.6 423.7L1096 413.8L1088.9 404.3L1081.3 395.2L1073.2 386.5L1064.8 378.2L1055.9 370.4L1046.6 363L1036.9 356.1L1026.9 349.7L1016.6 343.8L1006 338.4L995.2 333.6L984.1 329.4L972.8 325.7L961.3 322.7L949.7 320.2L938 318.3L926.2 317L914.4 316.3L902.5 316.2L890.6 316.7L878.8 317.8L867.1 319.5L855.4 321.9L843.9 324.8L832.6 328.3L821.4 332.3L810.5 337L799.8 342.2L789.4 347.9L779.4 354.1L769.6 360.9L760.2 368.1L751.2 375.8L742.6 384L734.4 392.6L726.6 401.6L719.4 411L712.6 420.7L706.3 430.8L700.6 441.2L745.9 464.8L750.4 456.7L755.3 448.8L760.6 441.2L766.3 433.9L772.3 426.9L778.7 420.2L785.4 413.8L792.4 407.8L799.8 402.2L807.4 396.9L815.2 392L823.3 387.5L831.7 383.5L840.2 379.9L848.9 376.7L857.7 374L866.7 371.7L875.8 369.9L884.9 368.6L894.2 367.7L903.4 367.3L912.7 367.4L921.9 367.9L931.1 368.9L940.2 370.4L949.3 372.3L958.2 374.7L967 377.6L975.7 380.9L984.2 384.7L992.4 388.8L1000.5 393.4L1008.3 398.4L1015.8 403.8L1023 409.5L1030 415.7L1036.6 422.1L1042.9 428.9L1048.8 436L1054.4 443.5L1059.5 451.1L1064.3 459.1L1068.7 467.2L1072.6 475.6L1076.1 484.2L1079.2 492.9L1081.8 501.8L1083.9 510.8ZM1133.9 500.2M681.1 418.2L693.1 504.8L774.1 471.9ZM681.1 418.2M679.4 596.8L682.2 608.3L685.5 619.7L689.5 630.9L693.9 641.9L699 652.6L704.6 663.1L710.7 673.3L717.3 683.1L724.5 692.6L732.1 701.7L740.1 710.4L748.6 718.7L757.5 726.6L766.8 734L776.4 740.9L786.4 747.3L796.7 753.2L807.3 758.5L818.2 763.3L829.3 767.5L840.6 771.2L852 774.3L863.6 776.8L875.3 778.7L887.1 780L899 780.7L910.9 780.8L922.7 780.3L934.5 779.1L946.3 777.4L957.9 775.1L969.4 772.2L980.8 768.7L991.9 764.6L1002.8 760L1013.5 754.8L1023.9 749.1L1034 742.8L1043.8 736.1L1053.1 728.8L1062.2 721.1L1070.8 712.9L1079 704.3L1086.7 695.3L1094 686L1100.7 676.2L1107 666.1L1112.8 655.8L1067.4 632.2L1062.9 640.2L1058 648.1L1052.8 655.7L1047.1 663L1041.1 670.1L1034.7 676.8L1028 683.1L1020.9 689.1L1013.6 694.8L1006 700.1L998.1 704.9L990 709.4L981.7 713.4L973.2 717.1L964.5 720.2L955.6 723L946.6 725.2L937.6 727L928.4 728.4L919.2 729.3L909.9 729.7L900.7 729.6L891.4 729.1L882.2 728L873.1 726.6L864 724.6L855.1 722.2L846.3 719.3L837.7 716L829.2 712.3L820.9 708.1L812.9 703.5L805.1 698.5L797.6 693.2L790.3 687.4L783.4 681.3L776.8 674.8L770.5 668L764.5 660.9L759 653.5L753.8 645.8L749 637.9L744.7 629.7L740.7 621.3L737.2 612.8L734.2 604L731.6 595.2L729.4 586.2ZM679.4 596.8M1132.2 678.7L1120.2 592.1L1039.3 625ZM1132.2 678.7\"/><path fill-rule=\"evenodd\" d=\"M863.5 667L949.9 667C965.8 667 978.7 654.1 978.7 638.2L978.7 458.8C978.7 442.9 965.8 430 949.9 430L863.5 430C847.5 430 834.6 442.9 834.6 458.8L834.6 638.2C834.6 654.1 847.5 667 863.5 667ZM863.5 667M864.9 651.1L948.4 651.1C956.4 651.1 962.9 644.7 962.9 636.7L962.9 460.2C962.9 452.3 956.4 445.8 948.4 445.8L864.9 445.8C856.9 445.8 850.5 452.3 850.5 460.2L850.5 636.7C850.5 644.7 856.9 651.1 864.9 651.1ZM864.9 651.1M914.6 460.2C914.6 455.9 911.1 452.3 906.7 452.3C902.3 452.3 898.8 455.9 898.8 460.2C898.8 464.6 902.3 468.2 906.7 468.2C911.1 468.2 914.6 464.6 914.6 460.2\"/></svg>";
 var I = {
+  semo: SEMO,
   swap:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="6" width="22" height="40" rx="5"/><path d="M29 39h6"/><path d="M6 54h46m-6-6 6 6-6 6"/><path d="M58 22H50m-40 0h4M8 16l-4 6 4 6"/></svg>',
   rescue:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="4" width="28" height="50" rx="5"/><path d="M24 4l4 12-6 8 7 10-3 8"/><circle cx="46" cy="46" r="14" fill="#FDEBDD"/><path d="M53 41a8 8 0 1 0 1 7"/><path d="M54 35v6h-6"/></svg>',
   sim:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5h20l12 12v38a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/><rect x="21" y="27" width="22" height="22" rx="3"/><path d="M21 38h22M32 27v22"/></svg>',
+  box:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="22" height="40" rx="4"/><path d="M13 43h6"/><path d="M31 30h28v26H31z"/><path d="M31 30l4-8h20l4 8"/><path d="M41 30v9l4-2 4 2v-9"/></svg>',
+  inspect:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="30" height="52" rx="5"/><path d="M19 49h8"/><circle cx="40" cy="34" r="12" fill="#fff"/><path d="M49 43l10 10"/></svg>',
+  cash:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V14h44"/><rect x="13" y="21" width="46" height="30" rx="4" fill="#fff"/><path d="M27 29l3.5 14 5.5-11 5.5 11L45 29M25 35h22"/></svg>',
+  as:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4l24 8v18c0 16-10.5 26-24 31C18.5 56 8 46 8 30V12z"/><text x="32" y="41" text-anchor="middle" font-size="19" font-weight="900" fill="currentColor" stroke="none" font-family="SemoSans,sans-serif" letter-spacing="-0.5">A/S</text></svg>',
+  nofee:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h26l10 10v16"/><path d="M10 6v50h22"/><path d="M18 20h14M18 30h20M18 40h10"/><circle cx="46" cy="46" r="13" fill="currentColor"/><path d="M41 41l10 10M51 41l-10 10" stroke="#FBBF24"/></svg>',
+  truck:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16h28v28H14z"/><path d="M42 26h10l7 9v9H42"/><circle cx="22" cy="47" r="6" fill="#FBBF24"/><circle cx="50" cy="47" r="6" fill="#FBBF24"/><path d="M2 24h7M4 32h5"/></svg>',
+  farr:'<svg viewBox="0 0 54 80" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12l28 28-28 28"/></svg>',
   arrow:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12l20 20-20 20"/></svg>',
   shield:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l22 8v16c0 15-9.5 25-22 30C19.5 54 10 44 10 29V13z"/><path d="M22 31l7 7 13-14"/></svg>',
   camera:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a4 4 0 0 1 4-4h8l4-6h16l4 6h8a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><circle cx="32" cy="34" r="10"/></svg>'
 };
 
+/* 공식 로고 글자(세모폰 / SINCE 2011 · 스마트폰 거래소) — 면조명 스티커 PDF 벡터 */
+var WORDMARK = "<svg viewBox=\"368 952 1077 355\" fill=\"currentColor\"><path d=\"M623.9 954.4L623.9 1305.2L681.1 1305.2L681.1 954.4ZM552.5 958.9L552.5 1068.5L516.2 1068.5L516.2 1117.1L552.5 1117.1L552.5 1290.7L608.6 1290.7L608.6 958.9ZM436.2 983.6L436.2 1038.2C436.2 1097.7 423.5 1160.1 370 1193.4L405.9 1238.7C435.1 1220.7 453.8 1192.3 465.4 1157.9C475.8 1188.6 492.7 1214 519.6 1230.8L551.7 1183.7C503.1 1150.8 494.5 1093.2 494.5 1035.2L494.5 983.6ZM977.7 1026.2L977.7 1107.4L842.7 1107.4L842.7 1026.2ZM783.3 978.7L783.3 1154.9L880.5 1154.9L880.5 1218.5L752.2 1218.5L752.2 1267.1L1069.7 1267.1L1069.7 1218.5L940.7 1218.5L940.7 1154.9L1037.2 1154.9L1037.2 978.7ZM1125.8 1134.3L1125.8 1181.8L1443.4 1181.8L1443.4 1134.3L1314 1134.3L1314 1108.5L1412.7 1108.5L1412.7 1061.4L1376 1061.4L1376 1013.2L1416.4 1013.2L1416.4 966L1152.4 966L1152.4 1013.2L1192.8 1013.2L1192.8 1061.4L1155.8 1061.4L1155.8 1108.5L1253.7 1108.5L1253.7 1134.3ZM1253 1013.2L1315.8 1013.2L1315.8 1061.4L1253 1061.4ZM1162.9 1199.8L1162.9 1300.4L1407.5 1300.4L1407.5 1252.5L1223.1 1252.5L1223.1 1199.8ZM1162.9 1199.8\"/></svg>";
+var SLOGAN = "<svg viewBox=\"308 1434 1197 74\" fill=\"currentColor\"><path d=\"M330.9 1500.8C344 1500.8 351.7 1492.9 351.7 1483.6C351.7 1475.4 347.2 1471 340.3 1468.2L332.9 1465.2C328.1 1463.2 324.1 1461.8 324.1 1457.7C324.1 1453.9 327.2 1451.7 332.2 1451.7C336.9 1451.7 340.6 1453.5 344.2 1456.4L350 1449.4C345.4 1444.7 338.8 1442 332.2 1442C320.8 1442 312.6 1449.2 312.6 1458.4C312.6 1466.6 318.4 1471.2 324.1 1473.5L331.6 1476.8C336.7 1479 340.2 1480.3 340.2 1484.5C340.2 1488.4 337.1 1491 331.2 1491C326.2 1491 320.8 1488.4 316.8 1484.7L310.3 1492.5C315.8 1497.9 323.4 1500.8 330.9 1500.8ZM370.9 1499.7L382.3 1499.7L382.3 1443L370.9 1443ZM405.4 1499.7L416.2 1499.7L416.2 1477C416.2 1470.5 415.2 1463.4 414.7 1457.2L415.1 1457.2L420.8 1469.4L437.1 1499.7L448.7 1499.7L448.7 1443L438 1443L438 1465.6C438 1472.1 438.9 1479.6 439.5 1485.5L439.1 1485.5L433.4 1473.2L416.9 1443L405.4 1443ZM494.9 1500.8C502.3 1500.8 508.3 1497.9 513 1492.4L507 1485.4C504 1488.7 500.2 1491 495.3 1491C486.4 1491 480.6 1483.6 480.6 1471.2C480.6 1459.1 487 1451.7 495.6 1451.7C499.8 1451.7 503.1 1453.7 506 1456.5L511.9 1449.3C508.3 1445.5 502.6 1442 495.3 1442C481 1442 469 1452.9 469 1471.6C469 1490.5 480.6 1500.8 494.9 1500.8ZM531.2 1499.7L566.8 1499.7L566.8 1490.2L542.5 1490.2L542.5 1475.1L562.3 1475.1L562.3 1465.6L542.5 1465.6L542.5 1452.5L565.9 1452.5L565.9 1443L531.2 1443ZM610.3 1499.7L648.3 1499.7L648.3 1490.2L636 1490.2C633.3 1490.2 629.6 1490.5 626.7 1490.9C637 1480.7 645.6 1469.7 645.6 1459.5C645.6 1448.9 638.5 1442 627.8 1442C620 1442 615 1445 609.7 1450.7L616 1456.7C618.8 1453.6 622.2 1450.9 626.3 1450.9C631.7 1450.9 634.8 1454.4 634.8 1460C634.8 1468.8 625.8 1479.4 610.3 1493.2ZM683.9 1500.8C695.5 1500.8 703.1 1490.7 703.1 1471.1C703.1 1451.6 695.5 1442 683.9 1442C672.4 1442 664.7 1451.6 664.7 1471.1C664.7 1490.7 672.4 1500.8 683.9 1500.8ZM683.9 1492C679 1492 675.3 1487.1 675.3 1471.1C675.3 1455.3 679 1450.7 683.9 1450.7C688.8 1450.7 692.4 1455.3 692.4 1471.1C692.4 1487.1 688.8 1492 683.9 1492ZM721.9 1499.7L756 1499.7L756 1490.5L745.3 1490.5L745.3 1443L737 1443C733.4 1445.3 729.6 1446.8 723.8 1447.8L723.8 1454.8L734.2 1454.8L734.2 1490.5L721.9 1490.5ZM776.2 1499.7L810.3 1499.7L810.3 1490.5L799.6 1490.5L799.6 1443L791.3 1443C787.7 1445.3 783.9 1446.8 778.2 1447.8L778.2 1454.8L788.5 1454.8L788.5 1490.5L776.2 1490.5ZM873.4 1478.6C877.3 1478.6 880.4 1475.4 880.4 1471.2C880.4 1467.1 877.3 1463.9 873.4 1463.9C869.3 1463.9 866.4 1467.1 866.4 1471.2C866.4 1475.4 869.3 1478.6 873.4 1478.6ZM935 1489.5L935 1497.9L999.2 1497.9L999.2 1489.5ZM961.3 1439.7L961.3 1444.8C961.3 1454.9 952.5 1466.2 936.5 1468.9L940.9 1477.4C953.1 1475 962.1 1468 966.6 1459.1C971.2 1468.1 980.2 1475 992.6 1477.4L996.9 1468.9C980.9 1466.2 972.2 1455.2 972.2 1444.8L972.2 1439.7ZM1016.7 1442.2L1016.7 1489.2L1050.6 1489.2L1050.6 1442.2ZM1040.6 1450.3L1040.6 1481.3L1026.7 1481.3L1026.7 1450.3ZM1059.8 1435.7L1059.8 1506.5L1070 1506.5L1070 1470.7L1080.3 1470.7L1080.3 1462.4L1070 1462.4L1070 1435.7ZM1094.1 1490.1L1094.1 1498.4L1158.3 1498.4L1158.3 1490.1ZM1101.6 1440.8L1101.6 1480.1L1151.4 1480.1L1151.4 1472.1L1111.9 1472.1L1111.9 1464.3L1149.3 1464.3L1149.3 1456.4L1111.9 1456.4L1111.9 1448.9L1150.9 1448.9L1150.9 1440.8ZM1173.6 1472.6L1173.6 1480.7L1237.7 1480.7L1237.7 1472.6L1210.6 1472.6L1210.6 1466.3L1231.4 1466.3L1231.4 1458.2L1223 1458.2L1223 1446.3L1232 1446.3L1232 1438.3L1179.2 1438.3L1179.2 1446.3L1188.2 1446.3L1188.2 1458.2L1179.7 1458.2L1179.7 1466.3L1200.5 1466.3L1200.5 1472.6ZM1198.4 1446.3L1212.8 1446.3L1212.8 1458.2L1198.4 1458.2ZM1181.4 1485.2L1181.4 1505.3L1230.5 1505.3L1230.5 1497.1L1191.6 1497.1L1191.6 1485.2ZM1315.2 1462.7L1315.2 1471L1328.8 1471L1328.8 1506.5L1339 1506.5L1339 1435.7L1328.8 1435.7L1328.8 1462.7ZM1282.3 1442.9L1282.3 1451L1305.3 1451C1303.9 1466.5 1296.6 1477.5 1278.9 1486.4L1284.3 1494.3C1308.8 1482 1315.6 1464.4 1315.6 1442.9ZM1361.1 1442.5L1361.1 1450.6L1378.1 1450.6L1378.1 1461.9L1361.2 1461.9L1361.2 1490.8L1366.2 1490.8C1374.9 1490.8 1382.5 1490.7 1391.5 1489.1L1390.8 1480.9C1383.7 1481.9 1377.6 1482.3 1371.1 1482.5L1371.1 1469.9L1387.9 1469.9L1387.9 1442.5ZM1394.6 1436.8L1394.6 1503.1L1404 1503.1L1404 1470.5L1410.4 1470.5L1410.4 1506.4L1420.1 1506.4L1420.1 1435.6L1410.4 1435.6L1410.4 1462.4L1404 1462.4L1404 1436.8ZM1465.5 1474.1L1465.5 1489.9L1438.9 1489.9L1438.9 1498.2L1503.1 1498.2L1503.1 1489.9L1475.7 1489.9L1475.7 1474.1ZM1465.2 1439.6L1465.2 1444.7C1465.2 1454.5 1456.5 1465.3 1440.3 1467.9L1444.5 1476.4C1456.9 1474.1 1466 1467.5 1470.6 1458.8C1475.1 1467.5 1484.2 1474.1 1496.6 1476.4L1500.9 1467.9C1484.7 1465.3 1476.1 1454.7 1476.1 1444.7L1476.1 1439.6ZM1465.2 1439.6\"/></svg>";
+
 /* ---------- 큰 그림 (판매·복원·알뜰폰) ---------- */
 var ART = {
-  sale:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#FDEBDD"/>'+
-    '<rect x="190" y="80" width="240" height="460" rx="44" fill="#fff" stroke="#1F1F1F" stroke-width="14"/>'+
-    '<rect x="214" y="122" width="192" height="360" rx="14" fill="#FFF6EF"/>'+
-    '<rect x="282" y="98" width="56" height="10" rx="5" fill="#1F1F1F"/>'+
-    '<rect x="244" y="170" width="132" height="18" rx="9" fill="#F7C9AB"/><rect x="244" y="210" width="100" height="18" rx="9" fill="#F7C9AB"/>'+
-    '<rect x="244" y="250" width="120" height="18" rx="9" fill="#F7C9AB"/>'+
-    '<circle cx="440" cy="430" r="104" fill="#F26B21"/><path d="M392 430l34 34 64-70" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   rescue:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#26262A"/>'+
     '<rect x="200" y="110" width="230" height="430" rx="42" fill="#2F3036" stroke="#8B8E97" stroke-width="12"/>'+
     '<path d="M300 116l26 92-48 60 60 84-30 70" fill="none" stroke="#C9CBD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
@@ -165,46 +203,46 @@ var ART = {
 };
 
 var QR = { naver: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\"><path fill=\"#fff\" d=\"M0 0h37v37h-37z\"/><path stroke=\"#111\" d=\"M4 4.5h7m4 0h2m1 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m2 0h1m3 0h2m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h4m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m1 0h4m-18 1h1m2 0h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h1m-27 1h1m1 0h3m6 0h1m3 0h2m2 0h6m1 0h3m-29 1h3m2 0h3m2 0h3m1 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m-28 1h1m2 0h2m3 0h1m1 0h2m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m-28 1h3m1 0h5m3 0h1m1 0h3m1 0h2m2 0h1m2 0h1m1 0h1m-28 1h2m1 0h1m2 0h1m4 0h1m4 0h1m4 0h1m1 0h1m1 0h1m-27 1h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m3 0h1m-29 1h1m1 0h2m1 0h1m5 0h1m2 0h2m3 0h5m1 0h1m-24 1h2m2 0h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h1m3 0h2m-29 1h2m2 0h2m1 0h1m1 0h3m1 0h2m3 0h5m1 0h3m1 0h1m-25 1h4m5 0h1m1 0h1m4 0h1m3 0h1m1 0h1m1 0h1m-25 1h1m3 0h10m5 0h3m2 0h1m-29 1h2m1 0h4m2 0h2m1 0h1m4 0h2m1 0h7m1 0h1m-21 1h1m1 0h2m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m3 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m4 0h1m1 0h3m1 0h4m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h7m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h2m5 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h4m5 0h2m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-29 1h7m6 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1\"/></svg>\n", vcard: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 77 77\"><path fill=\"#fff\" d=\"M0 0h77v77h-77z\"/><path stroke=\"#111\" d=\"M4 4.5h7m2 0h2m1 0h1m6 0h3m5 0h3m2 0h2m2 0h1m2 0h1m2 0h1m3 0h1m3 0h1m1 0h1m1 0h1m2 0h4m1 0h7m-69 1h1m5 0h1m2 0h4m2 0h3m1 0h1m1 0h2m2 0h2m3 0h1m6 0h3m5 0h1m1 0h1m2 0h4m1 0h1m6 0h1m5 0h1m-69 1h1m1 0h3m1 0h1m1 0h1m5 0h2m1 0h2m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m3 0h4m1 0h2m1 0h1m4 0h4m3 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m1 0h1m1 0h2m2 0h4m3 0h2m1 0h1m2 0h4m1 0h1m4 0h1m1 0h2m3 0h2m2 0h1m6 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h1m2 0h5m2 0h2m2 0h7m2 0h2m5 0h1m1 0h4m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h5m2 0h1m4 0h1m1 0h3m3 0h1m1 0h1m1 0h1m4 0h1m4 0h3m1 0h2m1 0h2m3 0h1m5 0h1m-69 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-61 1h1m5 0h2m3 0h1m1 0h3m1 0h1m3 0h1m2 0h1m3 0h2m2 0h2m2 0h1m1 0h1m3 0h2m4 0h1m1 0h2m-60 1h1m1 0h5m2 0h1m4 0h6m1 0h1m2 0h1m4 0h8m2 0h1m3 0h2m1 0h1m3 0h2m1 0h1m1 0h3m4 0h5m-67 1h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m4 0h5m1 0h4m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m1 0h4m3 0h1m1 0h1m1 0h2m-67 1h1m1 0h1m1 0h3m2 0h1m4 0h2m3 0h1m2 0h5m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m3 0h5m1 0h1m1 0h1m-68 1h2m1 0h1m4 0h3m2 0h1m2 0h2m1 0h1m4 0h1m5 0h3m1 0h2m1 0h2m6 0h1m5 0h4m1 0h2m3 0h5m1 0h1m-67 1h3m1 0h3m1 0h2m3 0h1m3 0h2m3 0h4m6 0h7m2 0h1m3 0h2m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-67 1h4m1 0h2m1 0h1m5 0h5m1 0h1m1 0h6m3 0h2m3 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h4m4 0h1m1 0h1m1 0h1m1 0h3m-69 1h2m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m3 0h1m3 0h3m1 0h3m2 0h1m1 0h3m3 0h1m3 0h1m3 0h4m1 0h1m5 0h1m2 0h2m1 0h1m1 0h1m-69 1h1m2 0h1m1 0h1m4 0h6m1 0h1m1 0h1m2 0h1m5 0h1m3 0h1m1 0h1m2 0h3m5 0h2m1 0h2m1 0h5m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m-69 1h1m2 0h1m2 0h4m3 0h1m4 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h4m1 0h2m6 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-68 1h1m2 0h2m5 0h1m1 0h5m2 0h1m3 0h1m1 0h3m1 0h4m1 0h1m1 0h3m3 0h1m4 0h2m1 0h1m3 0h1m4 0h2m2 0h5m-69 1h2m1 0h1m2 0h1m2 0h2m4 0h5m4 0h1m1 0h2m1 0h1m2 0h2m5 0h1m3 0h2m2 0h3m2 0h2m5 0h1m3 0h4m-63 1h2m2 0h3m1 0h1m1 0h5m2 0h1m6 0h4m4 0h3m8 0h1m1 0h1m4 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-67 1h1m2 0h1m2 0h1m3 0h1m1 0h5m5 0h4m2 0h3m1 0h2m3 0h1m1 0h1m4 0h2m2 0h1m7 0h3m1 0h4m2 0h1m-67 1h1m2 0h2m2 0h1m2 0h2m1 0h1m5 0h1m2 0h1m1 0h4m3 0h5m5 0h2m3 0h1m3 0h6m4 0h2m3 0h3m-66 1h1m1 0h3m2 0h1m2 0h1m1 0h3m2 0h5m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m1 0h2m1 0h4m1 0h2m3 0h1m1 0h1m1 0h1m-69 1h1m6 0h1m2 0h2m2 0h2m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m4 0h9m5 0h1m1 0h2m1 0h3m2 0h2m1 0h4m-66 1h2m1 0h7m5 0h1m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m5 0h3m2 0h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h5m1 0h1m1 0h1m-69 1h1m2 0h1m3 0h1m1 0h1m2 0h1m3 0h5m1 0h9m1 0h1m2 0h5m2 0h1m1 0h1m3 0h1m1 0h7m3 0h1m2 0h1m1 0h1m-65 1h3m2 0h1m1 0h2m1 0h4m6 0h4m6 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h4m1 0h4m1 0h4m1 0h2m2 0h1m-69 1h1m1 0h1m9 0h4m5 0h1m1 0h2m2 0h1m4 0h2m1 0h2m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m-63 1h2m2 0h1m4 0h2m4 0h1m1 0h1m1 0h5m5 0h1m2 0h4m1 0h1m2 0h1m5 0h1m2 0h1m3 0h2m2 0h2m1 0h1m1 0h2m-69 1h1m1 0h1m1 0h1m6 0h4m1 0h3m1 0h10m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m2 0h3m8 0h1m2 0h1m1 0h1m1 0h2m1 0h2m-68 1h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h1m1 0h1m1 0h2m4 0h2m1 0h1m6 0h1m3 0h2m2 0h3m4 0h1m1 0h5m4 0h2m-65 1h2m3 0h1m1 0h1m6 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h5m7 0h2m1 0h1m1 0h2m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-68 1h1m1 0h1m1 0h6m2 0h3m1 0h3m3 0h2m1 0h2m3 0h7m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m2 0h2m2 0h8m-66 1h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h8m2 0h3m1 0h2m1 0h1m3 0h2m2 0h1m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h1m1 0h3m-68 1h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m2 0h2m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m1 0h4m1 0h1m9 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-69 1h1m1 0h3m3 0h1m1 0h1m3 0h6m1 0h1m1 0h1m3 0h1m2 0h3m3 0h2m1 0h2m1 0h4m1 0h2m1 0h7m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m-69 1h2m1 0h6m1 0h2m1 0h5m1 0h1m3 0h2m1 0h4m1 0h6m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h6m1 0h1m-68 1h5m3 0h1m4 0h2m5 0h3m3 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h3m1 0h2m1 0h2m2 0h2m1 0h2m6 0h2m1 0h1m-69 1h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m5 0h6m1 0h1m2 0h4m1 0h1m2 0h2m3 0h2m3 0h1m1 0h4m1 0h1m2 0h1m1 0h1m5 0h1m-67 1h1m3 0h2m2 0h5m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h5m1 0h4m1 0h1m1 0h6m1 0h2m1 0h1m3 0h3m1 0h2m-60 1h2m1 0h1m1 0h1m6 0h1m1 0h2m2 0h4m1 0h4m1 0h1m1 0h2m3 0h1m3 0h2m5 0h3m2 0h2m1 0h4m2 0h1m2 0h2m-67 1h3m3 0h1m2 0h1m2 0h3m2 0h1m2 0h3m1 0h1m1 0h2m5 0h2m1 0h1m2 0h1m7 0h1m1 0h1m5 0h1m3 0h2m3 0h2m-67 1h2m1 0h1m2 0h2m1 0h3m3 0h1m2 0h1m3 0h3m3 0h4m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h6m-68 1h1m1 0h3m2 0h1m3 0h3m5 0h1m1 0h3m2 0h5m1 0h1m1 0h2m1 0h3m2 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-68 1h1m2 0h1m1 0h1m1 0h3m9 0h1m2 0h2m2 0h1m1 0h6m6 0h2m1 0h2m3 0h1m1 0h1m1 0h1m7 0h4m-62 1h1m1 0h1m4 0h2m1 0h1m2 0h1m3 0h3m2 0h2m3 0h1m3 0h2m2 0h1m3 0h2m1 0h1m3 0h1m4 0h1m1 0h3m1 0h1m3 0h1m3 0h1m-67 1h1m3 0h2m2 0h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h6m5 0h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m-69 1h1m1 0h2m5 0h1m1 0h2m1 0h3m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h3m1 0h4m1 0h2m2 0h2m1 0h6m4 0h3m1 0h1m2 0h2m-68 1h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h2m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m2 0h4m1 0h3m1 0h1m2 0h2m2 0h1m-69 1h3m1 0h1m4 0h2m2 0h1m2 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m2 0h3m5 0h1m2 0h1m2 0h1m-68 1h2m1 0h1m1 0h2m2 0h2m4 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m1 0h5m3 0h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h3m1 0h2m-67 1h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h4m3 0h1m1 0h1m3 0h1m5 0h3m4 0h2m2 0h2m1 0h1m4 0h3m4 0h2m-68 1h1m2 0h1m1 0h2m1 0h4m1 0h2m3 0h6m1 0h2m2 0h1m4 0h1m2 0h1m1 0h1m2 0h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m-65 1h1m2 0h3m1 0h3m6 0h2m1 0h2m1 0h7m2 0h5m3 0h3m5 0h3m1 0h2m1 0h3m4 0h1m1 0h1m1 0h1m1 0h2m-69 1h2m2 0h1m1 0h2m3 0h3m3 0h2m1 0h6m1 0h1m1 0h4m1 0h2m1 0h1m2 0h1m6 0h1m3 0h2m4 0h1m1 0h1m2 0h2m1 0h2m-67 1h1m1 0h1m1 0h2m9 0h1m4 0h1m1 0h1m2 0h2m1 0h5m2 0h2m1 0h2m1 0h2m1 0h5m2 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m-69 1h3m2 0h2m1 0h4m1 0h2m1 0h3m2 0h4m2 0h1m2 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h4m1 0h1m2 0h5m1 0h5m1 0h1m1 0h1m-69 1h6m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h2m2 0h1m4 0h1m1 0h1m2 0h2m1 0h4m2 0h2m1 0h3m3 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-69 1h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m4 0h1m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m3 0h2m-69 1h1m7 0h1m2 0h1m4 0h1m4 0h1m3 0h1m2 0h1m1 0h2m5 0h3m1 0h1m7 0h1m1 0h4m3 0h1m1 0h1m2 0h1m1 0h2m-67 1h1m2 0h2m1 0h1m3 0h5m3 0h5m2 0h2m1 0h2m2 0h6m1 0h5m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h5m1 0h1m-59 1h1m4 0h1m1 0h1m1 0h3m6 0h3m3 0h1m3 0h1m1 0h1m2 0h4m4 0h3m2 0h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m-69 1h7m2 0h2m4 0h2m1 0h2m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m4 0h4m1 0h1m3 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h3m-69 1h1m5 0h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m1 0h3m4 0h1m2 0h3m1 0h3m2 0h3m3 0h1m1 0h1m-67 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h6m2 0h2m2 0h2m2 0h1m2 0h2m2 0h1m1 0h1m2 0h7m2 0h1m-69 1h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h1m1 0h2m3 0h10m2 0h2m2 0h1m3 0h3m1 0h3m1 0h1m3 0h2m2 0h1m1 0h3m-65 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h7m7 0h1m4 0h1m1 0h2m1 0h1m2 0h1m-67 1h1m5 0h1m2 0h3m6 0h1m3 0h2m1 0h1m1 0h2m3 0h4m2 0h3m3 0h2m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m-66 1h7m1 0h1m2 0h3m1 0h3m1 0h2m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h4m5 0h1m1 0h3m1 0h2m1 0h1m2 0h1m5 0h1m3 0h1\"/></svg>\n" };
-var LOGO = '<div class="logo"><b>세모폰</b><i>SEMOPHONE</i></div>';
 
 /* ---------- 장면 목록: 순서대로 반복. 새 장면은 여기 한 줄 추가 ---------- */
 var SCENES = [
   { id:'brand', sec:12, cls:'s-brand', html:
-    '<div class="bl"><div class="since in d1"><b>Since 2011</b></div>'+
-    '<div class="market in d2">스마트폰 거래소</div><div class="name in d2">세모폰</div><div class="eng in d3">SEMOPHONE</div></div>'+
+    '<div class="bl"><div class="b-ic in d1">'+SEMO+'</div><div class="b-wm in d2">'+WORDMARK+'</div><div class="b-sub in d3">'+SLOGAN+'</div></div>'+
     '<div class="cards">'+
-      '<div class="card in d2"><div class="ic">'+I.swap+'</div><span>중고폰 매입·판매</span></div>'+
+      '<div class="card in d2"><div class="ic semo">'+I.semo+'</div><span>중고폰 사고 팔고</span></div>'+
       '<div class="card in d3"><div class="ic">'+I.rescue+'</div><span>파손폰 데이터 복원</span></div>'+
       '<div class="card in d4"><div class="ic">'+I.sim+'</div><span>알뜰폰·선불폰 개통</span></div>'+
     '</div>' },
 
-  { id:'buy', sec:12, cls:'s-buy', html: '<div class="deco"></div>'+LOGO+
-    '<div class="kicker in d1">중고폰 매입</div>'+
-    '<div class="title in d1">최고가 매입 · <span class="hl">당일 현금 입금</span></div>'+
-    '<div class="steps">'+
-      '<div class="step in d2"><div class="n">1</div><span>상태 검수</span></div><div class="arrow in d2">'+I.arrow+'</div>'+
-      '<div class="step in d3"><div class="n">2</div><span>계약서 작성</span></div><div class="arrow in d3">'+I.arrow+'</div>'+
-      '<div class="step in d4"><div class="n">3</div><span>바로 입금</span></div>'+
-    '</div>'+
-    '<div class="safe in d5">'+I.shield+'개인정보는 복원 불가능하게 완전 초기화해 드려요</div>'+
-    '<div class="fine in d5">※ 50만원 이상 매입 시 신분증을 꼭 지참해 주세요</div>' },
+  { id:'buy', sec:12, cls:'s-buy', html:
+    '<div class="kicker in d1">중고폰 삽니다</div>'+
+    '<div class="title in d1"><span class="hl">비싸게 사고,</span><br>바로 입금 합니다.</div>'+
+    '<div class="flow">'+
+      '<div class="fstep in d2"><div class="c"><div class="n">1</div>'+I.box+'</div><b>가져오기</b></div><div class="farr in d2">'+I.farr+'</div>'+
+      '<div class="fstep in d3"><div class="c"><div class="n">2</div>'+I.inspect+'</div><b>검수·가격 안내</b></div><div class="farr in d3">'+I.farr+'</div>'+
+      '<div class="fstep in d4"><div class="c"><div class="n">3</div>'+I.semo+'</div><b>완전 초기화</b></div><div class="farr in d4">'+I.farr+'</div>'+
+      '<div class="fstep in d5"><div class="c"><div class="n">4</div>'+I.cash+'</div><b>당일 입금</b></div>'+
+    '</div>' },
 
-  { id:'sale', sec:12, cls:'s-sale', html: LOGO+
-    '<div class="split"><div class="tx">'+
-      '<div class="kicker in d1">중고폰 판매</div>'+
-      '<div class="title in d1">검수 끝난 중고폰<br><span class="hl">합리적인 가격</span></div>'+
-      '<div class="sub in d2">매장에서 직접 보고, 만져 보고 고르세요</div>'+
-      '<div class="tags in d3"><span class="tag">아이폰</span><span class="tag">갤럭시</span></div>'+
-    '</div><div class="art in d2">'+ART.sale+'</div></div>' },
+  { id:'sale', sec:12, cls:'s-sale2', html:
+    '<div class="kicker in d1">중고폰 팝니다</div>'+
+    '<div class="title in d1">싸게 사고,<br><span class="hl">1년 A/S</span> 받으세요.</div>'+
+    '<div class="sub in d2">스마트폰 · 태블릿 모두 판매해요</div>'+
+    '<div class="flow">'+
+      '<div class="fstep in d2"><div class="c">'+I.as+'</div><b>1년 무상 A/S</b></div>'+
+      '<div class="fstep in d3"><div class="c">'+I.sim+'</div><b>유심만 끼우면 OK</b></div>'+
+      '<div class="fstep in d4"><div class="c">'+I.nofee+'</div><b>할부·위약금 없음</b></div>'+
+      '<div class="fstep in d5"><div class="c">'+I.truck+'</div><b>전국 택배·퀵</b></div>'+
+    '</div>' },
 
-  { id:'rescue', sec:12, cls:'s-dark', html: LOGO+
+  { id:'rescue', sec:12, cls:'s-dark', html: 
     '<div class="split"><div class="tx">'+
       '<div class="kicker in d1">데이터 복원</div>'+
       '<div class="title in d1">고장·파손된 폰 속<br><span class="hl">사진·연락처·카톡</span><br>살려드려요</div>'+
       '<div class="tags in d3"><span class="tag">침수</span><span class="tag">전원 불량</span><span class="tag">액정 파손</span></div>'+
     '</div><div class="art in d2">'+ART.rescue+'</div></div>' },
 
-  { id:'mvno', sec:12, cls:'s-mvno', html: LOGO+
+  { id:'mvno', sec:12, cls:'s-mvno', html: 
     '<div class="split"><div class="tx">'+
       '<div class="kicker in d1">알뜰폰·선불폰 개통</div>'+
       '<div class="title in d1">쓰던 폰 그대로,<br>통신비는 <span class="hl">확 줄이고</span></div>'+
@@ -292,7 +330,18 @@ var els = SCENES.map(function(s){
   d.className = 'scene ' + (s.cls||''); d.id = 'scene-' + s.id; d.innerHTML = s.html;
   box.appendChild(d); return d;
 });
-var cur = -1, timer = null;
+document.getElementById('blogo').innerHTML = SEMO + '<b>세모폰</b>';
+var cur = -1, timer = null, paused = false, quiet = false, tStart = 0, tLeft = 0;
+var pauseEl = document.getElementById('pause');
+function runTimer(ms){
+  /* 남은 시간 ms 동안 진행 막대를 채우고, 끝나면 다음 장면 */
+  clearTimeout(timer); tStart = Date.now(); tLeft = ms;
+  var total = (SCENES[cur].sec || 12) * 1000;
+  prog.style.transition = 'none'; prog.style.width = (1920 * (1 - ms/total)) + 'px';
+  void prog.offsetWidth;
+  prog.style.transition = 'width ' + ms + 'ms linear'; prog.style.width = '1920px';
+  timer = setTimeout(function(){ show(cur + 1); }, ms);
+}
 function show(i){
   var prev = cur; cur = (i + SCENES.length) % SCENES.length;
   if (prev >= 0 && prev !== cur){
@@ -300,26 +349,41 @@ function show(i){
     setTimeout(function(){ p.classList.remove('off'); }, 1000);
   }
   els[cur].classList.add('on');
-  var ms = (SCENES[cur].sec || 12) * 1000;
-  prog.style.transition = 'none'; prog.style.width = '0';
-  void prog.offsetWidth;
-  prog.style.transition = 'width ' + ms + 'ms linear'; prog.style.width = '1920px';
-  clearTimeout(timer); timer = setTimeout(function(){ show(cur + 1); }, ms);
+  clearTimeout(timer);
+  if (paused){ tLeft = (SCENES[cur].sec || 12) * 1000; prog.style.transition = 'none'; prog.style.width = '0'; }
+  else runTimer((SCENES[cur].sec || 12) * 1000);
 }
-/* 주소 뒤 #qr-contact 처럼 붙이면 그 장면에서 멈춤 (점검용) */
+function setPaused(v){
+  paused = v; quiet = false;
+  if (v){
+    clearTimeout(timer);
+    tLeft = Math.max(500, tLeft - (Date.now() - tStart));
+    var w = prog.getBoundingClientRect().width / (stage.getBoundingClientRect().width / 1920);
+    prog.style.transition = 'none'; prog.style.width = w + 'px';
+  } else runTimer(tLeft);
+  pauseEl.classList.toggle('on', paused && !quiet);
+}
+/* 키보드·리모컨: 스페이스 = 멈춤/재생, ← → = 앞/뒤 장면 */
+document.addEventListener('keydown', function(e){
+  var k = e.key, c = e.keyCode;
+  if (k === ' ' || k === 'Spacebar' || c === 32 || k === 'MediaPlayPause' || c === 179){ setPaused(!paused); }
+  else if (k === 'ArrowRight' || c === 39 || c === 22){ show(cur + 1); }
+  else if (k === 'ArrowLeft' || c === 37 || c === 21){ show(cur - 1); }
+  else return;
+  e.preventDefault();
+});
+/* 주소 뒤 #qr-contact 처럼 붙이면 그 장면에서 멈춤 (점검용, 멈춤 표시 없음) */
 var hold = (location.hash || '').slice(1);
 var holdIdx = SCENES.map(function(s){ return s.id; }).indexOf(hold);
-if (holdIdx >= 0){ cur = -1; els[holdIdx].classList.add('on'); cur = holdIdx; }
+if (holdIdx >= 0){ paused = true; quiet = true; show(holdIdx); }
 else show(0);
 
-/* ---------- 시계 (한국 시간 고정) ---------- */
-var cAp = document.querySelector('#clock .ap'), cHm = document.querySelector('#clock .hm');
+/* ---------- 시계 (한국 시간 고정, 24시간제 16:08) ---------- */
+var clockEl = document.getElementById('clock');
 function tick(){
   var k = new Date(Date.now() + 9*3600*1000);
   var h = k.getUTCHours(), m = k.getUTCMinutes();
-  cAp.textContent = h < 12 ? '오전' : '오후';
-  var h12 = h % 12; if (h12 === 0) h12 = 12;
-  cHm.textContent = h12 + ':' + (m < 10 ? '0' : '') + m;
+  clockEl.textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
 }
 tick(); setInterval(tick, 1000);
 

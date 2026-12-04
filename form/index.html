@@ -1378,15 +1378,17 @@ function staffInit(){
   };
   $('npY').onclick=doSend;
   /* v3.1 비대면 링크 */
+  /* 임시: 테스트용으로 비대면 링크 필수 입력 검사 끔 (2026-12-04 요청) — 다시 켜려면 false */
+  var REMOTE_TEST_LOOSE=true;
   $('bRemote').onclick=function(){
     $('smsg').textContent='';
     if(SK==='mvno'){$('smsg').textContent='알뜰폰 개통은 비대면 링크를 쓰지 않아요.';return;}
     if(!Crypt.ok()){$('smsg').textContent='이 브라우저는 암호화를 지원하지 않아요 (https 주소로 열어 주세요).';return;}
     if(!Crypt.pw()){$('smsg').textContent='비대면 링크를 만들려면 먼저 [매장 비밀번호 설정]을 해 주세요. (다른 PC에서도 결과를 열기 위해 필요해요)';return;}
     var real=realP(P);
-    if(!real.length){$('smsg').textContent='기기를 먼저 넣어 주세요. 비대면 링크는 검수가 끝난 기기·금액으로 만들어요.';return;}
-    if(real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
-    if(real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
+    if(!REMOTE_TEST_LOOSE&&!real.length){$('smsg').textContent='기기를 먼저 넣어 주세요. 비대면 링크는 검수가 끝난 기기·금액으로 만들어요.';return;}
+    if(!REMOTE_TEST_LOOSE&&real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
+    if(!REMOTE_TEST_LOOSE&&real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
     var v=payload(),pre=collectPre(),tok=KC.u2url(KC.rnd(16)),K=KC.rnd(32),now=Date.now();
     v.r=['비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
     var b=this;b.disabled=true;b.textContent='만드는 중…';

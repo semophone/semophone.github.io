@@ -657,8 +657,8 @@ body.remote #idHd{color:var(--o)}
       <div class="fld" id="f_car"><div class="q" id="carQ">통신사 <small>선택</small></div><div class="chips" id="cCar"></div><div class="err"></div></div>
       <div class="fld hide" id="f_addr"><div class="q"><span class="req">*</span> 주소</div>
         <input class="big" id="cAddr" autocomplete="off" maxlength="80" placeholder="예: 인천 부평구 체육관로 18"><div class="err"></div></div>
-      <div class="fld hide" id="f_why"><div class="q"><span class="req">*</span> 매도 사유 <small>칸 안에 '구입 후 불필요'라고 적어 주세요</small></div>
-        <div class="sigw wy"><canvas id="whyc"></canvas><div class="sigph">구입 후 불필요</div></div><div class="err"></div>
+      <div class="fld hide" id="f_why"><div class="q"><span class="req">*</span> 매도 사유 <small>판매하시는 이유를 직접 적어 주세요</small></div>
+        <div class="sigw wy"><canvas id="whyc"></canvas></div><div class="err"></div>
         <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gray" type="button" id="bWhyClr" style="min-height:44px;font-size:16px">다시 쓰기</button></div></div>
       <div class="fld hide" id="f_buy"><div class="q"><span class="req">*</span> 구매처</div><div class="chips c2" id="cBuy"></div><div class="err"></div></div>
 
@@ -1650,7 +1650,7 @@ var FLD={
   /* v3.0 미개봉·유심기변 */
   car:{s:'info',vis:isOwnK,chk:function(){return C.carrier?'':'통신사를 골라 주세요';}},
   addr:{s:'info',vis:isOwnK,chk:function(){return C.addr?'':'주소를 적어 주세요';}},
-  why:{s:'info',vis:isSK,chk:function(){return WHYP.has()?'':"칸 안에 '구입 후 불필요'라고 적어 주세요";}},
+  why:{s:'info',vis:isSK,chk:function(){return WHYP.has()?'':"판매하시는 이유를 직접 적어 주세요";}},
   buy:{s:'info',vis:isOwnK,chk:function(){return C.buy?'':'구매처를 골라 주세요';}},
   agT:{s:'agree',vis:isSK,chk:function(){return C.agT?'':'동의에 체크해 주세요';}},
   /* v3.0 알뜰폰 */

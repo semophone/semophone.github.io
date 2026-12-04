@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v3.1</title>
+<title>세모폰 전자서류 v3.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -324,6 +324,44 @@ input,select,textarea{font:inherit;color:inherit}
   .idph{flex-wrap:wrap}.idph .btn{width:100%}
   #pv2{height:calc(100vh - 260px);min-height:320px}
 }
+/* ===== v3.2: 가독성 · 기기 요약 · 확대 ===== */
+#cust{word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+#cust .pg,#cap .pg{word-break:normal;overflow-wrap:normal;line-height:1.35}
+.lead{white-space:pre-line;line-height:1.55;font-size:clamp(16px,4.3vw,19px)}
+.ckc .tx,.ckgrp .it span,.agr span{min-width:0}
+.ckgrp .it{align-items:flex-start;line-height:1.55}
+.ckgrp .it i{flex:none;padding-top:1px}
+.ckc{align-items:flex-start}.ckc .ckm{margin-top:2px}.ckc .st{align-self:center}
+.banner,.toast,.hint,.minor,.guide{line-height:1.55}
+.psum{border:3px solid var(--o);border-radius:14px;margin:12px 0 4px;overflow:hidden;background:#fff}
+.psum .ph{background:var(--o);color:#fff;font-weight:800;font-size:clamp(17px,4.6vw,20px);padding:10px 14px}
+.psum .pi{padding:12px 14px;border-bottom:1px solid #f1e3d8}
+.psum .pi:last-of-type{border-bottom:0}
+.psum .pn{font-size:clamp(19px,5.4vw,23px);font-weight:800;color:#222}
+.psum .pm{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:clamp(14px,3.9vw,16px);color:#555;margin-top:6px}
+.psum .pm b{font-weight:600;color:#888;white-space:nowrap}
+.psum .pp{text-align:right;font-size:clamp(22px,6.4vw,28px);font-weight:900;color:var(--o);margin-top:4px}
+.psum .pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#fff1e6;padding:12px 14px;font-weight:800;font-size:clamp(18px,5vw,21px)}
+.psum .pt em{font-style:normal;color:var(--o);font-size:clamp(25px,7.4vw,32px);font-weight:900}
+.zbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:6px 12px;background:#efe9e5;font-size:15px;color:#555}
+.zbar span{margin-right:auto;font-weight:700}
+.zbar .zb{width:46px;height:40px;border-radius:10px;border:2px solid var(--o);background:#fff;color:var(--o);font-size:22px;font-weight:900;line-height:1}
+.zbar b{min-width:54px;text-align:center}
+#pv2{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.rdone{text-align:center}
+.rdone .rd1{font-size:clamp(24px,7vw,30px);font-weight:900;color:var(--o)}
+.rdone .rd2{font-size:clamp(20px,5.8vw,25px);font-weight:800;color:#222;margin-top:6px}
+.rdone .rd3{font-size:clamp(15px,4.2vw,17px);font-weight:400;color:#555;margin-top:10px}
+a.tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;min-height:52px;padding:10px 20px;border-radius:12px;border:2px solid var(--o);background:#fff;color:var(--o);font-weight:800;font-size:clamp(17px,4.8vw,20px);text-decoration:none}
+.rclosed{font-size:clamp(18px,5vw,21px);margin:18px 0;line-height:1.6;color:#333;font-weight:700}
+.toast{word-break:keep-all;overflow-wrap:anywhere;line-height:1.5}
+#rFoot{display:none;text-align:center;padding:8px 12px 28px}
+body.remote #rFoot{display:block}
+body.remote #f_dep{display:none!important}
+@media (max-width:520px){
+  .ckc .st{font-size:13px}
+  .rdone{padding:14px 12px}
+}
 </style>
 </head>
 <body>
@@ -480,7 +518,8 @@ input,select,textarea{font:inherit;color:inherit}
     <!-- 고객 확인사항 -->
     <section class="stp" data-sec="notice"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">고객 확인사항</span></h2>
-      <p class="lead" id="ckLead">판매 전에 꼭 알아 두셔야 할 내용이에요. 한 줄씩 읽고 눌러서 확인해 주세요.</p>
+      <p class="lead" id="ckLead">거래 전에 꼭 확인해 주세요.
+빨간 항목은 하나씩 눌러 체크해 주세요.</p>
       <div class="ckall" id="ckAll" role="checkbox" aria-checked="false" tabindex="0"><span class="ckm"></span><span>전체 확인 (아래 내용을 모두 확인했어요)</span></div>
       <div id="ckList"></div>
       <div class="esum"></div>
@@ -561,20 +600,23 @@ input,select,textarea{font:inherit;color:inherit}
     <section class="stp hide" data-sec="preview">
       <div class="f" style="padding-bottom:8px">
         <h2 class="sh"><span class="no"></span> <span class="tl">계약서 확인</span></h2>
-        <p class="lead" id="pvLead">입력하신 정보와 파실 기기·금액을 확인해 주세요. 계약서를 위아래로 밀어서 볼 수 있어요.</p>
+        <p class="lead" id="pvLead">판매하실 기기의 금액을 확인해 주세요.
+계약서는 스크롤 및 확대·축소가 가능합니다.</p>
+        <div id="pvSum"></div>
       </div>
+      <div class="zbar" id="zbar2"><span>계약서 크게 보기</span><button type="button" class="zb" data-z="-1" aria-label="축소">－</button><b id="zv2">100%</b><button type="button" class="zb" data-z="1" aria-label="확대">＋</button></div>
       <div class="pv" id="pv2"><div class="sc"></div></div>
       <div class="f"><div class="esum"></div><div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div></div>
     </section>
 
     <!-- ④ 동의 -->
     <section class="stp hide" data-sec="agree"><div class="f">
-      <h2 class="sh"><span class="no"></span> 동의</h2>
+      <h2 class="sh"><span class="no"></span> <span class="tl">개인정보 필수 동의</span></h2>
       <div class="fld hide" id="f_agT"><label class="agr"><input type="checkbox" id="agT"><span><b>[필수] 확인사항·매매조항 동의</b><br><b>매매 조항</b><br>· [당사자 표시] 판매자를 '갑'이라 하고, 매수자를 '을'이라 칭한다.<br>· [동시이행] 갑은 물품을 판매함과 동시에 소유권 이전에 필요한 정보를 을에게 제공하여야 한다.<br>· [책임의 범위] 을이 물품을 매수한 이후부터 갑의 과실로 인하여 발생하는 소유권 분쟁 사고에 대하여 모든 책임을 진다.<br>· [책임의 범위] 판매한 물품이 소유권 분쟁(정지, 분실, 보험처리 등)이 발생할 경우, 갑은 판매한 당시의 정산금액과 민원해결에 발생되는 비용(운송비, 합의금 등)을 을에게 지급하여야 한다.<br><b>위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항(당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</b></span></label><div class="err"></div></div>
       <div class="fld" id="f_ag2"><label class="agr"><input type="checkbox" id="ag2"><span><b>[필수] 개인정보 수집·이용 동의</b><br>수집 항목: <span id="ag2Items">이름, 생년월일, 휴대폰번호, 입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))</span><br>이용 목적: 중고폰 매입 계약 이행·기록 유지, 민원 처리, 계약 서류 발송<br>연락처는 계약 서류를 보내 드리기 위해 저장될 수 있어요.<br>보유 기간: 회원 탈퇴 시까지 · 동의를 거부할 수 있으나, 거부 시 매입 서비스를 이용할 수 없습니다.</span></label><div class="err"></div></div>
       <div class="fld hide" id="f_agID"><label class="agr"><input type="checkbox" id="agID"><span><b>[필수] 신분증 사본 수집·이용 동의</b><br>본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와 운전면허번호 일부는 가린 상태로만 보관합니다.</span></label><div class="err"></div></div>
-      <div class="fld hide" id="f_agU"><label class="agr"><input type="checkbox" id="agU"><span><b>[필수] 판매자는 이 휴대폰을 판매할 정당한 권한이 있으며, 이에 따른 책임은 판매자에게 있습니다.</b><br><b>☐ 동의함</b></span></label><div class="err"></div></div>
-      <div class="fld hide" id="f_agH"><label class="agr"><input type="checkbox" id="agH"><span><b>[필수] 예금주 계좌 입금 요청</b><br>판매자는 위 예금주 계좌로의 입금을 요청하며, 이에 따른 책임은 판매자에게 있습니다.<br><b>☐ 동의함</b></span></label><div class="err"></div></div>
+      <div class="fld hide" id="f_agU"><label class="agr"><input type="checkbox" id="agU"><span><b>[필수] 판매자는 이 휴대폰을 판매할 정당한 권한이 있으며, 이에 따른 책임은 판매자에게 있습니다.</b></span></label><div class="err"></div></div>
+      <div class="fld hide" id="f_agH"><label class="agr"><input type="checkbox" id="agH"><span><b>[필수] 예금주 계좌 입금 요청</b><br>판매자는 위 예금주 계좌로의 입금을 요청하며, 이에 따른 책임은 판매자에게 있습니다.</span></label><div class="err"></div></div>
       <div id="staffChk" class="hide">
         <div class="q" style="margin-top:26px;color:var(--blue)">직원 확인</div>
         <div class="fld hide" id="f_hok"><label class="agr staff"><input type="checkbox" id="hok"><span><b>[직원] 예금주 확인함</b><br>예금주 이름·관계·사유를 직원이 확인했어요.</span></label><div class="err"></div></div>
@@ -617,7 +659,7 @@ input,select,textarea{font:inherit;color:inherit}
   </div>
   <div id="cDone" class="done hide">
     <h2 style="color:var(--o);margin:4px 0 10px">작성이 끝났어요</h2>
-    <div class="rdone hide" id="rDone">작성이 끝났어요. 확인 후 송금해 드릴게요.<br><span style="font-size:16px;font-weight:400;color:#555">아래 [이미지 저장]으로 계약서를 보관하실 수 있어요. 문의: 세모폰 010-4837-5447</span></div>
+    <div class="rdone hide" id="rDone"><div class="rd1">수고하셨습니다.</div><div class="rd2">10분 내로 입금 예정입니다.</div><div class="rd3">아래 [이미지 저장]으로 계약서를 보관하실 수 있어요.</div><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
     <img id="outImg" alt="작성된 서류">
     <div id="outName" style="font-size:13px;color:#777;margin-top:4px"></div>
     <div class="acts">
@@ -647,6 +689,7 @@ input,select,textarea{font:inherit;color:inherit}
     <div style="font-size:16px;color:#777;margin-top:22px">직원이 PC에서 서류를 보내면 맞는 서류가 자동으로 열려요.</div>
     <div class="mode" id="cMode" style="margin-top:8px"></div>
     <div class="pwline" style="justify-content:center;margin-top:22px;font-size:13px;color:#999">매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" type="button" style="min-height:32px;padding:4px 12px;font-size:13px">[직원] 설정</button></div></div>
+  <div id="rFoot"><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
 </div>
 
 <div class="modal hide" id="cfm"><div class="box" style="max-width:420px">
@@ -710,13 +753,13 @@ var FIREBASE_PATH='pending/s786505b49ab501d3';
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v3.1 (2026.12)',sealed:'SMP-F02e v3.1 (2026.12)',mvno:'SMP-F03e v3.1 (2026.12)'};
+var VERS={used:'SMP-F01e v3.2 (2026.12)',sealed:'SMP-F02e v3.2 (2026.12)',mvno:'SMP-F03e v3.2 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
 var KN={used:'중고폰 매매',sealed:'미개봉·유심기변',mvno:'알뜰폰 개통'};
 var KTITLE={used:'중고폰 매매계약서',sealed:'미개봉·유심기변 매매계약서',mvno:'알뜰폰 개통 서류'};
 var KSTEPS={used:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign']};
-var SECNAME={notice:'고객 확인사항',info:'정보 입력',preview:'계약서 확인',agree:'동의',sign:'서명',hand:'자필 기재'};
+var SECNAME={notice:'고객 확인사항',info:'정보 입력',preview:'계약서 확인',agree:'개인정보 필수 동의',sign:'서명',hand:'자필 기재'};
 var SECNAME_M={notice:'참고사항 확인',preview:'서류 확인'};
 function secName(k,sec){return (k==='mvno'&&SECNAME_M[sec])||SECNAME[sec]||'';}
 var CIRC=['','①','②','③','④','⑤','⑥'];
@@ -734,7 +777,9 @@ var REL_G=['부','모',ETC];
 var HOW_G=['현장 확인','유선 확인'];
 var STAFF_G=['최수진','이용민','이수민',ETC2];
 /* 고객 확인사항: r=중요(빨간·항목별 확인) — 서류 종류별 */
-var EV_USED='[선착순 행사] 최종 거래액 15만원 이상 고객님이 리뷰 이벤트에 참여하시면 백화점 상품권 1만원을 드려요. 비대면 거래 고객님께도 감사의 의미로 1만원을 드려요.';
+var EV_USED='[선착순 행사] 최종 거래액 15만원 이상 고객님이 리뷰 이벤트에 참여하시면 백화점 상품권 1만원을 드려요.';
+var EV_REMOTE='[비대면 혜택] 다음에 최종 거래액 10만원 이상을 택배로 거래하시면 백화점 상품권 1만원과 택배비 5천원을 드려요.';
+function isEvent(n){return /^\[(선착순 행사|비대면 혜택)\]/.test(n.t);}
 var NOTICES={};
 NOTICES.used=[
   {r:0,t:'거래대금은 10분 전후로 입금돼요. 바쁘시면 입금 후 문자 드려요.'},
@@ -744,7 +789,7 @@ NOTICES.used=[
   {r:1,t:'알리지 않은 침수 또는 기능 불량은 매입이 취소될 수 있어요.'},
   {r:0,t:'판매 후 보험(통신사·삼성케어플러스·애플케어플러스)은 직접 해지해 주세요.'},
   {r:0,t:EV_USED},
-  {r:0,t:'[비대면 혜택] 최종 거래액 10만원 이상 배송비 5천원 지원+ 백화점 상품권 1만원 증정해요.'}];
+  {r:0,t:EV_REMOTE}];
 NOTICES.sealed=[
   {r:0,t:'거래대금은 10분 전후로 입금돼요. 바쁘시면 입금 후 문자 드려요.'},
   {r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
@@ -754,7 +799,8 @@ NOTICES.sealed=[
   {r:1,t:'미개봉 제품은 개봉 시 가치가 떨어져 검수가 불가해요. 외관과 일련번호만 확인하고 매입해요.'},
   {r:0,t:'거래 취소로 기기를 돌려드릴 때는, 그동안 기기 상태가 달라졌을 수 있는 점 양해해 주세요.'},
   {r:1,t:'침수 또는 간헐적 불량 증상이 발견될 경우 환불될 수 있어요.'},
-  {r:0,t:EV_USED}];
+  {r:0,t:EV_USED},
+  {r:0,t:EV_REMOTE}];
 NOTICES.mvno=[
   {r:0,t:'본 알뜰폰 서비스는 SK·KT·LG 통신망을 이용하는 서비스로, 통신3사의 서비스가 아니에요. 따라서 통신결합할인, 멤버십 혜택 등을 제공하지 않으며, 일부 부가서비스에 차이가 있어요.'},
   {r:0,t:'요금제 상향 변경은 언제든 가능해요. 불필요한 고액 요금제 가입은 피해 주세요.'},
@@ -995,7 +1041,7 @@ function contractUsed(D,c,sig,stamp,sealed){
      '<tr><td class="k"><s>*</s> 매도 사유</td><td class="v2" style="height:38px;padding:1px 6px">'+(c.whyImg?'<img src="'+c.whyImg+'" alt="" style="max-height:36px;max-width:188px;display:block">':'')+'</td><td class="k"><s>*</s> 구매처</td><td class="ck" style="font-size:11.5px">'+BUY.map(function(x){return ck(c.buy===x)+' '+x;}).join('&nbsp;&nbsp; ')+'</td></tr>':'')+
    '<tr><td class="k"><s>*</s> 입금 계좌</td><td class="v"><span class="gray">은행</span> '+esc(bank)+'</td><td class="k">계좌번호</td><td class="v">'+esc(c.acct||'')+'</td></tr>'+
    '<tr><td class="k"><s>*</s> 예금주</td><td class="v">'+esc(hold.name)+'</td><td class="k">예금주 구분</td><td class="v2">'+holdKind+'</td></tr>'+
-   '<tr class="note">'+payNote+'<td colspan="2" style="color:#333;font-size:11px">입금 확인 :&nbsp; '+ck(c.dep==='sms')+' 입금 후 문자 주세요&nbsp;&nbsp;&nbsp; '+ck(c.dep==='wait')+' 입금 확인하고 갈게요</td></tr>'+
+   '<tr class="note">'+payNote+'<td colspan="2" style="color:#333;font-size:11px">입금 확인 :&nbsp; '+(isRemote?'비대면 거래 — 서류 확인 후 송금':ck(c.dep==='sms')+' 입금 후 문자 주세요&nbsp;&nbsp;&nbsp; '+ck(c.dep==='wait')+' 입금 확인하고 갈게요')+'</td></tr>'+
    '</table></div></div>';
   // 휴대폰 사용자
   var same='<span class="sm">판매자와 동일</span>';
@@ -1153,7 +1199,7 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v3.1 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기',sealed:'미개봉·유심기변 매매계약서 v3.1 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v3.1 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
+var STOPSUB={used:'중고폰 매매계약서 v3.2 — UPM 출고 엑셀 붙여넣기 → 태블릿으로 보내기',sealed:'미개봉·유심기변 매매계약서 v3.2 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v3.2 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
 function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];
@@ -1493,9 +1539,35 @@ function refreshDyn(){
 var pvT=null;
 function renderPreview(){clearTimeout(pvT);pvT=setTimeout(function(){var sec=secOf(step);
   if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(KIND==='mvno'?'개통 정보를':'기기 정보를')+' 기다리는 중이에요</b><br>직원이 '+(KIND==='mvno'?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>여기에 서류가 자동으로 떠요.</div>':'';return;}
+  if(sec==='preview')renderSum();
   var pv=sec==='preview'?$('pv2'):(sec==='sign'?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,cWithHw(),SIG.has()?SIG.data():null,null);
-  var w=pv.clientWidth-20,s=Math.min(1,w/794);sc.style.transform='scale('+s+')';sc.style.width='794px';sc.style.height=(sc.scrollHeight*s)+'px';},100);}
+  applyZoom(pv);},100);}
+/* v3.2: 계약서 확대·축소 (버튼 + 두 손가락) */
+var PVZ=1;
+function applyZoom(pv,keep){var sc=pv.querySelector('.sc');if(!sc)return;
+  var z=pv.id==='pv2'?PVZ:1,w=pv.clientWidth-20,b=Math.min(1,w/794),s=b*z;
+  sc.style.transform='scale('+s+')';sc.style.width='794px';
+  sc.style.height='';var h0=sc.scrollHeight;sc.style.height=(h0*s)+'px';
+  sc.style.marginRight=(794*s-794)+'px';
+  if(pv.id==='pv2'&&$('zv2'))$('zv2').textContent=Math.round(z*100)+'%';}
+function setZoom(z,cx,cy){var pv=$('pv2');z=Math.max(1,Math.min(3,z));if(Math.abs(z-PVZ)<0.001)return;
+  var r=pv.getBoundingClientRect();cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;
+  var k=z/PVZ,sl=pv.scrollLeft,st=pv.scrollTop;PVZ=z;applyZoom(pv);
+  pv.scrollLeft=(sl+cx)*k-cx;pv.scrollTop=(st+cy)*k-cy;}
+function renderSum(){var el=$('pvSum');if(!el)return;
+  if(!D||KIND==='mvno'){el.innerHTML='';return;}
+  var ps=D.p||[],H='<div class="psum"><div class="ph">판매하실 기기 '+ps.length+'대</div>';
+  ps.forEach(function(r){var m=[];
+    if(r[0])m.push(['재고번호',r[0]]);
+    var im=[r[3],r[4]].filter(function(x){return x;}).join(' / ');if(im)m.push(['IMEI',im]);
+    if(r[2]&&!im)m.push(['일련번호',r[2]]);
+    if(r[5])m.push(['색상',r[5]]);
+    var dn=[r[7],r[8]].filter(function(x){return x;}).join(' · ');if(dn)m.push(['차감·특이',dn]);
+    H+='<div class="pi"><div class="pn">'+esc(r[1]||'(모델명 없음)')+'</div>'+(m.length?'<div class="pm">'+m.map(function(x){return '<b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>';}).join('')+'</div>':'')+
+      '<div class="pp">'+won(Number(r[6])||0)+'원</div></div>';});
+  H+='<div class="pt"><span>합계 '+ps.length+'대</span><em>'+won(total(ps))+'원</em></div></div>';
+  el.innerHTML=H;}
 function onAny(keys){refreshDyn();recheck(keys||[]);renderPreview();}
 function cWithHw(){var o={};for(var k in C)o[k]=C[k];
   if(KIND==='mvno')o.hw=HW.map(function(p){return p.has()?p.data():null;});
@@ -1506,12 +1578,12 @@ function renderMvInfo(){var el=$('mvInfo');if(!el)return;if(KIND!=='mvno'){el.in
   var i=mvCalc(D.mc,D.mp,parseYmd(D.d));
   el.innerHTML='<div class="mvbox"><div><b>통신사</b>'+esc(D.mc)+'</div><div><b>요금제</b>'+esc(i.fee)+'</div><div><b>기본 제공량</b>'+esc(i.quota||'-')+'</div><div class="r"><b>해지·하향 가능일</b>'+esc(i.cancel)+'</div><div class="sm">※ 약정·위약금은 없어요. 위 날짜까지만 유지해 주세요.</div></div>';}
 /* v3.0: 서류 종류 바꾸기 (확인사항·제목·안내 문구) */
-function setKind(k){KIND=KSTEPS[k]?k:'used';NOTICE=NOTICES[KIND];calcRed();noticeFLD();NSTEP=KSTEPS[KIND].length;
+function setKind(k){KIND=KSTEPS[k]?k:'used';NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&isEvent(n));});calcRed();noticeFLD();NSTEP=KSTEPS[KIND].length;
   if(custReady||$('ckList'))buildNotice();
   $('custTitle').textContent=KTITLE[KIND];
   [].forEach.call(document.querySelectorAll('.stp .sh .tl'),function(e){var sec=e.closest('.stp').getAttribute('data-sec');e.textContent=secName(KIND,sec);});
-  $('ckLead').textContent=KIND==='mvno'?'개통 전에 꼭 알아 두셔야 할 내용이에요. 한 줄씩 읽고 눌러서 확인해 주세요.':'판매 전에 꼭 알아 두셔야 할 내용이에요. 한 줄씩 읽고 눌러서 확인해 주세요.';
-  $('pvLead').textContent=KIND==='mvno'?'요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요. 위아래로 밀어서 볼 수 있어요.':'입력하신 정보와 파실 기기·금액을 확인해 주세요. 계약서를 위아래로 밀어서 볼 수 있어요.';
+  $('ckLead').textContent=(KIND==='mvno'?'개통 전에 꼭 확인해 주세요.':'거래 전에 꼭 확인해 주세요.')+'\n빨간 항목은 하나씩 눌러 체크해 주세요.';
+  $('pvLead').textContent=KIND==='mvno'?'요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기의 금액을 확인해 주세요.\n계약서는 스크롤 및 확대·축소가 가능합니다.';
   $('sgLead').textContent=KIND==='mvno'?'최종 서류를 확인하고 아래에 서명해 주세요.':'최종 계약서를 확인하고 아래에 서명해 주세요.';
   $('ag2Items').textContent=ag2Items(KIND);}
 
@@ -1582,6 +1654,13 @@ function custInit(){
   $('bNew').onclick=function(){confirmBox('입력한 정보와 서명을 모두 지울까요?',newDoc);};
   $('tmoK').onclick=function(){tDeadline+=TMO.ext;$('tmo').classList.add('hide');toast('작성 시간을 10분 늘렸어요');};
   $('bPwT').onclick=pwDialogT;
+  $('zbar2').onclick=function(e){var b=e.target.closest('.zb');if(!b)return;setZoom(Math.round((PVZ+(+b.getAttribute('data-z'))*0.5)*2)/2);};
+  (function(){var pv=$('pv2'),d0=0,z0=1;
+    function dist(t){var a=t[0],b=t[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}
+    pv.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=dist(e.touches);z0=PVZ;}},{passive:true});
+    pv.addEventListener('touchmove',function(e){if(e.touches.length===2&&d0){e.preventDefault();var t=e.touches;setZoom(z0*dist(t)/d0,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);}},{passive:false});
+    pv.addEventListener('touchend',function(e){if(e.touches.length<2)d0=0;},{passive:true});
+    pv.addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();setZoom(PVZ*(e.deltaY<0?1.1:0.9),e.clientX,e.clientY);}},{passive:false});})();
   ['input','click'].forEach(function(ev){$('cForm').addEventListener(ev,function(e){if(isTablet&&!tInt&&step>=1&&step<=NSTEP&&!(e.target&&e.target.closest&&e.target.closest('.pwline')))timerStart();},true);});
   window.addEventListener('resize',renderPreview);
   window.addEventListener('popstate',onPop);
@@ -1894,6 +1973,7 @@ function applyPre(pre,onlyEmpty){
     if(pre.gh&&(!onlyEmpty||!C.g.how)){C.g.how=pre.gh;C.g.time=pre.gt||hm(new Date());}putC(C.g,'staff','staffEtc',pre.gs,STAFF_G,ETC2);}
   syncUI();}
 function resetForm(){
+  PVZ=1;
   IdEd.reset();
   C=blankC();
   [].forEach.call(document.querySelectorAll('#cust .fld'),function(w){w.classList.remove('bad','good','chk');var e=fErr(w);if(e)e.textContent='';});
@@ -1962,10 +2042,10 @@ function onPending(v){
   if(!D){opening=true;loadPre(v).then(function(r){opening=false;if(D||step<1||step>NSTEP)return;attach(v,r,false);},function(){opening=false;});return;}
   if(v.id!==curId){opening=true;loadPre(v).then(function(r){opening=false;if(step<1||step>NSTEP)return;attach(v,r,true);},function(){opening=false;});}
 }
-function rWait(html){var w=$('cWait');[].forEach.call(w.children,function(c){if(c.id!=='rWaitM')c.style.display='none';});
+function rWait(html){var rf=$('rFoot');if(rf)rf.style.display='none';var w=$('cWait');[].forEach.call(w.children,function(c){if(c.id!=='rWaitM')c.style.display='none';});
   var m=$('rWaitM');if(!m){m=document.createElement('div');m.id='rWaitM';w.appendChild(m);}m.innerHTML=html;}
 function remoteClosed(msg){$('staff').classList.add('hide');$('cust').classList.remove('hide');showStep(0);
-  rWait('<div style="font-size:40px;color:var(--o);font-weight:800">세모폰</div><div style="font-size:21px;margin:18px 0;line-height:1.6;color:#333;font-weight:700">'+esc(msg)+'</div><a class="btn" href="tel:010-4837-5447" style="text-decoration:none;display:inline-flex;align-items:center">010-4837-5447 전화하기</a>');}
+  rWait('<div style="font-size:40px;color:var(--o);font-weight:800">세모폰</div><div class="rclosed">'+esc(msg).replace(/\. /g,'.<br>')+'</div><a class="tel" href="tel:01048375447">📞 010-4837-5447 전화하기</a>');}
 function routeRemote(){
   isRemote=true;document.body.classList.add('remote');
   var m=/^#r=([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(location.hash);remoteTok=m[1];try{remoteKey=KC.url2u(m[2]);}catch(e){remoteKey=null;}
@@ -1980,6 +2060,7 @@ function routeRemote(){
     return KC.decJ(remoteKey,rec.x,remoteTok);})
   .then(function(o){var v=o.v||{};if(v.k==='mvno')throw new Error('closed');
     openCustomer(v,o.pre||null,'');
+    $('rFoot').style.display='';
     var mb=document.querySelector('#minorBox .minor');if(mb)mb.textContent='만 19세 미만은 보호자(법정대리인) 동의가 있어야 판매할 수 있어요. 보호자 동의를 받으셨다면 아래 버튼을 누르고 보호자 정보를 적어 주세요. 매장에서 보호자께 전화로 확인드려요.';
     $('bGuard').textContent='보호자 동의 받고 진행';
     var sh=document.querySelector('#guardBox .sth');if(sh)sh.textContent='법정대리인(보호자) 정보';

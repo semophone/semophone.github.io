@@ -470,6 +470,17 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .wfoot{justify-content:center;margin-top:56px!important;font-size:12px!important;color:#aaa;opacity:.85}
 .wfoot .btn{min-height:28px!important;padding:2px 10px!important;font-size:12px!important}
 @media (max-width:420px){.bname span{font-size:16px}.bname b{font-size:32px}#cWait.wait{padding:36px 16px 20px}.wq{font-size:19px}}
+/* v5.2 첫 화면 상단: TV 브랜드 로고와 같은 모양 */
+@font-face{font-family:"SemoSans";font-weight:700;font-display:swap;src:url("../tv/fonts/semosans-700.woff2") format("woff2");}
+@font-face{font-family:"SemoSans";font-weight:900;font-display:swap;src:url("../tv/fonts/semosans-900.woff2") format("woff2");}
+.brand2{background:linear-gradient(125deg,#F47A33 0%,#F26B21 45%,#C2410C 100%);color:#fff;margin:-56px -20px 30px;padding:40px 20px 34px;display:flex;flex-direction:column;align-items:center;font-family:"SemoSans",sans-serif;text-align:center}
+.b2since{font-size:18px;font-weight:700}
+.b2since b{background:#fff;color:#C2410C;border-radius:7px;padding:1px 10px;font-weight:900}
+.b2market{font-size:30px;font-weight:900;letter-spacing:-1px;margin-top:14px;line-height:1;white-space:nowrap}
+.b2stack{display:inline-flex;flex-direction:column;margin-top:8px}
+.b2name{font-size:84px;font-weight:900;letter-spacing:-3px;line-height:1;white-space:nowrap}
+.b2eng{display:flex;justify-content:space-between;font-size:16px;font-weight:700;line-height:1;margin-top:10px;opacity:.9;padding:0 4px}
+@media (max-width:420px){.brand2{margin:-36px -16px 24px;padding:30px 16px 26px}.b2since{font-size:15px}.b2market{font-size:24px}.b2name{font-size:66px}.b2eng{font-size:13px}}
 /* v5.0: 폰에서 필수 안내사항 글씨 축소 */
 @media (max-width:520px){.ckc{font-size:16px!important;line-height:1.5;padding:13px 12px!important;gap:10px!important}.ckc .ckm{transform:scale(.88);transform-origin:left top}.ckgrp .it{font-size:15px!important}.ckall .cka{font-size:17px!important}.ckall{padding:12px!important}}
 
@@ -874,7 +885,7 @@ body.remote #idHd{color:var(--o)}
     <button class="btn gray" id="bNew" style="width:100%;min-height:64px;font-size:21px;margin-top:18px">새 서류 (입력·서명 모두 지우기)</button>
     <button class="btn sub" id="bBack" style="width:100%;margin-top:10px">고칠 게 있어요 (서명 화면으로)</button>
   </div>
-  <div id="cWait" class="wait hide"><div class="brand"><div class="bsince">Since 2011</div><div class="bname"><span>스마트폰 거래소</span><b>세모폰</b></div></div>
+  <div id="cWait" class="wait hide"><div class="brand2"><div class="b2since"><b>Since 2011</b></div><div class="b2market">스마트폰 거래소</div><div class="b2stack"><div class="b2name">세모폰</div><div class="b2eng"><span>S</span><span>E</span><span>M</span><span>O</span><span>P</span><span>H</span><span>O</span><span>N</span><span>E</span></div></div></div>
     <div class="wq">어떤 서류를 작성하시나요?</div>
     <div class="kpick">
       <button class="btn" type="button" data-pick="used">중고폰<small>기기변경·해지된 공기계</small></button>

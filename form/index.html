@@ -470,6 +470,13 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .wfoot{justify-content:center;margin-top:56px!important;font-size:12px!important;color:#aaa;opacity:.85}
 .wfoot .btn{min-height:28px!important;padding:2px 10px!important;font-size:12px!important}
 @media (max-width:420px){.bname span{font-size:16px}.bname b{font-size:32px}#cWait.wait{padding:36px 16px 20px}.wq{font-size:19px}}
+/* v5.2 도움 안내 */
+.helpme{margin:14px auto 0;max-width:560px;text-align:center;font-size:15px;line-height:1.6;color:#7a6f68;background:#faf6f3;border-radius:12px;padding:10px 14px;word-break:keep-all}
+.helpme b{color:#444}.helpme a{color:var(--o);font-weight:700;text-decoration:none;white-space:nowrap}
+.helpme.hw{background:none;margin:-10px auto 18px;padding:0}
+body.remote .helpme .h-tab{display:none} body:not(.remote) .helpme .h-rem{display:none}
+body.remote .helpme.hw{display:none}
+@media (max-width:420px){.helpme{font-size:14px}}
 /* v5.2 첫 화면 상단: TV 브랜드 로고와 같은 모양 */
 @font-face{font-family:"SemoSans";font-weight:700;font-display:swap;src:url("../tv/fonts/semosans-700.woff2") format("woff2");}
 @font-face{font-family:"SemoSans";font-weight:900;font-display:swap;src:url("../tv/fonts/semosans-900.woff2") format("woff2");}
@@ -887,6 +894,7 @@ body.remote #idHd{color:var(--o)}
   </div>
   <div id="cWait" class="wait hide"><div class="brand2"><div class="b2since"><b>Since 2011</b></div><div class="b2market">스마트폰 거래소</div><div class="b2stack"><div class="b2name">세모폰</div><div class="b2eng"><span>S</span><span>E</span><span>M</span><span>O</span><span>P</span><span>H</span><span>O</span><span>N</span><span>E</span></div></div></div>
     <div class="wq">어떤 서류를 작성하시나요?</div>
+    <div class="helpme hw"><span class="h-tab">잘 모르시면 직원에게 말씀해 주세요. 대신 골라 드릴게요.</span></div>
     <div class="kpick">
       <button class="btn" type="button" data-pick="used">중고폰<small>기기변경·해지된 공기계</small></button>
       <button class="btn" type="button" data-pick="unopened">미개봉 자급제<small>개봉하지 않은 새제품</small></button>
@@ -2141,6 +2149,8 @@ function buildNotice(){
 }
 function custInit(){
   buildNotice();
+  /* v5.2: 모든 단계에 '어려우면 직원이 대신' 안내 */
+  [].forEach.call(document.querySelectorAll('#cForm .stp .nav'),function(n){var d=document.createElement('div');d.innerHTML='<div class="helpme"><span class="h-tab">작성이 어려우시면 <b>직원에게 말씀해 주세요.</b><br>대신 입력해 드릴게요. 서명만 직접 해 주시면 돼요.</span><span class="h-rem">작성이 어려우시면 <a href="tel:01048375447">📞 010-4837-5447</a>로 전화 주세요.<br>통화하면서 대신 입력해 드릴게요. 서명만 직접 해 주시면 돼요.</span></div>';n.parentNode.insertBefore(d.firstChild,n.nextSibling);});
   chips($('cCar'),CARRIERS,function(v){C.carrier=v;onAny(['car']);});
   chips($('usSel'),['모두 같아요','다른 게 있어요'],function(v){C.us=v?(v==='모두 같아요'?'same':'diff'):'';onAny(['us','uany','urel']);});
   chips($('uRel'),REL_U,function(v){C.u.rel=v;C.relAuto=false;onAny(['urel']);});

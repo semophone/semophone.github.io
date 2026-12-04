@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v4.0</title>
+<title>세모폰 전자서류 v4.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -264,12 +264,23 @@ input,select,textarea{font:inherit;color:inherit}
 .idstage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 .idframe{position:absolute;inset:0;border:3px solid var(--o);border-radius:6px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
 .idbx{position:absolute;background:#000;outline:2px solid #ffb37a;touch-action:none;cursor:move}
-.idbx i{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--o);font-style:normal}
-.idbx i[data-h="tl"]{left:-15px;top:-15px;cursor:nwse-resize}.idbx i[data-h="tr"]{right:-15px;top:-15px;cursor:nesw-resize}
-.idbx i[data-h="bl"]{left:-15px;bottom:-15px;cursor:nesw-resize}.idbx i[data-h="br"]{right:-15px;bottom:-15px;cursor:nwse-resize}
-.idbx b{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#c62828;color:#fff;border-radius:6px;font-size:14px;padding:2px 8px;cursor:pointer;white-space:nowrap}
-.idtools{justify-content:center;margin-top:10px;gap:8px}
-.idtools .btn{min-height:50px;font-size:17px;padding:8px 14px}
+.idlay{position:absolute;left:0;top:0;transform-origin:0 0;--iz:1}
+.idlay canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#idBoxes{position:absolute;inset:0}
+.idbx{opacity:.92}
+.idbx.on{outline:calc(3px / var(--iz)) solid var(--o)}
+.idbx i{position:absolute;width:calc(46px / var(--iz));height:calc(46px / var(--iz));margin:calc(-23px / var(--iz)) 0 0 calc(-23px / var(--iz));font-style:normal;touch-action:none;z-index:2}
+.idbx i::after{content:"";position:absolute;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:#fff;border:calc(3px / var(--iz)) solid var(--o);box-sizing:border-box}
+.idbx i[data-h="tl"]{left:0;top:0;cursor:nwse-resize}.idbx i[data-h="tr"]{left:100%;top:0;cursor:nesw-resize}
+.idbx i[data-h="bl"]{left:0;top:100%;cursor:nesw-resize}.idbx i[data-h="br"]{left:100%;top:100%;cursor:nwse-resize}
+.idbx b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(calc(1 / var(--iz)));background:#c62828;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:18px;cursor:pointer}
+.idg{font-size:16px;line-height:1.55;word-break:keep-all;margin:6px 0 0}
+.idg small{color:#777;font-size:14px}
+.idzt{min-width:56px;text-align:center;font-weight:700;color:#555;align-self:center}
+.idpvimg{display:block;max-width:100%;max-height:60vh;margin:8px auto 0;border:1px solid #ccc;border-radius:6px}
+.idtools{display:flex;flex-wrap:wrap;justify-content:center;margin-top:10px;gap:8px}
+.idtools .btn{min-height:48px;font-size:17px;padding:8px 14px}
+@media (max-width:520px){#idm .box{padding:12px 10px}.idtools .btn{min-height:46px;font-size:15px;padding:6px 10px}.idacts{gap:8px}.idacts .btn{min-height:56px;font-size:16px;padding:6px 8px;white-space:nowrap}.idh{font-size:20px}.idtools{gap:6px}.idtools .btn{padding:6px 9px}}
 .idacts{display:flex;gap:10px;margin-top:12px}
 .idacts .btn{flex:1;min-height:66px;font-size:20px}
 /* ===== v3.0: 서류 종류 3가지 ===== */
@@ -755,14 +766,23 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
   <button class="btn" id="tmoK" style="width:100%;min-height:70px;font-size:24px">계속 작성</button>
 </div></div>
 <div class="modal hide" id="idm"><div class="box">
-  <div class="idh">[직원] 신분증 가림 편집</div>
+  <div class="idh" id="idHd">[직원] 신분증 가리기</div>
+  <div id="idEd">
   <div class="q" style="margin-top:4px">신분증 종류</div>
   <div class="chips c2" id="idKind"></div>
-  <p class="hint" style="font-size:15px">① 사진을 밀어서 옮기고 벌려서 키워, 신분증이 <b style="color:var(--o)">주황 틀</b>에 꽉 차게 맞춰 주세요.<br>② <b>검정 박스</b>가 주민번호 뒷자리(면허증은 면허번호 뒷부분도)를 완전히 덮도록 끌어 옮기고, 모서리 동그라미로 크기를 맞춰 주세요.</p>
-  <div class="idstage" id="idStage"><canvas id="idCv"></canvas><div id="idBoxes"></div><div class="idframe"></div></div>
-  <div class="row idtools"><button class="btn gray" type="button" data-z="-">－ 축소</button><button class="btn gray" type="button" data-z="+">＋ 확대</button><button class="btn gray" type="button" id="idRot">↻ 회전</button><button class="btn gray" type="button" id="idFit">전체 보기</button><button class="btn sub" type="button" id="idAdd">가림 박스 추가</button></div>
+  <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>모서리를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 와요. 운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
+  <div class="idstage" id="idStage"><div class="idlay" id="idLay"><canvas id="idCv"></canvas><div id="idBoxes"></div></div></div>
+  <div class="idtools"><button class="btn gray" type="button" id="idZout">－</button><span class="idzt" id="idZt">100%</span><button class="btn gray" type="button" id="idZin">＋</button><button class="btn gray" type="button" id="idFit">전체 보기</button></div>
+  <div class="idtools"><button class="btn gray" type="button" id="idRot">↻ 사진 회전</button><button class="btn sub" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
   <div class="err" id="idErr"></div>
-  <div class="idacts"><button class="btn gray" type="button" id="idCancel">취소 (사진 버리기)</button><button class="btn sub" type="button" id="idRetake">다시 찍기</button><button class="btn" type="button" id="idSave">가림 처리해서 저장</button></div>
+  <div class="idacts"><button class="btn gray" type="button" id="idCancel">취소</button><button class="btn sub" type="button" id="idRetake">다시 찍기</button><button class="btn" type="button" id="idSave">미리보기 ▶</button></div>
+  </div>
+  <div id="idPv" class="hide">
+    <div class="q" style="margin-top:6px">이렇게 저장돼요</div>
+    <p class="hint idg">주민번호 뒷자리가 완전히 가려졌는지 확인해 주세요.</p>
+    <img id="idPvImg" class="idpvimg" alt="가림 처리된 신분증 미리보기">
+    <div class="idacts"><button class="btn gray" type="button" id="idBackEd">다시 고치기</button><button class="btn" type="button" id="idOk">이대로 저장</button></div>
+  </div>
 </div></div>
 <div class="capture" id="cap"></div>
 
@@ -798,7 +818,7 @@ var FIREBASE_PATH='pending/s786505b49ab501d3';
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v4.0 (2026.12)',sealed:'SMP-F02e v4.0 (2026.12)',mvno:'SMP-F03e v4.0 (2026.12)',unopened:'SMP-F04e v4.0 (2026.12)',preact:'SMP-F05e v4.0 (2026.12)'};
+var VERS={used:'SMP-F01e v4.1 (2026.12)',sealed:'SMP-F02e v4.1 (2026.12)',mvno:'SMP-F03e v4.1 (2026.12)',unopened:'SMP-F04e v4.1 (2026.12)',preact:'SMP-F05e v4.1 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
 var KN={used:'중고폰',unopened:'미개봉 자급제',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 개통'};
@@ -1253,7 +1273,7 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v4.0 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'미개봉 자급제 매매계약서 v4.0 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v4.0 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v4.0 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v4.0 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
+var STOPSUB={used:'중고폰 매매계약서 v4.1 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'미개봉 자급제 매매계약서 v4.1 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v4.1 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v4.1 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v4.1 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
 function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];
@@ -1849,112 +1869,142 @@ function sigInit(){WHYP=Pad($('whyc'),$('whyc').nextElementSibling,function(){on
    사진은 이 기기 안에서만 다뤄요: 원본은 편집 중에만 메모리에 두고, 저장(가림 합성 JPG 다운로드)·취소 즉시 해제.
    업로드·localStorage·Firebase 저장 없음. 가림은 불투명 검정 채우기. */
 var IdEd=(function(){
-  var KINDS=['주민등록증','운전면허증'],AR=85.6/54;
-  /* 기본 가림 박스: 틀(신분증) 기준 비율 좌표 x,y,w,h — 한국 주민등록증·운전면허증 표준 배치 기준, 직원이 옮겨 맞춤 */
-  var DEF={'주민등록증':[{x:.305,y:.37,w:.255,h:.15}],
-           '운전면허증':[{x:.57,y:.37,w:.275,h:.14},{x:.60,y:.165,w:.30,h:.13}]};
-  var img=null,srcUrl=null,kind='',boxes=[],V={cx:.5,cy:.5/AR,s:1,rot:0},fitS=1;
-  var stage,cv,bxEl,ptrs={},drag=null,pinch=null,SW=0,SH=0,ready=false;
-  function Hh(){return 1/AR;}
+  /* v4.1: 사진은 고정(전체가 보이게), 검은 상자만 옮김. 저장은 항상 사진 전체 + 가림 — 확대는 보기용 */
+  var KINDS=['주민등록증','운전면허증'];
+  /* 기본 가림 위치: 사진(=신분증) 기준 비율 x,y,w,h — 한국 주민등록증·운전면허증 표준 배치 */
+  var DEF={'주민등록증':[{x:.30,y:.35,w:.27,h:.15}],
+           '운전면허증':[{x:.57,y:.35,w:.29,h:.14},{x:.58,y:.16,w:.32,h:.12}]};
+  var img=null,srcUrl=null,kind='',boxes=[],hist=[],rot=0,sel=0,Z={z:1,px:0,py:0};
+  var stage,lay,cv,bxEl,ptrs={},drag=null,pinch=null,SW=0,SH=0,ready=false,outBlob=null,outUrl=null;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-  function dims(){var r=V.rot%180!==0;return {w:r?img.naturalHeight:img.naturalWidth,h:r?img.naturalWidth:img.naturalHeight};}
-  function fit(){if(!img)return;var d=dims();fitS=Math.min(1/d.w,Hh()/d.h);V.s=fitS;V.cx=.5;V.cy=Hh()/2;}
-  function draw(ctx,PW,PH,bg){
-    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,PW,PH);if(!img)return;
-    ctx.save();ctx.translate(V.cx*PW,V.cy*PW);ctx.rotate(V.rot*Math.PI/180);ctx.scale(V.s*PW,V.s*PW);
+  function dims(){var r=rot%180!==0;return {w:r?img.naturalHeight:img.naturalWidth,h:r?img.naturalWidth:img.naturalHeight};}
+  function drawFull(ctx,W,H){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);if(!img)return;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(rot*Math.PI/180);var r=rot%180!==0,s=(r?H:W)/img.naturalWidth;ctx.scale(s,s);
     ctx.imageSmoothingEnabled=true;try{ctx.imageSmoothingQuality='high';}catch(e){}
     ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);ctx.restore();}
-  function render(){if(!cv)return;draw(cv.getContext('2d'),cv.width,cv.height,'#777');}
-  function boxStyle(el,b){el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%';el.style.width=(b.w*100)+'%';el.style.height=(b.h*100)+'%';
-    var d=el.querySelector('b');if(d){d.style.top=b.y<.22?'auto':'-34px';d.style.bottom=b.y<.22?'-34px':'auto';}}
+  function render(){if(!cv||!img)return;drawFull(cv.getContext('2d'),cv.width,cv.height);}
+  function applyZ(){if(!lay)return;Z.z=clamp(Z.z,1,5);Z.px=clamp(Z.px,SW-SW*Z.z,0);Z.py=clamp(Z.py,SH-SH*Z.z,0);
+    lay.style.transform='translate('+Z.px+'px,'+Z.py+'px) scale('+Z.z+')';lay.style.setProperty('--iz',Z.z);
+    var zt=$('idZt');if(zt)zt.textContent=Math.round(Z.z*100)+'%';}
+  function zoomAt(f,fx,fy){var z=clamp(Z.z*f,1,5),r=z/Z.z;Z.px=fx-(fx-Z.px)*r;Z.py=fy-(fy-Z.py)*r;Z.z=z;applyZ();}
+  function boxStyle(el,b){el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%';el.style.width=(b.w*100)+'%';el.style.height=(b.h*100)+'%';}
   function renderBoxes(){if(!bxEl)return;
-    bxEl.innerHTML=boxes.map(function(b,i){return '<div class="idbx" data-b="'+i+'"><i data-h="tl"></i><i data-h="tr"></i><i data-h="bl"></i><i data-h="br"></i>'+(b.u?'<b data-del="'+i+'">× 삭제</b>':'')+'</div>';}).join('');
-    [].forEach.call(bxEl.children,function(el,i){boxStyle(el,boxes[i]);});}
-  function layout(){if(!stage)return;var bx=$('idm').querySelector('.box');
-    SW=Math.max(240,Math.floor(Math.min(bx.clientWidth-32,760)));SH=Math.round(SW/AR);
-    stage.style.width=SW+'px';stage.style.height=SH+'px';
-    var dp=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(SW*dp);cv.height=Math.round(SH*dp);render();renderBoxes();}
-  function setKind(k){kind=k;boxes=(DEF[k]||[]).map(function(b){return {x:b.x,y:b.y,w:b.w,h:b.h};});
-    [].forEach.call($('idKind').children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===k);});renderBoxes();$('idErr').textContent='';}
-  function zoomAt(f,fx,fy){if(!img)return;var s=clamp(V.s*f,fitS*.5,fitS*10);var r=s/V.s;V.cx=fx+(V.cx-fx)*r;V.cy=fy+(V.cy-fy)*r;V.s=s;render();}
+    bxEl.innerHTML=boxes.map(function(b,i){return '<div class="idbx'+(i===sel?' on':'')+'" data-b="'+i+'"><i data-h="tl"></i><i data-h="tr"></i><i data-h="bl"></i><i data-h="br"></i>'+(boxes.length>1?'<b data-del="'+i+'">×</b>':'')+'</div>';}).join('');
+    [].forEach.call(bxEl.children,function(el,i){boxStyle(el,boxes[i]);});
+    var u=$('idUndo');if(u)u.disabled=!hist.length;}
+  function snap(){hist.push(JSON.stringify(boxes));if(hist.length>40)hist.shift();}
+  function preset(){return (DEF[kind]||DEF[KINDS[0]]).map(function(b){return {x:b.x,y:b.y,w:b.w,h:b.h};});}
+  function layout(){if(!stage||!img)return;var bx=$('idm').querySelector('.box'),d=dims(),A=d.w/d.h;
+    var BW=Math.max(220,Math.min(bx.clientWidth-32,760)),MH=Math.max(220,Math.round(window.innerHeight*(window.innerWidth<600?.48:.55)));
+    SW=Math.floor(Math.min(BW,MH*A));SH=Math.round(SW/A);
+    stage.style.width=SW+'px';stage.style.height=SH+'px';lay.style.width=SW+'px';lay.style.height=SH+'px';
+    var dp=Math.min(2.5,window.devicePixelRatio||1)*2;cv.width=Math.round(SW*dp);cv.height=Math.round(SH*dp);
+    render();renderBoxes();applyZ();}
+  function setKind(k,keep){kind=k;[].forEach.call($('idKind').children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===k);});
+    if(!keep){if(boxes.length)snap();boxes=preset();sel=0;}renderBoxes();$('idErr').textContent='';}
   function rel(e){var r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
   function pinchStart(){var ids=Object.keys(ptrs);if(ids.length<2)return;var a=ptrs[ids[0]],b=ptrs[ids[1]];
-    pinch={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m0:{x:(a.x+b.x)/2/SW,y:(a.y+b.y)/2/SW},s0:V.s,cx0:V.cx,cy0:V.cy};drag=null;}
-  function down(e){if(!img)return;e.preventDefault();var t=e.target;
-    if(t.getAttribute&&t.getAttribute('data-del')!=null){boxes.splice(+t.getAttribute('data-del'),1);renderBoxes();return;}
+    pinch={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},z0:Z.z,px0:Z.px,py0:Z.py};
+    if(drag&&drag.mode!=='tap'&&drag.mode!=='pan'&&hist.length&&!drag.moved)hist.pop();drag=null;}
+  function down(e){if(!img)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();var t=e.target;
+    if(t.getAttribute&&t.getAttribute('data-del')!=null){snap();boxes.splice(+t.getAttribute('data-del'),1);sel=0;renderBoxes();return;}
     try{stage.setPointerCapture(e.pointerId);}catch(x){}
     var p=rel(e);ptrs[e.pointerId]=p;
     if(Object.keys(ptrs).length>=2){pinchStart();return;}
     var bx=t.closest?t.closest('.idbx'):null,h=t.getAttribute&&t.getAttribute('data-h');
-    if(bx){var i=+bx.getAttribute('data-b'),b=boxes[i];drag={mode:h?'rs':'mv',h:h||'',i:i,el:bx,p0:p,b0:{x:b.x,y:b.y,w:b.w,h:b.h}};}
-    else drag={mode:'pan',p0:p,cx0:V.cx,cy0:V.cy};}
+    if(bx){var i=+bx.getAttribute('data-b'),b=boxes[i];sel=i;[].forEach.call(bxEl.children,function(el,j){el.classList.toggle('on',j===i);});snap();
+      drag={mode:h?'rs':'mv',h:h||'',i:i,el:bx,p0:p,b0:{x:b.x,y:b.y,w:b.w,h:b.h},moved:false};}
+    else drag={mode:'tap',p0:p,px0:Z.px,py0:Z.py};}
   function move(e){if(!ptrs[e.pointerId])return;e.preventDefault();var p=rel(e);ptrs[e.pointerId]=p;
     if(pinch){var ids=Object.keys(ptrs);if(ids.length<2)return;var a=ptrs[ids[0]],b=ptrs[ids[1]];
-      var d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m={x:(a.x+b.x)/2/SW,y:(a.y+b.y)/2/SW};
-      var s=clamp(pinch.s0*d/pinch.d0,fitS*.5,fitS*10),r=s/pinch.s0;
-      V.s=s;V.cx=m.x+(pinch.cx0-pinch.m0.x)*r;V.cy=m.y+(pinch.cy0-pinch.m0.y)*r;render();return;}
-    if(!drag)return;var dx=(p.x-drag.p0.x)/SW,dy=(p.y-drag.p0.y)/SH;
-    if(drag.mode==='pan'){V.cx=drag.cx0+(p.x-drag.p0.x)/SW;V.cy=drag.cy0+(p.y-drag.p0.y)/SW;render();return;}
-    var b0=drag.b0,nb={x:b0.x,y:b0.y,w:b0.w,h:b0.h,u:boxes[drag.i].u},MIN=.03;
+      var d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},z=clamp(pinch.z0*d/pinch.d0,1,5),r=z/pinch.z0;
+      Z.z=z;Z.px=m.x-(pinch.m.x-pinch.px0)*r;Z.py=m.y-(pinch.m.y-pinch.py0)*r;applyZ();return;}
+    if(!drag)return;var ddx=p.x-drag.p0.x,ddy=p.y-drag.p0.y;
+    if(drag.mode==='tap'||drag.mode==='pan'){if(drag.mode==='tap'&&Math.hypot(ddx,ddy)>8)drag.mode='pan';
+      if(drag.mode==='pan'&&Z.z>1){Z.px=drag.px0+ddx;Z.py=drag.py0+ddy;applyZ();}return;}
+    drag.moved=true;var dx=ddx/(SW*Z.z),dy=ddy/(SH*Z.z),b0=drag.b0,nb={x:b0.x,y:b0.y,w:b0.w,h:b0.h},MIN=.03;
     if(drag.mode==='mv'){nb.x=clamp(b0.x+dx,0,1-b0.w);nb.y=clamp(b0.y+dy,0,1-b0.h);}
     else{var hh=drag.h;
       if(hh.charAt(1)==='l'){nb.x=clamp(b0.x+dx,0,b0.x+b0.w-MIN);nb.w=b0.x+b0.w-nb.x;}else nb.w=clamp(b0.w+dx,MIN,1-b0.x);
       if(hh.charAt(0)==='t'){nb.y=clamp(b0.y+dy,0,b0.y+b0.h-MIN);nb.h=b0.y+b0.h-nb.y;}else nb.h=clamp(b0.h+dy,MIN,1-b0.y);}
     boxes[drag.i]=nb;boxStyle(drag.el,nb);}
-  function up(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)drag=null;else if(!pinch)drag=null;}
+  function up(e){var d=drag;delete ptrs[e.pointerId];
+    if(d&&d.mode==='tap'&&!pinch&&boxes.length){ /* 빈 곳을 누르면 고른 상자가 그 자리로 */
+      var p=d.p0,ix=(p.x-Z.px)/(SW*Z.z),iy=(p.y-Z.py)/(SH*Z.z),b=boxes[sel]||boxes[0];snap();
+      b.x=clamp(ix-b.w/2,0,1-b.w);b.y=clamp(iy-b.h/2,0,1-b.h);renderBoxes();}
+    else if(d&&(d.mode==='mv'||d.mode==='rs')&&!d.moved&&hist.length)hist.pop();
+    if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)drag=null;else if(!pinch)drag=null;
+    var u=$('idUndo');if(u)u.disabled=!hist.length;}
+  function clearOut(){if(outUrl){try{URL.revokeObjectURL(outUrl);}catch(e){}outUrl=null;}outBlob=null;var pi=$('idPvImg');if(pi)pi.removeAttribute('src');}
+  function showEd(on){$('idEd').classList.toggle('hide',!on);$('idPv').classList.toggle('hide',on);}
   function release(){
     if(srcUrl){try{URL.revokeObjectURL(srcUrl);}catch(e){}srcUrl=null;}
     if(img){img.onload=img.onerror=null;try{img.removeAttribute('src');}catch(e){}img=null;}
-    if(cv){cv.width=1;cv.height=1;}
-    ptrs={};drag=null;pinch=null;var f=$('idFile');if(f)f.value='';}
+    if(cv){cv.width=1;cv.height=1;}clearOut();
+    ptrs={};drag=null;pinch=null;hist=[];Z={z:1,px:0,py:0};var f=$('idFile');if(f)f.value='';}
   function close(){release();$('idm').classList.add('hide');}
   function open(file){
     release();if(!file)return;
     if(file.type&&!/^image\//.test(file.type)){toast('사진 파일이 아니에요');return;}
     srcUrl=URL.createObjectURL(file);var im=new Image();
-    im.onload=function(){if(srcUrl){URL.revokeObjectURL(srcUrl);srcUrl=null;}img=im;
-      $('idm').classList.remove('hide');setKind(kind||KINDS[0]);layout();fit();render();};
+    im.onload=function(){if(srcUrl){URL.revokeObjectURL(srcUrl);srcUrl=null;}img=im;rot=0;
+      /* 세로로 찍힌 사진은 신분증이 가로가 되게 먼저 돌려 둠 */
+      if(im.naturalHeight>im.naturalWidth*1.15)rot=90;
+      $('idHd').textContent=isRemote?'신분증 사진 가리기':'[직원] 신분증 가리기';
+      $('idOk').textContent=isRemote?'이대로 올리기':'이대로 저장';
+      $('idm').classList.remove('hide');showEd(true);boxes=[];setKind(kind||KINDS[0]);hist=[];layout();};
     im.onerror=function(){release();toast('사진을 열 수 없어요. 다시 찍어 주세요');};
     im.src=srcUrl;$('idFile').value='';}
   function stampF(){var n=new Date();return pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes());}
-  function save(){
+  function build(){ /* 사진 전체(회전 반영) + 검은 상자 — 화면 확대와 무관 */
+    var d=dims(),L=isRemote?1600:1200,s=Math.min(1,L/Math.max(d.w,d.h));if(Math.max(d.w,d.h)<L)s=1;
+    var W=Math.max(1,Math.round(d.w*s)),H=Math.max(1,Math.round(d.h*s)),oc=document.createElement('canvas');oc.width=W;oc.height=H;var c=oc.getContext('2d');
+    drawFull(c,W,H);c.setTransform(1,0,0,1,0,0);c.fillStyle='#000000';
+    boxes.forEach(function(b){c.fillRect(Math.floor(b.x*W),Math.floor(b.y*H),Math.ceil(b.w*W)+1,Math.ceil(b.h*H)+1);});
+    return oc;}
+  function preview(){
     if(!img){$('idErr').textContent='사진이 없어요. 다시 찍어 주세요';return;}
-    if(!kind){$('idErr').textContent='신분증 종류를 골라 주세요';return;}
-    if(!boxes.length){$('idErr').textContent='가림 박스가 없어요. [가림 박스 추가]로 주민번호 뒷자리를 가려 주세요';return;}
-    var W=1200,Hp=Math.round(W/AR),oc=document.createElement('canvas');oc.width=W;oc.height=Hp;var c=oc.getContext('2d');
-    draw(c,W,Hp,'#ffffff');c.setTransform(1,0,0,1,0,0);c.fillStyle='#000000';
-    boxes.forEach(function(b){c.fillRect(Math.floor(b.x*W),Math.floor(b.y*Hp),Math.ceil(b.w*W)+1,Math.ceil(b.h*Hp)+1);});
-    var nm=((C&&C.name)||'').replace(/[\\\/:*?"<>|\s]/g,'')||'미상',fname='신분증_'+nm+'_'+stampF()+'.jpg',k=kind;
-    var b=$('idSave');b.disabled=true;
+    if(!boxes.length){$('idErr').textContent='검은 상자가 없어요. [＋ 가리기 추가]를 눌러 주세요';return;}
+    $('idErr').textContent='';var oc=build(),b=$('idSave');b.disabled=true;
     oc.toBlob(function(blob){b.disabled=false;oc.width=oc.height=1;
-      if(!blob){$('idErr').textContent='저장 실패 — 다시 시도해 주세요';return;}
-      if(isRemote){remoteIdBlob=blob;close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);toast('신분증 사진을 올렸어요 (주민번호 뒷자리 가림)',3000);return;}
-      var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();
-      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
-      close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);
-      toast('가림 처리한 신분증 사본을 저장했어요 ('+fname+')',4000);},'image/jpeg',0.9);}
-  function init(){if(ready)return;ready=true;stage=$('idStage');cv=$('idCv');bxEl=$('idBoxes');
+      if(!blob){$('idErr').textContent='만들기 실패 — 다시 시도해 주세요';return;}
+      clearOut();outBlob=blob;outUrl=URL.createObjectURL(blob);$('idPvImg').src=outUrl;showEd(false);
+      try{$('idPv').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},'image/jpeg',isRemote?0.85:0.9);}
+  function commit(){var blob=outBlob;if(!blob)return;
+    var nm=((C&&C.name)||'').replace(/[\\\/:*?"<>|\s]/g,'')||'미상',fname='신분증_'+nm+'_'+stampF()+'.jpg',k=kind;
+    if(isRemote){remoteIdBlob=blob;outBlob=null;close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);toast('신분증 사진을 올렸어요 (주민번호 뒷자리 가림)',3000);return;}
+    var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
+    close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);
+    toast('가림 처리한 신분증 사본을 저장했어요 ('+fname+')',4000);}
+  function init(){if(ready)return;ready=true;stage=$('idStage');lay=$('idLay');cv=$('idCv');bxEl=$('idBoxes');
     $('idKind').innerHTML=KINDS.map(function(k){return '<button type="button" class="chip" data-v="'+k+'">'+k+'</button>';}).join('');
     $('idKind').onclick=function(e){var b=e.target.closest('.chip');if(b)setKind(b.getAttribute('data-v'));};
     stage.addEventListener('pointerdown',down);stage.addEventListener('pointermove',move);
     stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
     stage.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
-    stage.addEventListener('wheel',function(e){e.preventDefault();var p=rel(e);zoomAt(e.deltaY<0?1.1:1/1.1,p.x/SW,p.y/SW);},{passive:false});
-    [].forEach.call(document.querySelectorAll('#idm [data-z]'),function(b){b.onclick=function(){zoomAt(b.getAttribute('data-z')==='+'?1.2:1/1.2,.5,Hh()/2);};});
-    $('idRot').onclick=function(){if(!img)return;V.rot=(V.rot+90)%360;fit();render();};
-    $('idFit').onclick=function(){fit();render();};
-    $('idAdd').onclick=function(){boxes.push({x:.36,y:.62,w:.26,h:.14,u:1});renderBoxes();};
-    $('idSave').onclick=save;
+    stage.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
+    stage.addEventListener('wheel',function(e){e.preventDefault();var p=rel(e);zoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y);},{passive:false});
+    $('idZin').onclick=function(){zoomAt(1.4,SW/2,SH/2);};$('idZout').onclick=function(){zoomAt(1/1.4,SW/2,SH/2);};
+    $('idFit').onclick=function(){Z={z:1,px:0,py:0};applyZ();};
+    $('idRot').onclick=function(){if(!img)return;snap();rot=(rot+90)%360;boxes=preset();sel=0;Z={z:1,px:0,py:0};layout();};
+    $('idAdd').onclick=function(){snap();var b={x:.36,y:.6,w:.26,h:.14},cx=(SW/2-Z.px)/(SW*Z.z),cy=(SH/2-Z.py)/(SH*Z.z);
+      b.x=clamp(cx-b.w/2,0,1-b.w);b.y=clamp(cy-b.h/2,0,1-b.h);boxes.push(b);sel=boxes.length-1;renderBoxes();};
+    $('idUndo').onclick=function(){if(!hist.length)return;boxes=JSON.parse(hist.pop());sel=Math.min(sel,Math.max(0,boxes.length-1));renderBoxes();};
+    $('idReset').onclick=function(){snap();rot=img&&img.naturalHeight>img.naturalWidth*1.15?90:0;boxes=preset();sel=0;Z={z:1,px:0,py:0};layout();};
+    $('idSave').onclick=preview;$('idOk').onclick=commit;
+    $('idBackEd').onclick=function(){clearOut();showEd(true);layout();};
     $('idCancel').onclick=function(){close();toast('사진을 버렸어요');};
     $('idRetake').onclick=function(){release();$('idFile').click();};
     $('idFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)open(f);});
     $('bIdCam').onclick=function(){
       if(!C.agID){setBad('agID',isRemote?'먼저 위의 신분증 사본 수집·이용 동의에 체크해 주세요':'먼저 손님이 신분증 사본 수집·이용에 동의(체크)해야 촬영할 수 있어요');fw('agID').scrollIntoView({block:'center',behavior:'smooth'});toast('손님 동의 체크 후 촬영해 주세요');return;}
       $('idFile').click();};
-    window.addEventListener('resize',function(){if(img&&!$('idm').classList.contains('hide'))layout();});}
-  function reset(){close();kind='';boxes=[];V={cx:.5,cy:.5/AR,s:1,rot:0};}
+    window.addEventListener('resize',function(){if(img&&!$('idm').classList.contains('hide')&&!$('idEd').classList.contains('hide'))layout();});}
+  function reset(){close();kind='';boxes=[];rot=0;}
   return {init:init,open:open,reset:reset,
-    test:{state:function(){return {kind:kind,boxes:boxes,V:V,fitS:fitS,hasImg:!!img,srcUrl:srcUrl,SW:SW,SH:SH};},set:function(o){for(var k in o)V[k]=o[k];render();}}};
+    test:{state:function(){return {kind:kind,boxes:boxes,rot:rot,Z:Z,hasImg:!!img,SW:SW,SH:SH,out:!!outBlob};},
+      out:function(){return outBlob;}}};
 })();
 function stampNow(){var n=new Date();return {txt:hm(n),file:n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes())};}
 function waitImgs(el){return Promise.all([].map.call(el.querySelectorAll('img'),function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r;});}));}

@@ -473,6 +473,8 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 @media (max-width:420px){.bname span{font-size:16px}.bname b{font-size:32px}#cWait.wait{padding:36px 16px 20px}.wq{font-size:19px}}
 /* 전화 아이콘·번호는 절대 줄바꿈 안 되게 */
 a.tel,a.ttel,.rd3 a,.helpme a,a[href^="tel:"]{white-space:nowrap}
+/* 첫 화면 버튼이 넘치지 않게 */
+[data-pick]{min-width:0}
 /* v5.2 도움 안내 */
 .helpme{margin:14px auto 0;max-width:560px;text-align:center;font-size:15px;line-height:1.6;color:#7a6f68;background:#faf6f3;border-radius:12px;padding:10px 14px;word-break:keep-all}
 .helpme b{color:#444}.helpme a{color:var(--o);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -650,7 +652,7 @@ body.remote #idHd{color:var(--o)}
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
   <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
-  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">미개봉 자급제</button><button type="button" data-k="mvno">알뜰폰 개통</button></div>
+  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">알뜰폰 개통</button></div>
   <div class="wrap">
     <div class="card kdev">
       <div class="c1h"><h2>1. 기기 정보 — UPM 붙여넣기 또는 직접 추가</h2><button class="btn blue" id="bMan" type="button">＋ 기기 추가</button></div>
@@ -979,8 +981,8 @@ body.remote #idHd{color:var(--o)}
     <div class="kpick">
       <button class="btn" type="button" data-pick="used">중고폰<small>기기변경·해지된 공기계</small></button>
       <button class="btn" type="button" data-pick="sealed">미해지폰<small>현재 개통 중인 단말</small></button>
-      <button class="btn" type="button" data-pick="preact">가개통<small>대리점 개통 후 미사용</small></button>
-      <button class="btn" type="button" data-pick="unopened">미개봉 자급제<small>개봉하지 않은 새제품</small></button>
+      <button class="btn" type="button" data-pick="preact">가개통<small>통신사 개통 후 미사용</small></button>
+      <button class="btn" type="button" data-pick="unopened">자급제 미개봉<small>통신사 안 거친 새제품</small></button>
       <button class="btn sub kwide" type="button" data-pick="mvno">알뜰폰·선불폰<small>알뜰폰·선불폰 안내사항</small></button>
     </div>
     <div class="mode hide" id="cMode" style="margin-top:8px"></div>
@@ -1090,10 +1092,10 @@ var STAFF_NAMES={yongmin:'이용민',sujin:'최수진',sumin:'이수민'};
 var VERS={used:'SMP-F01e v5.3 (2026.12)',sealed:'SMP-F02e v5.3 (2026.12)',mvno:'SMP-F03e v5.3 (2026.12)',unopened:'SMP-F04e v5.3 (2026.12)',preact:'SMP-F05e v5.3 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
-var KN={used:'중고폰',unopened:'미개봉 자급제',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 개통'};
-var KTITLE={used:'중고폰 매매계약서',unopened:'미개봉 자급제 매매계약서',preact:'가개통 매매계약서',sealed:'미해지폰 매매계약서',mvno:'알뜰폰 개통 서류'};
+var KN={used:'중고폰',unopened:'자급제 미개봉',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 개통'};
+var KTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매매계약서',preact:'가개통 매매계약서',sealed:'미해지폰 매매계약서',mvno:'알뜰폰 개통 서류'};
 /* v4.0: 계약서 제목 · 서류별 항목 켜고 끄기 */
-var CTITLE={used:'중고폰 매매계약서',unopened:'미개봉 자급제 매매계약서',preact:'가개통 매매계약서 (미해지)',sealed:'미해지폰 매매계약서 (유심기변)'};
+var CTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매매계약서',preact:'가개통 매매계약서 (미해지)',sealed:'미해지폰 매매계약서 (유심기변)'};
 var FEAT={used:{S:0,own:0,usim:0,diff:0,grade:1},unopened:{S:1,own:0,usim:0,diff:0,grade:0},preact:{S:1,own:1,usim:1,diff:0,grade:0},sealed:{S:1,own:1,usim:1,diff:1,grade:1}};
 function FT(k){return FEAT[k]||FEAT.used;}
 function isBuy(k){return !!FEAT[k];}
@@ -1142,7 +1144,7 @@ var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해�
   N_K1={r:1,t:'판매 후 언제라도 분실·정지·미납으로 인해\n기기를 사용할 수 없게 되면 매입이 취소돼요.'},
   N_K2={r:1,t:'매입이 취소되면 판매 금액을 돌려주시고,\n운송비·수수료·배상금 등 모든 비용도 부담하셔야 해요.'},
   N_K3={r:1,t:'이때 기기는 이미 다른 분께 판매돼 쓰이고 있을 수 있어요.\n그래서 흠집·파손 등 사용된 상태 그대로 돌려드려요.'};
-/* v4.0: 미개봉 자급제(초기화 ✕·미개봉 검수 불가 ○·침수 환불 ✕), 가개통(초기화 ✕·미개봉 ○·침수 ○), 미해지폰(초기화 ○·미개봉 ✕·침수 ○) */
+/* v4.0: 자급제 미개봉(초기화 ✕·미개봉 검수 불가 ○·침수 환불 ✕), 가개통(초기화 ✕·미개봉 ○·침수 ○), 미해지폰(초기화 ○·미개봉 ✕·침수 ○) */
 NOTICES.unopened=[N_NOCANCEL,N_INS,N_UNBOX,{r:0,t:EV_USED},{r:0,t:EV_REMOTE}];
 NOTICES.preact=[N_K1,N_K2,N_K3,N_NOCANCEL,N_INS,N_UNBOX,{r:0,t:EV_USED},{r:0,t:EV_REMOTE}];
 NOTICES.sealed=[N_K1,N_K2,N_K3,N_WIPE,N_NOCANCEL,N_INS,N_FLOOD,{r:0,t:EV_USED},{r:0,t:EV_REMOTE}];
@@ -1421,7 +1423,7 @@ var NOPROD='__nop__';
 function rowBlank(r){for(var i=0;i<9;i++){var v=r[i];if(v!==''&&v!=null&&String(v).trim()!=='')return false;}return true;}
 function realP(ps){return (ps||[]).filter(function(r){return r&&r[0]!==NOPROD&&!rowBlank(r);});}
 var BIG=500000;
-/* v5.1: 매장(태블릿)에서도 미개봉 자급제·가개통·미해지폰은 금액과 상관없이 신분증 필수, 중고폰은 50만원 이상만 */
+/* v5.1: 매장(태블릿)에서도 자급제 미개봉·가개통·미해지폰은 금액과 상관없이 신분증 필수, 중고폰은 50만원 이상만 */
 function idAlways(k){return k==='unopened'||k==='preact'||k==='sealed';}
 function isBig(){return !!D&&(idAlways(KIND)||total(D.p)>=BIG);}
 /* v4.2: 비대면(매입)은 금액과 상관없이 신분증 필수, 매장 태블릿은 50만원 이상만 */
@@ -1705,7 +1707,7 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v5.3 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'미개봉 자급제 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v5.3 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
+var STOPSUB={used:'중고폰 매매계약서 v5.3 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v5.3 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
 function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];

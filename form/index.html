@@ -477,6 +477,9 @@ a.tel,a.ttel,.rd3 a,.helpme a,a[href^="tel:"]{white-space:nowrap}
 [data-pick]{min-width:0}
 /* '눌러서 확인' 배지 숨김 — 체크박스만으로 표시 */
 .ckc .st{display:none!important}
+.ckc,.ckc.r{margin-top:12px!important}.ckc .tx{padding-right:0}
+@media (max-width:700px){br.t{display:none}}
+.ckc .tx,.helpme,.hint,.lead,.agr span{text-wrap:pretty}
 /* v5.2 도움 안내 */
 .helpme{margin:14px auto 0;max-width:560px;text-align:center;font-size:15px;line-height:1.6;color:#7a6f68;background:#faf6f3;border-radius:12px;padding:10px 14px;word-break:keep-all}
 .helpme b{color:#444}.helpme a{color:var(--o);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -904,9 +907,9 @@ body.remote #idHd{color:var(--o)}
     <!-- ④ 동의 -->
     <section class="stp hide" data-sec="agree"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">개인정보 필수 동의</span></h2>
-      <div class="fld hide" id="f_agT"><label class="agr"><input type="checkbox" id="agT"><span class="agb"><b class="agh">[필수] 확인사항·매매조항 동의</b><span class="agsub">매매 조항</span><ul class="agl"><li><b>[당사자 표시]</b> 판매자를 '갑'이라 하고, 매수자를 '을'이라 칭한다.</li><li><b>[동시이행]</b> 갑은 물품을 판매함과 동시에 소유권 이전에 필요한 정보를 을에게 제공하여야 한다.</li><li><b>[책임의 범위]</b> 을이 물품을 매수한 이후부터 갑의 과실로 인하여 발생하는 소유권 분쟁 사고에 대하여 모든 책임을 진다.</li><li><b>[책임의 범위]</b> 판매한 물품이 소유권 분쟁(정지, 분실, 보험처리 등)이 발생할 경우, 갑은 판매한 당시의 정산금액과 민원해결에 발생되는 비용(운송비, 합의금 등)을 을에게 지급하여야 한다.</li></ul><span class="agfin">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항(당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</span></span></label><div class="err"></div></div>
-      <div class="fld" id="f_ag2"><label class="agr"><input type="checkbox" id="ag2"><span class="agb"><b class="agh">[필수] 개인정보 수집·이용 동의</b><span class="agd"><b>수집 항목</b><span id="ag2Items">이름, 생년월일, 휴대폰번호, 입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))</span></span><span class="agd"><b>이용 목적</b><span>중고폰 매입 계약 이행·기록 유지, 민원 처리, 계약 서류 발송<br>연락처는 계약 서류를 보내 드리기 위해 저장될 수 있어요.</span></span><span class="agd"><b>보유 기간</b><span>회원 탈퇴 시까지</span></span><span class="agd"><b>거부 권리</b><span>동의를 거부할 수 있으나, 거부 시 매입 서비스를 이용할 수 없습니다.</span></span></span></label><div class="err"></div></div>
-      <div class="fld hide" id="f_agID"><label class="agr"><input type="checkbox" id="agID"><span><b>[필수] 신분증 사본 수집·이용 동의</b><br>본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와 운전면허번호 일부는 가린 상태로만 보관합니다.</span></label><div class="err"></div></div>
+      <div class="fld hide" id="f_agT"><label class="agr"><input type="checkbox" id="agT"><span class="agb"><b class="agh">[필수] 확인사항·매매조항 동의</b><span class="agsub">매매 조항</span><ul class="agl"><li><b>[당사자 표시]</b> 판매자를 '갑'이라 하고, 매수자를 '을'이라 칭한다.</li><li><b>[동시이행]</b> 갑은 물품을 판매함과 동시에 소유권 이전에 필요한 정보를 을에게 제공하여야 한다.</li><li><b>[책임의 범위]</b> 을이 물품을 매수한 이후부터 갑의 과실로 인하여 발생하는 소유권 분쟁 사고에 대하여 모든 책임을 진다.</li><li><b>[책임의 범위]</b> 판매한 물품이 소유권 분쟁(정지, 분실, 보험처리 등)이 발생할 경우, 갑은 판매한 당시의 정산금액과 민원해결에 발생되는 비용(운송비, 합의금 등)을 을에게 지급하여야 한다.</li></ul><span class="agfin">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항(당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</span></span></label><div class="err"></div></div>
+      <div class="fld" id="f_ag2"><label class="agr"><input type="checkbox" id="ag2"><span class="agb"><b class="agh">[필수] 개인정보 수집·이용 동의</b><span class="agd"><b>수집 항목</b><span id="ag2Items">이름, 생년월일, 휴대폰번호, 입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))</span></span><span class="agd"><b>이용 목적</b><span>중고폰 매입 계약 이행·기록 유지, 민원 처리, 계약 서류 발송<br>연락처는 계약 서류를 보내 드리기 위해 저장될 수 있어요.</span></span><span class="agd"><b>보유 기간</b><span>회원 탈퇴 시까지</span></span><span class="agd"><b>거부 권리</b><span>동의를 거부할 수 있으나, 거부 시 매입 서비스를 이용할 수 없습니다.</span></span></span></label><div class="err"></div></div>
+      <div class="fld hide" id="f_agID"><label class="agr"><input type="checkbox" id="agID"><span><b>[필수] 신분증 사본 수집·이용 동의</b><br>본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와 운전면허번호 일부는 가린 상태로만 보관합니다.</span></label><div class="err"></div></div>
       <div class="fld hide" id="f_agU"><label class="agr"><input type="checkbox" id="agU"><span><b>[필수] 판매자는 이 휴대폰을 판매할 정당한 권한이 있으며, 이에 따른 책임은 판매자에게 있습니다.</b></span></label><div class="err"></div></div>
       <div class="fld hide" id="f_agH"><label class="agr"><input type="checkbox" id="agH"><span><b>[필수] 예금주 계좌 입금 요청</b><br>판매자는 위 예금주 계좌로의 입금을 요청하며, 이에 따른 책임은 판매자에게 있습니다.</span></label><div class="err"></div></div>
       <div id="staffChk" class="hide">
@@ -927,7 +930,7 @@ body.remote #idHd{color:var(--o)}
       <p class="lead">각 항목을 읽고 아래 칸에 <b>'확인'</b>이라고 직접 써 주세요.</p>
       <div id="hwList"></div>
       <div id="mvStaff" class="staffbox hide">
-        <div class="sth">[직원] 손님 이름·번호 (PC에서 오지 않았어요)</div>
+        <div class="sth">[직원] 손님 이름·번호 <span style="white-space:nowrap">(PC에서 오지 않았어요)</span></div>
         <div class="fld" id="f_mname"><div class="q"><span class="req">*</span> 손님 이름</div><input class="big" id="mvNameT" autocomplete="off" maxlength="20"><div class="err"></div></div>
         <div class="fld" id="f_mphone"><div class="q"><span class="req">*</span> 휴대폰 번호 <small>서류를 보낼 번호</small></div><input class="big" id="mvPhoneT" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-1234-5678"><div class="err"></div></div>
       </div>
@@ -969,11 +972,11 @@ body.remote #idHd{color:var(--o)}
       <button class="btn sub" id="bGreet">인사말만 보내기</button>
     </div>
     <div class="guide">
-      카톡·MMS 버튼을 누르면 손님 번호 <b id="outPhone"></b> 이(가) 자동으로 복사돼요.<br>
+      카톡·MMS 버튼을 누르면 손님 번호 <b id="outPhone" style="white-space:nowrap"></b>&nbsp;이(가) 자동으로 복사돼요.<br>
       <b>카톡</b>: 공유창에서 카카오톡 선택 / 처음 손님이면 친구추가 → 연락처로 추가에 번호 붙여넣기<br>
       <b>MMS</b>: 메시지 앱 선택 후 받는 사람에 번호 붙여넣기<br>
       <b>인사말</b>: 서류 이미지와 같이 보내져요. 카톡에서 인사말이 빠졌으면 [인사말만 보내기]로 한 번 더 보내 주세요<br>
-      <b>전화번호 저장</b>: 연락처 파일이 받아져요 (저장 이름: <span id="outVcf"></span>). 알림·다운로드에서 열면 연락처 저장 화면이 떠요
+      <b>전화번호 저장</b>: 연락처 파일이 받아져요 (저장&nbsp;이름: <span id="outVcf"></span>). <span style="white-space:nowrap">알림·다운로드</span>에서 열면 연락처 저장 화면이 떠요
     </div>
     <button class="btn gray" id="bNew" style="width:100%;min-height:64px;font-size:21px;margin-top:18px">새 서류 (입력·서명 모두 지우기)</button>
     <button class="btn sub" id="bBack" style="width:100%;margin-top:10px">고칠 게 있어요 (서명 화면으로)</button>
@@ -1122,25 +1125,26 @@ var REL_G=['부','모',ETC];
 var HOW_G=['현장 확인','유선 확인'];
 var STAFF_G=['최수진','이용민','이수민',ETC2];
 /* 고객 확인사항: r=중요(빨간·항목별 확인) — 서류 종류별 */
-var EV_USED='[선착순 행사] 최종 거래액 15만원 이상 고객님이 리뷰 이벤트에 참여하시면 백화점 상품권 1만원을 드려요.';
-var EV_REMOTE='[비대면 혜택] 다음에 최종 거래액 10만원 이상을 택배로 거래하시면 백화점 상품권 1만원과 택배비 5천원을 드려요.';
+var EV_USED='[선착순 행사] 최종 거래액 15만원 이상 고객님이\n리뷰 이벤트에 참여하시면 백화점 상품권 1만원을 드려요.';
+var EV_REMOTE='[비대면 혜택] 다음에 최종 거래액 10만원 이상을 택배로 거래하시면\n백화점 상품권 1만원과 택배비 5천원을 드려요.';
 function nlbr(t){return esc(t).replace(/\n/g,'<br>');}
 /* v3.5: 화면용 — 문장마다 줄바꿈 (괄호 앞에서는 안 끊음) */
-function sbr(t){return esc(t).replace(/\.\s+(?!\()/g,'.<br>').replace(/\n/g,'<br>');}
+/* v5.5: 문장 끝(. 뒤)은 항상 줄바꿈, 문장 중간 \n은 태블릿에서만 줄바꿈(폰은 자연스럽게 흐름) */
+function sbr(t){return esc(t).replace(/\.\s+(?!\()/g,'.<br>').replace(/\n/g,' <br class="t">');}
 function isEvent(n){return /^\[(선착순 행사|비대면 혜택)\]/.test(n.t);}
 var NOTICES={};
 NOTICES.used=[
   {r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
-  {r:1,t:'기기변경 또는 해지를 마친 공기계로 매입해요. 개통 중인 경우 다른 서류를 작성해야 하고 매입가가 낮아져요.'},
+  {r:1,t:'기기변경 또는 해지를 마친 공기계로 매입해요.\n개통 중인 경우 다른 서류를 작성해야 하고 매입가가\u00a0낮아져요.'},
   {r:1,t:'변심으로 인한 판매 취소는 할 수 없어요.'},
   {r:1,t:'침수나 됐다 안 됐다 하는 불량을 알리지 않고 판매하시면,\n나중에 발견됐을 때 매입이 취소될 수 있어요.\n예) 갑자기 꺼짐, 재부팅, 터치 오류'},
-  {r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스 등)은 직접 해지해 주세요.'},
+  {r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스\u00a0등)은\n직접\u00a0해지해 주세요.'},
   {r:1,t:EV_USED},
   {r:1,t:EV_REMOTE}];
 var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
   N_NOCANCEL={r:1,t:'판매 후 취소는 절대 불가해요. 신중한 결정 부탁드려요.'},
   N_LOSS={r:1,t:'판매 후 정지, 분실 등으로 기기를 못 쓰게 되면 거래액과 추가 발생 비용(배송비, 배상금 등)을 부담하셔야 해요.'},
-  N_INS={r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스 등)은 직접 해지해 주세요.'},
+  N_INS={r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스\u00a0등)은\n직접\u00a0해지해 주세요.'},
   N_UNBOX={r:1,t:'미개봉 제품은 개봉 시 가치가 떨어져 검수가 불가해요. 외관과 일련번호만 확인하고 매입해요.'},
   N_RET={r:1,t:'거래 취소로 기기를 돌려드릴 때는, 그동안 기기 상태가 달라졌을 수 있는 점 양해해 주세요.'},
   N_FLOOD={r:1,t:'침수나 됐다 안 됐다 하는 불량을 알리지 않고 판매하시면,\n나중에 발견됐을 때 매입이 취소될 수 있어요.\n예) 갑자기 꺼짐, 재부팅, 터치 오류'},
@@ -1158,22 +1162,22 @@ NOTICES.mvno=[
   {r:1,t:'단순변심으로 인한 취소는 개통일 포함 14일 이내 가능해요.{D14}'},
   {r:1,t:'가입한 첫 달의 기본료는 일할 계산되어 청구되므로 참고해 주세요.'},
   {r:1,t:'이용량이 많을 때 요금제를 변경하면\n계산 방식 변경으로 추가요금이 발생할 수 있어요.'},
-  {r:1,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면 모바일 상품권 5천원을 드려요.'}];
+  {r:1,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면\n모바일 상품권 5천원을 드려요.'}];
 NOTICES.prepaid=[
   {r:1,t:'본 알뜰폰 서비스는 SK·KT·LG 통신망을 이용하는 서비스로,\n통신3사의 서비스가 아니에요.\n따라서 통신결합할인, 멤버십 혜택 등을 제공하지 않으며,\n일부 부가서비스에 차이가 있어요.'},
   {r:1,t:'요금제 상향 변경은 언제든 가능해요.\n불필요한 고액 요금제 가입은 피해 주세요.'},
-  {r:1,t:'선불폰 요금제 유형(종량제 / 정액형)은 개통 후 변경이 불가능하므로, 신중하게 선택해 주세요.'},
+  {r:1,t:'선불폰 요금제 유형(종량제\u00a0/\u00a0정액형)은\n개통 후 변경이 불가능하므로, 신중하게 선택해 주세요.'},
   {r:1,t:'단순변심으로 인한 취소는 개통일 포함 14일 이내 가능해요.{D14}'},
-  {r:1,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면 모바일 상품권 5천원을 드려요.'}];
+  {r:1,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면\n모바일 상품권 5천원을 드려요.'}];
 function hwIdx(k){return k==='prepaid'?[0,2]:[0,1,2];}
 var HW_ITEMS=[
-  {t:'해지·하향 제한 동의',x:'위 기간 동안 해지 또는 요금제 하향 변경 요청 시 계약 위반으로 간주하여 거부함을 안내받았으며, 이에 동의합니다.<br>미동의 시 개통 불가합니다.'},
-  {t:'사용 약속',x:'전화 발신 또는 데이터 사용을 약속합니다.<br>(3개월 내 전화 발신 10분 이상, 데이터 300MB 이상 사용)<br>수신만 하는 것은 불가능해요.'},
-  {t:'불법·편법 사용 금지',x:'광고·TM, 유심 양도·대여 등 불법·편법적 용도로 사용할 경우<br>관련 법령에 따라 민·형사상 책임을 질 수 있음에 동의합니다.'}];
+  {t:'해지·하향 제한 동의',x:'위 기간 동안 해지 또는 요금제 하향 변경 요청 시 계약 위반으로 간주하여 거부함을 안내받았으며, 이에 동의합니다.<br>미동의 시 개통 불가합니다.'},
+  {t:'사용 약속',x:'전화 발신 또는 데이터 사용을 약속합니다.<br>(3개월 내 전화 발신 10분 이상, 데이터 300MB 이상 사용)<br>수신만 하는 것은 불가능해요.'},
+  {t:'불법·편법 사용 금지',x:'광고·TM, 유심 양도·대여 등 불법·편법적 용도로 사용할 경우 <br class="t">관련 법령에 따라 <span style="white-space:nowrap">민·형사상</span> 책임을 질 수 있음에 동의합니다.'}];
 var CLAUSES=['[당사자 표시] 판매자를 \'갑\'이라 하고, 매수자를 \'을\'이라 칭한다.',
   '[동시이행] 갑은 물품을 판매함과 동시에 소유권 이전에 필요한 정보를 을에게 제공하여야 한다.',
   '[책임의 범위] 을이 물품을 매수한 이후부터 갑의 과실로 인하여 발생하는 소유권 분쟁 사고에 대하여 모든 책임을 진다.',
-  '[책임의 범위] 판매한 물품이 소유권 분쟁(정지, 분실, 보험처리 등)이 발생할 경우, 갑은 판매한 당시의 정산금액과 민원해결에 발생되는 비용(운송비, 합의금 등)을 을에게 지급하여야 한다.'];
+  '[책임의 범위] 판매한 물품이 소유권 분쟁(정지, 분실, 보험처리 등)이 발생할 경우, 갑은 판매한 당시의 정산금액과 민원해결에 발생되는 비용(운송비, 합의금 등)을 을에게 지급하여야 한다.'];
 var NOTICE=NOTICES.used,RED_IDX=[];
 function calcRed(){RED_IDX=[];NOTICE.forEach(function(n,i){if(n.r)RED_IDX.push(i);});}
 calcRed();
@@ -1203,7 +1207,7 @@ function koGlue(t){
   // '… 등)은' 처럼 괄호를 닫는 짧은 말은 앞 어절과 붙임
   t=t.replace(/ ([가-힣]{1,2}\))/g,KO_NB+'$1');
   // 문장(또는 글 덩어리) 끝의 마지막 어절을 앞 어절과 붙임 — 외톨이 줄 방지
-  t=t.replace(/ ([^\s ]{1,7}[.?!)」』]*)(?=\s*$|[.?!]\s)/g,KO_NB+'$1');
+  t=t.replace(/ ([^\s ]{1,7}[.?!)」』]*)(?=$|[.?!]\s)/g,KO_NB+'$1');
   t=t.replace(/ ([^\s ]{1,7}[.?!]+)(?=\s)/g,KO_NB+'$1');
   return t===o?o:t;}
 function koSkip(el){for(var e=el;e&&e!==document.body;e=e.parentNode){
@@ -1453,7 +1457,7 @@ function prodRows(ps,minRows,h){
   return out;}
 var COLS='<colgroup><col style="width:92px"><col style="width:132px"><col style="width:96px"><col style="width:108px"><col style="width:56px"><col style="width:82px"><col></colgroup>';
 var PHEAD='<tr><th>재고번호</th><th>펫네임</th><th>일련번호</th><th>IMEI / IMEI2</th><th>색상</th><th>실매입가</th><th>차감항목<br>/ 특이사항</th></tr>';
-function ag2Items(k){return isMv(k)?'':'이름, 생년월일, 휴대폰번호, '+(FT(k).own?'주소, ':'')+'입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))';}
+function ag2Items(k){return isMv(k)?'':'이름, 생년월일, 휴대폰번호, '+(FT(k).own?'주소, ':'')+'입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))';}
 function buyerKV(m,lab){
   return '<div class="sec"><div class="lb">'+lab+'</div><div class="bd buyer"><table class="kv"><colgroup><col style="width:86px"><col style="width:142px"><col style="width:86px"><col></colgroup>'+
    '<tr><td class="k">사업자번호</td><td>499-51-00124</td><td class="k">상호 / 대표</td><td>폰바이폰/ 이수민</td></tr>'+
@@ -1513,13 +1517,13 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
       '<div><i>●</i><span>계약서 서명은 판매자(미성년자) 본인이 합니다.</span></div></div></div>';}
   // 동의
   var AG='<div class="agrrow"><div class="lb">고객 확인사항</div><div class="tx" style="display:flex;align-items:center">위 고객 확인사항을 항목별로 읽고 확인하였습니다. (중요 항목 '+RED_IDX.length+'개 개별 확인 + 나머지 일괄 확인)</div><div class="ag">'+(noticeAll(c)?'● 항목별 확인 완료':'○ 확인 전')+'</div></div>';
-  if(sealed)AG+='<div class="agrrow"><div class="lb">확인사항·<br>매매조항 동의</div><div class="tx" style="display:flex;align-items:center">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항 (당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</div><div class="ag"><em>필수</em> '+ck(c.agT)+' 동의함</div></div>';
+  if(sealed)AG+='<div class="agrrow"><div class="lb">확인사항·<br>매매조항 동의</div><div class="tx" style="display:flex;align-items:center">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항 (당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</div><div class="ag"><em>필수</em> '+ck(c.agT)+' 동의함</div></div>';
   AG+='<div class="agrrow"><div class="lb">개인정보<br>수집·이용 동의</div><div class="tx">'+
    '<div><b>수집 항목</b> '+ag2Items(kk)+'</div>'+
    '<div><b>이용 목적</b> 매입 계약 이행·기록 유지, 민원 처리, 계약 서류 발송 (연락처 저장 가능)</div>'+
    '<div><b>보유 기간</b> 회원 탈퇴 시까지</div>'+
    '<div><b>거부 권리</b> 동의를 거부할 수 있으나, 거부 시 매입 서비스를 이용할 수 없습니다.</div></div><div class="ag"><em>필수</em> '+ck(c.ag2)+' 동의함</div></div>';
-  if(tot>=BIG||isRemote||idAlways(kk))AG+='<div class="agrrow"><div class="lb">신분증 사본<br>수집·이용 동의</div><div class="tx" style="display:flex;align-items:center">본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와 운전면허번호 일부는 가린 상태로만 보관합니다.'+(c.idPhoto?' <b style="width:auto;color:#1b7a36">&nbsp;· 신분증 사본 촬영(가림 처리) 완료</b>':'')+'</div><div class="ag"><em>필수</em> '+ck(c.agID)+' 동의함</div></div>';
+  if(tot>=BIG||isRemote||idAlways(kk))AG+='<div class="agrrow"><div class="lb">신분증 사본<br>수집·이용 동의</div><div class="tx" style="display:flex;align-items:center">본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와 운전면허번호 일부는 가린 상태로만 보관합니다.'+(c.idPhoto?' <b style="width:auto;color:#1b7a36">&nbsp;· 신분증 사본 촬영(가림 처리) 완료</b>':'')+'</div><div class="ag"><em>필수</em> '+ck(c.agID)+' 동의함</div></div>';
   if(other)AG+='<div class="agrrow"><div class="lb">판매 권한<br>책임</div><div class="tx" style="display:flex;align-items:center">판매자는 이 휴대폰을 판매할 정당한 권한이 있으며, 이에 따른 책임은 판매자에게 있습니다.</div><div class="ag"><em>필수</em> '+ck(c.agU)+' 동의함</div></div>';
   if(hdOn)AG+='<div class="agrrow"><div class="lb">예금주<br>입금 요청</div><div class="tx" style="display:flex;align-items:center">판매자는 위 예금주 계좌로의 입금을 요청하며, 이에 따른 책임은 판매자에게 있습니다.</div><div class="ag"><em>필수</em> '+ck(c.agH)+' 동의함</div></div>';
   if(!sealed)H+=AG;
@@ -1569,8 +1573,8 @@ function edate(d,m){var y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate();var 
 function mvCar(mc){return MV_CAR.filter(function(x){return x[0]===mc;})[0]||null;}
 function mvPlan(mc,mp){return MV_PLAN.filter(function(x){return x[0]===mc&&x[1]===mp;})[0]||null;}
 function mvCalc(mc,mp,d){var car=mvCar(mc),pl=mvPlan(mc,mp),o={car:car,pl:pl,net:car?car[3]:''};
-  o.fee=pl?pl[1]+' · 기본료 월 '+won(pl[2])+'원':'';
-  o.quota=pl?[['통화',pl[3]],['문자',pl[4]],['데이터',pl[5]],['부가통화',pl[6]]].filter(function(x){return x[1]!==''&&x[1]!=null;}).map(function(x){return x[0]+' '+x[1];}).join(' / '):'';
+  o.fee=pl?pl[1]+' · 기본료\u00a0월\u00a0'+won(pl[2])+'원':'';
+  o.quota=pl?[['통화',pl[3]],['문자',pl[4]],['데이터',pl[5]],['부가통화',pl[6]]].filter(function(x){return x[1]!==''&&x[1]!=null;}).map(function(x){return x[0]+'\u00a0'+x[1];}).join('\u00a0/ '):'';
   if(car){var pre=car[2]>0,dt=pre?edate(d,car[2]):new Date(d.getFullYear(),d.getMonth(),d.getDate()+car[1]);
     o.cancel=dt.getFullYear()+'년 '+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 이후입니다.'+(pre?'   (요금 2회 이상 충전)':'');}else o.cancel='';
   return o;}
@@ -2226,7 +2230,7 @@ function cWithHw(){var o={};for(var k in C)o[k]=C[k];
 function renderMvInfo(){var el=$('mvInfo');if(!el)return;if(!isMv(KIND)){el.innerHTML='';return;}
   if(!D||!D.mc){el.innerHTML='<div class="hint">직원이 PC에서 개통 정보를 보내면 여기에 요금제와 해지·하향 가능일이 표시돼요.</div>';return;}
   var i=mvCalc(D.mc,D.mp,parseYmd(D.d));
-  el.innerHTML='<div class="mvbox"><div><b>통신사</b>'+esc(D.mc)+'</div><div><b>요금제</b>'+esc(i.fee)+'</div><div><b>기본 제공량</b>'+esc(i.quota||'-')+'</div><div class="r"><b>해지·하향 가능일</b>'+esc(i.cancel)+'</div><div class="sm">※ 약정·위약금은 없어요. 위 날짜까지만 유지해 주세요.</div></div>';}
+  el.innerHTML='<div class="mvbox"><div><b>통신사</b>'+esc(D.mc)+'</div><div><b>요금제</b>'+esc(i.fee)+'</div><div><b>기본 제공량</b>'+esc(i.quota||'-')+'</div><div class="r"><b>해지·하향 가능일</b>'+esc(i.cancel).replace(/\s*(\([^)]*\))$/,' <span style="white-space:nowrap">$1</span>')+'</div><div class="sm">※ 약정·위약금은 없어요. 위 날짜까지만 유지해 주세요.</div></div>';}
 /* v3.0: 서류 종류 바꾸기 (확인사항·제목·안내 문구) */
 function setKind(k){KIND=KSTEPS[k]?k:'used';
   try{var hx=hwIdx(KIND);[0,1,2].forEach(function(i){var f=$('f_hw'+(i+1));if(!f)return;var on=hx.indexOf(i)>=0;f.classList.toggle('hide',!on);var n=f.querySelector('.hwq .n');if(n&&on)n.textContent=hx.indexOf(i)+1;});}catch(e){}NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&(isEvent(n)||n.nr));});
@@ -2236,7 +2240,7 @@ function setKind(k){KIND=KSTEPS[k]?k:'used';
   $('custTitle').textContent=KTITLE[KIND];
   [].forEach.call(document.querySelectorAll('.stp .sh .tl'),function(e){var sec=e.closest('.stp').getAttribute('data-sec');e.textContent=secName(KIND,sec);});
   $('ckLead').textContent=(isMv(KIND)?'개통 전에 꼭 읽어 주세요.':'거래 전에 꼭 읽어 주세요.')+'\n다 읽으셨으면 맨 아래에서 한 번에 확인할 수 있어요.';
-  $('pvLead').textContent=isMv(KIND)?'요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기의 금액을 확인해 주세요.\n계약서는 스크롤 및 확대·축소가 가능합니다.';
+  $('pvLead').textContent=isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기의 금액을 확인해 주세요.\n계약서는 스크롤 및 확대·축소가 가능합니다.';
   $('sgLead').textContent=isMv(KIND)?'최종 서류를 확인하고 아래에 서명해 주세요.':'최종 계약서를 확인하고 아래에 서명해 주세요.';
   $('ag2Items').textContent=ag2Items(KIND);}
 
@@ -2415,7 +2419,7 @@ function sigInit(){WHYP=Pad($('whyc'),$('whyc').nextElementSibling,function(){on
   $('hwList').innerHTML=HW_ITEMS.map(function(it,i){return '<div class="fld" id="f_hw'+(i+1)+'"><div class="hwq"><span class="n">'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span><div>'+it.x+'</div></div>'+
     '<div class="q" style="margin-top:10px"><span class="req">*</span> 칸 안에 <b style="color:var(--o)">\'확인\'</b>이라고 적어 주세요</div>'+
     '<div class="sigw hw"><canvas id="hwc'+(i+1)+'"></canvas><div class="sigph">확인</div></div><div class="err"></div>'+
-    '<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gray" type="button" data-hwclr="'+i+'" style="min-height:44px;font-size:16px">다시 쓰기</button></div></div>';}).join('');
+    '<div class="row" style="justify-content:flex-end;margin-top:6px;width:420px;max-width:100%"><button class="btn gray" type="button" data-hwclr="'+i+'" style="min-height:44px;font-size:16px">다시 쓰기</button></div></div>';}).join('');
   HW=HW_ITEMS.map(function(it,i){var c=$('hwc'+(i+1));return Pad(c,c.nextElementSibling,function(){onAny(['hw'+(i+1)]);});});
   $('hwList').addEventListener('click',function(e){var b=e.target.closest('[data-hwclr]');if(!b)return;var i=+b.getAttribute('data-hwclr');HW[i].clear();onAny(['hw'+(i+1)]);});}
 

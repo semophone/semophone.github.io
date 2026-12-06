@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.3</title>
+<title>세모폰 전자서류 v5.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -291,9 +291,9 @@ input,select,textarea{font:inherit;color:inherit}
 .authwarn{background:#fff1e6;border:1px solid var(--o);color:#a33f00;border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px;font-weight:700}
 .tabstat{margin-left:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:14px!important;font-weight:700}
 .tabstat.warn{background:#fff3cd;color:#7a4b00}
-#staff[data-k="mvno"] .kdev{display:none}
+#staff[data-k="mvno"] .kdev,#staff[data-k="prepaid"] .kdev{display:none}
 #staff:not([data-k="sealed"]) .ksealed{display:none}
-#staff:not([data-k="mvno"]) .kmvno{display:none}
+#staff:not([data-k="mvno"]):not([data-k="prepaid"]) .kmvno{display:none}
 .mvprev{margin-top:10px;background:#fffaf6;border:1px dashed var(--o);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.7}
 .mvprev:empty{display:none}
 .kpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
@@ -652,7 +652,7 @@ body.remote #idHd{color:var(--o)}
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
   <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
-  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">알뜰폰 개통</button></div>
+  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">알뜰폰 후불</button><button type="button" data-k="prepaid">알뜰폰 선불</button></div>
   <div class="wrap">
     <div class="card kdev">
       <div class="c1h"><h2>1. 기기 정보 — UPM 붙여넣기 또는 직접 추가</h2><button class="btn blue" id="bMan" type="button">＋ 기기 추가</button></div>
@@ -702,7 +702,7 @@ body.remote #idHd{color:var(--o)}
       <div class="mode">비워 두면 계약서에 빈칸으로 나가요. 미개봉·유심기변은 기기마다 IMEI가 있어야 보낼 수 있어요.</div>
     </div>
     <div class="card kmvno">
-      <h2>1. 알뜰폰 개통 정보</h2>
+      <h2>1. 알뜰폰 개통 정보 <span id="mvKindL" style="color:var(--o)"></span></h2>
       <div class="row">
         <label>통신사<select id="mvC"></select></label>
         <label>요금제<select id="mvP" style="min-width:320px"></select></label>
@@ -983,7 +983,8 @@ body.remote #idHd{color:var(--o)}
       <button class="btn" type="button" data-pick="sealed">미해지폰<small>현재 개통 중인 기기</small></button>
       <button class="btn" type="button" data-pick="preact">가개통<small>통신사 개통 후 미사용</small></button>
       <button class="btn" type="button" data-pick="unopened">자급제 미개봉<small>제조사 구입 후 미개봉</small></button>
-      <button class="btn sub kwide" type="button" data-pick="mvno">알뜰폰·선불폰<small>알뜰폰·선불폰 안내사항</small></button>
+      <button class="btn sub" type="button" data-pick="mvno">알뜰폰 후불<small>매달 요금 내는 알뜰폰</small></button>
+      <button class="btn sub" type="button" data-pick="prepaid">알뜰폰 선불<small>충전해서 쓰는 선불폰</small></button>
     </div>
     <div class="mode hide" id="cMode" style="margin-top:8px"></div>
     <div class="authwarn hide" id="authWarnT">[직원] 이 태블릿이 로그인되어 있지 않아요. 아래 [직원] 로그인을 눌러 주세요.</div>
@@ -1089,20 +1090,21 @@ var STAFF_NAMES={yongmin:'이용민',sujin:'최수진',sumin:'이수민'};
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v5.3 (2026.12)',sealed:'SMP-F02e v5.3 (2026.12)',mvno:'SMP-F03e v5.3 (2026.12)',unopened:'SMP-F04e v5.3 (2026.12)',preact:'SMP-F05e v5.3 (2026.12)'};
+var VERS={used:'SMP-F01e v5.4 (2026.12)',sealed:'SMP-F02e v5.4 (2026.12)',mvno:'SMP-F03e v5.4 (2026.12)',unopened:'SMP-F04e v5.4 (2026.12)',preact:'SMP-F05e v5.4 (2026.12)',prepaid:'SMP-F06e v5.4 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
-var KN={used:'중고폰',unopened:'자급제 미개봉',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 개통'};
-var KTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매매계약서',preact:'가개통 매매계약서',sealed:'미해지폰 매매계약서',mvno:'알뜰폰 개통 서류'};
+var KN={used:'중고폰',unopened:'자급제 미개봉',preact:'가개통',sealed:'미해지폰',mvno:'알뜰폰 후불',prepaid:'알뜰폰 선불'};
+function isMv(k){return k==='mvno'||k==='prepaid';}
+var KTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매매계약서',preact:'가개통 매매계약서',sealed:'미해지폰 매매계약서',mvno:'알뜰폰 후불 개통 서류',prepaid:'알뜰폰 선불 개통 서류'};
 /* v4.0: 계약서 제목 · 서류별 항목 켜고 끄기 */
 var CTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매매계약서',preact:'가개통 매매계약서 (미해지)',sealed:'미해지폰 매매계약서 (유심기변)'};
 var FEAT={used:{S:0,own:0,usim:0,diff:0,grade:1},unopened:{S:1,own:0,usim:0,diff:0,grade:0},preact:{S:1,own:1,usim:1,diff:0,grade:0},sealed:{S:1,own:1,usim:1,diff:1,grade:1}};
 function FT(k){return FEAT[k]||FEAT.used;}
 function isBuy(k){return !!FEAT[k];}
-var KSTEPS={used:['notice','info','preview','agree','sign'],unopened:['notice','info','preview','agree','sign'],preact:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign']};
+var KSTEPS={used:['notice','info','preview','agree','sign'],unopened:['notice','info','preview','agree','sign'],preact:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign'],prepaid:['notice','hand','preview','sign']};
 var SECNAME={notice:'고객 필수 안내사항',info:'정보 입력',preview:'계약서 확인',agree:'개인정보 필수 동의',sign:'서명',hand:'자필 기재'};
 var SECNAME_M={notice:'참고사항 확인',preview:'서류 확인'};
-function secName(k,sec){return (k==='mvno'&&SECNAME_M[sec])||SECNAME[sec]||'';}
+function secName(k,sec){return (isMv(k)&&SECNAME_M[sec])||SECNAME[sec]||'';}
 var CIRC=['','①','②','③','④','⑤','⑥'];
 var DONE=9;
 var BUY=['대리점·판매점 개통','자급제 구입'];
@@ -1151,11 +1153,17 @@ NOTICES.sealed=[N_K1,N_K2,N_K3,N_WIPE,N_NOCANCEL,N_INS,N_FLOOD,{r:0,t:EV_USED},{
 NOTICES.mvno=[
   {r:0,t:'본 알뜰폰 서비스는 SK·KT·LG 통신망을 이용하는 서비스로, 통신3사의 서비스가 아니에요. 따라서 통신결합할인, 멤버십 혜택 등을 제공하지 않으며, 일부 부가서비스에 차이가 있어요.'},
   {r:0,t:'요금제 상향 변경은 언제든 가능해요. 불필요한 고액 요금제 가입은 피해 주세요.'},
+  {r:1,t:'단순변심으로 인한 취소는 개통일 포함 14일 이내 가능해요.'},
+  {r:0,t:'가입한 첫 달의 기본료는 일할 계산되어 청구되므로 참고해 주세요.'},
+  {r:0,t:'이용량이 많은 상태에서 요금제를 변경할 경우 일할 계산 방식으로 변경되어 사용량 초과에 따른 추가요금이 발생할 수 있어요.'},
+  {r:0,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면 모바일 상품권 5천원을 드려요.'}];
+NOTICES.prepaid=[
+  {r:0,t:'본 알뜰폰 서비스는 SK·KT·LG 통신망을 이용하는 서비스로, 통신3사의 서비스가 아니에요. 따라서 통신결합할인, 멤버십 혜택 등을 제공하지 않으며, 일부 부가서비스에 차이가 있어요.'},
+  {r:0,t:'요금제 상향 변경은 언제든 가능해요. 불필요한 고액 요금제 가입은 피해 주세요.'},
   {r:1,t:'선불폰 요금제 유형(종량제 / 정액형)은 개통 후 변경이 불가능하므로, 신중하게 선택해 주세요.'},
   {r:1,t:'단순변심으로 인한 취소는 개통일 포함 14일 이내 가능해요.'},
-  {r:0,t:'가입한 첫 달의 기본료는 일할 계산되어 청구되므로 참고해 주세요. (후불)'},
-  {r:0,t:'이용량이 많은 상태에서 요금제를 변경할 경우 일할 계산 방식으로 변경되어 사용량 초과에 따른 추가요금이 발생할 수 있어요. (후불)'},
   {r:0,t:'[선착순 행사] 개통 후 리뷰 이벤트에 참여하시면 모바일 상품권 5천원을 드려요.'}];
+function hwIdx(k){return k==='prepaid'?[0,2]:[0,1,2];}
 var HW_ITEMS=[
   {t:'해지·하향 제한 동의',x:'위 기간 동안 해지 또는 요금제 하향 변경 요청 시 계약 위반으로 간주하여 거부함을 안내받았으며, 이에 동의합니다.<br>미동의 시 개통 불가합니다.'},
   {t:'사용 약속',x:'전화 발신 또는 데이터 사용을 약속합니다.<br>(3개월 내 전화 발신 10분 이상, 데이터 300MB 이상 사용)<br>수신만 하는 것은 불가능해요.'},
@@ -1302,7 +1310,7 @@ var Transport=(function(){
     if(typeof o.x==='string'&&o.x)r.x=o.x;
     if(o.st==='done'||o.st==='timeout')r.st=o.st;
     /* v3.0: 서류 종류와 종류별 값 (k 없으면 중고폰 매매) */
-    if(o.k==='sealed'||o.k==='mvno'||o.k==='unopened'||o.k==='preact')r.k=o.k;
+    if(o.k==='sealed'||o.k==='mvno'||o.k==='prepaid'||o.k==='unopened'||o.k==='preact')r.k=o.k;
     if(o.sd)r.sd=String(o.sd).replace(/\D/g,'').slice(0,8);
     if(o.sa!==undefined&&o.sa!==null&&o.sa!=='')r.sa=Number(o.sa)||0;
     if(o.mc)r.mc=String(o.mc);if(o.mp)r.mp=String(o.mp);if(o.mj)r.mj=1;if(o.mu)r.mu=1;
@@ -1427,7 +1435,7 @@ var BIG=500000;
 function idAlways(k){return k==='unopened'||k==='preact'||k==='sealed';}
 function isBig(){return !!D&&(idAlways(KIND)||total(D.p)>=BIG);}
 /* v4.2: 비대면(매입)은 금액과 상관없이 신분증 필수, 매장 태블릿은 50만원 이상만 */
-function needId(){return isRemote?KIND!=='mvno':isBig();}
+function needId(){return isRemote?!isMv(KIND):isBig();}
 
 /* ---------- 계약서 HTML (세로 길이 자동) ---------- */
 function ck(on){return on?'●':'○';}
@@ -1441,7 +1449,7 @@ function prodRows(ps,minRows,h){
   return out;}
 var COLS='<colgroup><col style="width:92px"><col style="width:132px"><col style="width:96px"><col style="width:108px"><col style="width:56px"><col style="width:82px"><col></colgroup>';
 var PHEAD='<tr><th>재고번호</th><th>펫네임</th><th>일련번호</th><th>IMEI / IMEI2</th><th>색상</th><th>실매입가</th><th>차감항목<br>/ 특이사항</th></tr>';
-function ag2Items(k){return k==='mvno'?'':'이름, 생년월일, 휴대폰번호, '+(FT(k).own?'주소, ':'')+'입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))';}
+function ag2Items(k){return isMv(k)?'':'이름, 생년월일, 휴대폰번호, '+(FT(k).own?'주소, ':'')+'입금 계좌, 서명 (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))';}
 function buyerKV(m,lab){
   return '<div class="sec"><div class="lb">'+lab+'</div><div class="bd buyer"><table class="kv"><colgroup><col style="width:86px"><col style="width:142px"><col style="width:86px"><col></colgroup>'+
    '<tr><td class="k">사업자번호</td><td>499-51-00124</td><td class="k">상호 / 대표</td><td>폰바이폰/ 이수민</td></tr>'+
@@ -1456,7 +1464,7 @@ function noticeHTML(c,lab,stamp){var cf=c.cf||[];
       var okv=n.r?!!cf[i]:!!c.cfr;
       return '<div'+(n.r?' class="r"':'')+'><i>●</i><span>'+esc(String(n.t).replace(/\n/g,' '))+'</span><em>'+(stamp||okv?(okv?'☑ 확인':'☐ 미확인'):'')+'</em></div>';}).join('')+'</div></div>';}
 function footHTML(lab,m,k){return '<div class="ft"><span>폰바이폰(세모폰) &nbsp;|&nbsp; 인천 부평구 체육관로 18, 대경프라자 403-1호 &nbsp;|&nbsp; T. 010-4837-5447 &nbsp;|&nbsp; 사업자 499-51-00124</span><span><b>'+lab+' '+esc(m||'______')+'</b>&nbsp;&nbsp; '+VERS[k]+'</span></div>';}
-function contractHTML(D,c,sig,stamp){var k=(D&&D.k)||KIND;return k==='mvno'?contractMvno(D,c||{},sig,stamp):contractUsed(D,c,sig,stamp,FEAT[k]?k:'used');}
+function contractHTML(D,c,sig,stamp){var k=(D&&D.k)||KIND;return isMv(k)?contractMvno(D,c||{},sig,stamp):contractUsed(D,c,sig,stamp,FEAT[k]?k:'used');}
 function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
   c=c||{};var ps=D.p||[];var tot=total(ps);var d=parseYmd(D.d);var vd=new Date(d.getTime());vd.setDate(vd.getDate()+3);
   var h=ps.length<=3?32:(ps.length<=6?28:25);
@@ -1571,7 +1579,7 @@ function mvNets(mc,net){
 function contractMvno(D,c,sig,stamp){
   var d=parseYmd(D.d),i=mvCalc(D.mc,D.mp,d),hw=c.hw||[];
   var blank='<span class="ph">&nbsp;</span>';
-  var H='<div class="pg">'+headHTML('알뜰폰 개통 중요사항 및 자필 기재사항',stamp);
+  var H='<div class="pg">'+headHTML((D.k==='prepaid'?'알뜰폰 선불':'알뜰폰 후불')+' 개통 중요사항 및 자필 기재사항',stamp);
   H+='<div class="sec"><div class="lb">개통<br>안내</div><div class="bd"><table class="kv"><colgroup><col style="width:120px"><col></colgroup>'+
    '<tr class="note"><td colspan="2" style="color:#555;font-size:11px;text-align:left">오늘 개통하는 회선의 요금과 유의사항이에요.'+(D.mc?' &nbsp;(통신사 <b style="color:var(--o)">'+esc(D.mc)+'</b>)':'')+'</td></tr>'+
    '<tr><td class="k">요금제 / 기본료</td><td class="v2" style="font-size:13px;font-weight:700">'+(i.fee?esc(i.fee):'요금제 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 기본료 : 월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원')+'</td></tr>'+
@@ -1582,7 +1590,7 @@ function contractMvno(D,c,sig,stamp){
    '</table></div></div>';
   H+='<div class="sec"><div class="lb">자필<br>기재<br>사항</div><div class="bd"><table class="ht"><colgroup><col style="width:30px"><col style="width:96px"><col><col style="width:38px"><col style="width:120px"></colgroup>'+
    '<tr><td colspan="5" style="font-size:11px;color:#555;height:20px">각 항목을 읽고 오른쪽 칸에 \'확인\'이라고 직접 적어 주세요.</td></tr>'+
-   HW_ITEMS.map(function(it,k){return '<tr><td class="no">'+(k+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[k]?'<img src="'+hw[k]+'" alt="">':'')+'</td></tr>';}).join('')+
+   hwIdx(D.k||KIND).map(function(k,n){var it=HW_ITEMS[k];return '<tr><td class="no">'+(n+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[k]?'<img src="'+hw[k]+'" alt="">':'')+'</td></tr>';}).join('')+
    '</table></div></div>';
   H+='<div class="signrow"><div class="dt"><div class="k">작성일</div><div class="v">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</div></div>'+
     '<div class="sbox"><span class="l">가입자&nbsp; 성명</span><span class="nm">'+esc(c.name||'')+'</span>'+
@@ -1591,7 +1599,7 @@ function contractMvno(D,c,sig,stamp){
   if(D.r)H+='<div class="sec"><div class="lb">메모</div><div class="bd" style="padding:4px 10px;font-size:12px">'+esc(D.r)+'</div></div>';
   H+=noticeHTML(c,'기타<br>참고<br>사항',stamp);
   H+='<div class="agrrow"><div class="lb">참고사항 확인</div><div class="tx" style="display:flex;align-items:center">위 참고사항을 읽고 확인하였습니다. (중요 항목 '+RED_IDX.length+'개 개별 확인 + 나머지 일괄 확인)</div><div class="ag">'+(noticeAll(c)?'● 항목별 확인 완료':'○ 확인 전')+'</div></div>';
-  H+=footHTML('알뜰폰 개통 담당',D.m,'mvno')+'</div>';
+  H+=footHTML('알뜰폰 개통 담당',D.m,D.k==='prepaid'?'prepaid':'mvno')+'</div>';
   return H;
 }
 
@@ -1702,28 +1710,33 @@ function renderStaff(){
 }
 function updTot(){var t=total(P);$('sTot').textContent=won(t)+'원';$('sCnt').textContent=P.length?'('+P.length+'대'+(idAlways(SK)?' · 이 서류는 금액과 상관없이 실물 신분증 확인·촬영 필요':(t>=BIG?' · 50만원 이상 → 실물 신분증 확인·촬영 필요':''))+')':'';}
 var SK='used'; // 직원 화면에서 고른 서류 종류
-function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),k:SK,d:$('sDate').value.replace(/-/g,''),m:$('sMgr').value,r:$('sRmk').value.trim(),p:(function(){var r=SK==='mvno'?[]:realP(P).map(function(p){return p.slice();});return r.length?r:[[NOPROD,'','','','','','','','']];})()};
+function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),k:SK,d:$('sDate').value.replace(/-/g,''),m:$('sMgr').value,r:$('sRmk').value.trim(),p:(function(){var r=isMv(SK)?[]:realP(P).map(function(p){return p.slice();});return r.length?r:[[NOPROD,'','','','','','','','']];})()};
   if(SK==='sealed'){var sd=$('sdDate').value.replace(/-/g,''),sa=num($('sdAmt').value);if(sd)o.sd=sd;if(sa!=='')o.sa=sa;}
-  if(SK==='mvno'){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
+  if(isMv(SK)){o.mc=$('mvC').value;o.mp=$('mvP').value;if($('mvJ').checked)o.mj=1;if($('mvU').checked)o.mu=1;}
   return o;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-var STOPSUB={used:'중고폰 매매계약서 v5.3 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v5.3 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 개통 서류 v5.3 — 통신사·요금제 고르기 → 태블릿으로 보내기'};
-function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);
+var STOPSUB={used:'중고폰 매매계약서 v5.4 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 v5.4 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 v5.4 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 v5.4 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'알뜰폰 후불 개통 서류 v5.4 — 통신사·요금제 선택 → 태블릿으로 보내기',prepaid:'알뜰폰 선불 개통 서류 v5.4 — 선불 통신사·요금제 선택 → 태블릿으로 보내기'};
+function setStaffKind(k){SK=k;$('staff').setAttribute('data-k',k);if(isMv(k)&&$('mvC'))mvCarOpts();
   [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
   $('sTopSub').textContent=STOPSUB[k];
-  $('c4h').textContent=k==='mvno'?'2. 개통 정보 · 보내기':'4. 계약 정보';
-  $('sDateL').textContent=k==='mvno'?'개통일자':'거래일자';
-  $('sMgrL').textContent=k==='mvno'?'개통 담당':'매입 담당';
-  $('sRmkL').textContent=k==='mvno'?'메모 (서류 \'메모\' 칸)':'비고 (계약서 \'비고\' 칸)';
-  $('sRmk').placeholder=k==='mvno'?'예: 번호이동':'예: 박스 포함';
+  $('c4h').textContent=isMv(k)?'2. 개통 정보 · 보내기':'4. 계약 정보';
+  $('sDateL').textContent=isMv(k)?'개통일자':'거래일자';
+  $('sMgrL').textContent=isMv(k)?'개통 담당':'매입 담당';
+  $('sRmkL').textContent=isMv(k)?'메모 (서류 \'메모\' 칸)':'비고 (계약서 \'비고\' 칸)';
+  $('sRmk').placeholder=isMv(k)?'예: 번호이동':'예: 박스 포함';
   $('noProd').classList.add('hide');$('smsg').textContent='';
-  $('bRemote').classList.toggle('hide',k==='mvno');
+  $('bRemote').classList.toggle('hide',isMv(k));
   mvPrevUpd();tabStatShow();}
+function mvCarOpts(){var pre=SK==='prepaid',cur=$('mvC').value;var L=MV_CAR.filter(function(x){return (/선불/.test(x[0]))===pre;});
+  $('mvC').innerHTML='<option value="">통신사</option>'+L.map(function(x){return '<option>'+esc(x[0])+'</option>';}).join('');
+  if(L.some(function(x){return x[0]===cur;}))$('mvC').value=cur;
+  try{mvPlanOpts();mvPrevUpd();}catch(e){}
+  if($('mvKindL'))$('mvKindL').textContent=pre?'· 선불':'· 후불';}
 function mvPlanOpts(){var mc=$('mvC').value,cur=$('mvP').value;
   var ps=MV_PLAN.filter(function(x){return x[0]===mc;});
   $('mvP').innerHTML=mc?'<option value="">요금제를 고르세요</option>'+ps.map(function(x){return '<option value="'+esc(x[1])+'">'+esc(x[1])+' ('+won(x[2])+'원)</option>';}).join(''):'<option value="">통신사를 먼저 고르세요</option>';
   if(ps.some(function(x){return x[1]===cur;}))$('mvP').value=cur;}
-function mvPrevUpd(){if(SK!=='mvno'){$('mvPrev').innerHTML='';return;}var mc=$('mvC').value;if(!mc){$('mvPrev').innerHTML='';return;}
+function mvPrevUpd(){if(!isMv(SK)){$('mvPrev').innerHTML='';return;}var mc=$('mvC').value;if(!mc){$('mvPrev').innerHTML='';return;}
   var i=mvCalc(mc,$('mvP').value,parseYmd($('sDate').value.replace(/-/g,'')));
   $('mvPrev').innerHTML='<b>서류에 나가는 개통 안내</b><br>요금제: '+(i.fee?esc(i.fee):'<span style="color:#a4161a">요금제를 고르세요</span>')+'<br>기본 제공량: '+esc(i.quota||'-')+'<br>해지·요금제 하향 가능일: <b style="color:#a4161a">'+esc(i.cancel)+'</b><br>본인인증 통신망: '+esc(i.net==='LGU'?'LG U+':i.net)+' 알뜰폰';}
 /* 태블릿 상태 표시 (태블릿이 서류 종류·단계만 알려 줘요) */
@@ -1777,7 +1790,7 @@ function staffInit(){
   $('bPw').onclick=pwDialog;$('bPwM').onclick=pwDialog;
   /* v3.0: 서류 종류 탭 */
   $('kTabs').onclick=function(e){var b=e.target.closest('[data-k]');if(b)setStaffKind(b.getAttribute('data-k'));};
-  $('mvC').innerHTML='<option value="">통신사</option>'+MV_CAR.map(function(x){return '<option>'+esc(x[0])+'</option>';}).join('');
+  mvCarOpts();
   $('mvC').onchange=function(){mvPlanOpts();mvPrevUpd();};$('mvP').onchange=mvPrevUpd;$('sDate').addEventListener('change',mvPrevUpd);
   mvPlanOpts();
   $('mvPh').addEventListener('input',function(){this.value=fmtPhone(this.value);});
@@ -1789,20 +1802,20 @@ function staffInit(){
   if(!Crypt.ok())$('pwStat').textContent='이 브라우저는 암호화를 지원하지 않아요 (https 주소로 열어 주세요)';
   function doSend(){
     $('noProd').classList.add('hide');
-    var real=SK==='mvno'?[]:realP(P),note='';
+    var real=isMv(SK)?[]:realP(P),note='';
     var bad=real.filter(function(p){return p[6]===''||!p[0];}).length;
     $('smsg').textContent=bad?'재고번호 또는 실매입가가 빈 줄이 '+bad+'개 있어요 (그래도 보낼 수 있어요).':'';
-    var o=payload(),pre=SK==='mvno'?collectPreM():collectPre();
+    var o=payload(),pre=isMv(SK)?collectPreM():collectPre();
     if(pre&&(!Crypt.pw()||!Crypt.ok())){pre=null;note=' · 매장 비밀번호가 없어 손님 이름·번호는 안 보냄 (태블릿에서 직원이 입력)';}
-    var what=SK==='mvno'?(o.mc+' · '+o.mp):(real.length?real.length+'대 · '+won(total(real))+'원':'제품 정보 없음');
+    var what=isMv(SK)?(o.mc+' · '+o.mp):(real.length?real.length+'대 · '+won(total(real))+'원':'제품 정보 없음');
     (pre?Crypt.enc(pre,o.id).then(function(x){o.x=x;}):Promise.resolve()).then(function(){return Transport.send(o);})
-    .then(function(){sentId=o.id;setStat('sent','태블릿으로 보냄 · '+KN[SK]+' · '+what+(pre?(SK==='mvno'?' · 손님 이름·번호 포함(암호화)':' · 손님 정보 대신 입력 포함(암호화)'):'')+note+' — 손님 작성 기다리는 중');toast('태블릿으로 보냈어요');},
+    .then(function(){sentId=o.id;setStat('sent','태블릿으로 보냄 · '+KN[SK]+' · '+what+(pre?(isMv(SK)?' · 손님 이름·번호 포함(암호화)':' · 손님 정보 대신 입력 포함(암호화)'):'')+note+' — 손님 작성 기다리는 중');toast('태블릿으로 보냈어요');},
       function(e){setStat('','보내기 실패: '+(e&&e.message||e)+' (인터넷/Firebase 설정 확인)');});
   }
   $('bSend').onclick=function(){
     $('smsg').textContent='';
     if(Transport.fb&&(!Crypt.ok()||!Crypt.pw())){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 기기 정보도 매장 비밀번호로 암호화해서 보내요.';return;}
-    if(SK==='mvno'){
+    if(isMv(SK)){
       if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 골라 주세요.';return;}
       var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 적어 주세요.';return;}
       doSend();return;}
@@ -1817,7 +1830,7 @@ function staffInit(){
   var REMOTE_TEST_LOOSE=true;
   $('bRemote').onclick=function(){
     $('smsg').textContent='';
-    if(SK==='mvno'){$('smsg').textContent='알뜰폰 개통은 비대면 링크를 쓰지 않아요.';return;}
+    if(isMv(SK)){$('smsg').textContent='알뜰폰 개통은 비대면 링크를 쓰지 않아요.';return;}
     if(!Crypt.ok()){$('smsg').textContent='이 브라우저는 암호화를 지원하지 않아요 (https 주소로 열어 주세요).';return;}
     if(!Crypt.pw()){$('smsg').textContent='비대면 링크를 만들려면 먼저 [매장 비밀번호 설정]을 해 주세요. (다른 PC에서도 결과를 열기 위해 필요해요)';return;}
     var real=realP(P);
@@ -1908,7 +1921,7 @@ function staffInit(){
   $('scCopy').onclick=function(){copyText($('scRawT').textContent).then(function(ok){toast(ok?'읽은 내용을 복사했어요':'복사에 실패했어요');});};
   $('bCancel').onclick=function(){Transport.clear().then(function(){sentId=null;setStat('','보낸 서류를 취소했어요');});};
   $('bHere').onclick=function(){
-    previewOnly=true;openCustomer(payload(),SK==='mvno'?collectPreM():collectPre());};
+    previewOnly=true;openCustomer(payload(),isMv(SK)?collectPreM():collectPre());};
   if(!isRemoteUrl())Transport.listen(function(v){
     if(!sentId)return;
     if(v&&v.id===sentId&&v.st==='done'){setStat('done','손님 작성 완료 (태블릿에서 서명까지 마쳤어요)');sentId=null;Transport.clear();}
@@ -2063,7 +2076,7 @@ var FLD={
     if(u.phone&&!vTel(u.phone))return '!사용자 연락처를 끝까지 적어 주세요';return '';}},
   urel:{s:'info',vis:function(){return C.us==='diff';},chk:function(){return C.u.rel&&(C.u.rel!==ETC||C.u.relEtc)?'':'판매자와의 관계를 골라 주세요';}},
   bank:{s:'info',chk:function(){return C.bank&&(C.bank!==ETC||C.bankEtc)?'':'은행을 골라 주세요';}},
-  dep:{s:'info',vis:function(){return !isRemote&&KIND!=='mvno';},chk:function(){return C.dep?'':'입금 확인하고 가실지 골라 주세요';}},
+  dep:{s:'info',vis:function(){return !isRemote&&!isMv(KIND);},chk:function(){return C.dep?'':'입금 확인하고 가실지 골라 주세요';}},
   acct:{s:'info',chk:function(){return !C.acct?'계좌번호를 적어 주세요':(C.acct.length>=8?'':'!계좌번호를 끝까지 적어 주세요');}},
   hname:{s:'info',vis:function(){return hdOnC(C);},chk:function(){return C.h.name?'':'예금주 이름을 적어 주세요';}},
   hrel:{s:'info',vis:function(){return hdOnC(C);},chk:function(){return C.h.rel&&(C.h.rel!==ETC||C.h.relEtc)?'':'관계를 골라 주세요';}},
@@ -2084,7 +2097,7 @@ var FLD={
   agT:{s:'agree',vis:isSK,chk:function(){return C.agT?'':'동의에 체크해 주세요';}},
   /* v3.0 알뜰폰 */
   hw1:{s:'hand',chk:function(){return HW[0]&&HW[0].has()?'':"'확인'이라고 직접 써 주세요";}},
-  hw2:{s:'hand',chk:function(){return HW[1]&&HW[1].has()?'':"'확인'이라고 직접 써 주세요";}},
+  hw2:{s:'hand',vis:function(){return KIND!=='prepaid';},chk:function(){return KIND==='prepaid'||(HW[1]&&HW[1].has())?'':"'확인'이라고 직접 써 주세요";}},
   hw3:{s:'hand',chk:function(){return HW[2]&&HW[2].has()?'':"'확인'이라고 직접 써 주세요";}},
   mname:{s:'hand',vis:mvNeedOn,chk:function(){return C.name?'':'[직원] 손님 이름을 적어 주세요';}},
   mphone:{s:'hand',vis:mvNeedOn,chk:function(){return !C.phone?'휴대폰 번호를 적어 주세요':(vMobile(C.phone)?'':'!휴대폰 번호를 끝까지 적어 주세요');}}
@@ -2092,7 +2105,7 @@ var FLD={
 function isSealed(){return KIND==='sealed';}
 function isSK(){return !!FT(KIND).S&&isBuy(KIND);}
 function isOwnK(){return !!FT(KIND).own&&isBuy(KIND);}
-function mvNeedOn(){return KIND==='mvno'&&!!C.mvNeed;}
+function mvNeedOn(){return isMv(KIND)&&!!C.mvNeed;}
 function noticeFLD(){Object.keys(FLD).forEach(function(k){if(/^cf\d+$/.test(k))delete FLD[k];});
   RED_IDX.forEach(function(i){FLD['cf'+i]={s:'notice',chk:function(){return C.cf[i]?'':'눌러서 확인해 주세요';}};});}
 noticeFLD();
@@ -2157,7 +2170,7 @@ function refreshDyn(){
   var big=needId();show('f_idok',big&&!isRemote);show('f_idph',big);show('f_agID',big);show('staffChk',isRemote?big:(hdOnC(C)||big));
   var ip=C.idPhoto;$('idphBox').classList.toggle('dn',!!ip);$('bIdCam').textContent=ip?(isRemote?'다시 올리기':'다시 촬영'):(isRemote?'신분증 사진 올리기':'신분증 촬영');
   $('idphTxt').textContent=isRemote?(ip?'✔ 올렸어요 · '+ip.kind+'\n주민번호 뒷자리를 가린 사본만 매장으로 보내요.':'비대면 거래는 본인 확인을 위해 신분증이 필요해요.\n신분증을 찍거나 사진을 골라 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장으로 보내요.'):(ip?'✔ 촬영 완료 — '+ip.kind+' · 가림 처리 후 이 기기에 저장함 ('+ip.time+', '+ip.file+')':'신분증을 찍고 주민번호 뒷자리를 가린 사본만 이 기기에 저장해요. (서버로 보내지 않아요)');
-  $('sigTip').textContent=minor&&KIND!=='mvno'?'판매자(미성년자) 본인이 직접 서명해 주세요':'아래 칸에 서명해 주세요';
+  $('sigTip').textContent=minor&&!isMv(KIND)?'판매자(미성년자) 본인이 직접 서명해 주세요':'아래 칸에 서명해 주세요';
   // v3.0 서류 종류별 칸
   var sl=isSK(),ow=isOwnK();show('f_addr',ow);show('f_why',sl);show('f_buy',ow);show('f_agT',sl);
   $('carQ').innerHTML=ow?'<span class="req">*</span> 통신사 <small>지금 개통 중인 통신사</small>':'통신사 <small>선택</small>';
@@ -2170,7 +2183,7 @@ function refreshDyn(){
 }
 var pvT=null;
 function renderPreview(){clearTimeout(pvT);pvT=setTimeout(function(){var sec=secOf(step);
-  if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(KIND==='mvno'?'개통 정보를':'기기 정보를')+' 기다리는 중이에요</b><br>직원이 '+(KIND==='mvno'?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>여기에 서류가 자동으로 떠요.</div>':'';return;}
+  if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(isMv(KIND)?'개통 정보를':'기기 정보를')+' 기다리는 중이에요</b><br>직원이 '+(isMv(KIND)?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>여기에 서류가 자동으로 떠요.</div>':'';return;}
   if(sec==='preview')renderSum();
   var pv=sec==='preview'?$('pv2'):(sec==='sign'?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,cWithHw(),SIG.has()?SIG.data():null,null);
@@ -2188,7 +2201,7 @@ function setZoom(z,cx,cy){var pv=$('pv2');z=Math.max(1,Math.min(3,z));if(Math.ab
   var k=z/PVZ,sl=pv.scrollLeft,st=pv.scrollTop;PVZ=z;applyZoom(pv);
   pv.scrollLeft=(sl+cx)*k-cx;pv.scrollTop=(st+cy)*k-cy;}
 function renderSum(){var el=$('pvSum');if(!el)return;
-  if(!D||KIND==='mvno'){el.innerHTML='';return;}
+  if(!D||isMv(KIND)){el.innerHTML='';return;}
   var ps=D.p||[],H='<div class="psum"><div class="ph">판매하실 기기 '+ps.length+'대</div>';
   ps.forEach(function(r){var m=[];
     if(r[0])m.push(['재고번호',r[0]]);
@@ -2202,23 +2215,24 @@ function renderSum(){var el=$('pvSum');if(!el)return;
   el.innerHTML=H;}
 function onAny(keys){refreshDyn();recheck(keys||[]);renderPreview();}
 function cWithHw(){var o={};for(var k in C)o[k]=C[k];
-  if(KIND==='mvno')o.hw=HW.map(function(p){return p.has()?p.data():null;});
+  if(isMv(KIND))o.hw=HW.map(function(p,i){return (hwIdx(KIND).indexOf(i)>=0&&p.has())?p.data():null;});
   if(isSK())o.whyImg=WHYP.has()?WHYP.data():null;
   return o;}
-function renderMvInfo(){var el=$('mvInfo');if(!el)return;if(KIND!=='mvno'){el.innerHTML='';return;}
+function renderMvInfo(){var el=$('mvInfo');if(!el)return;if(!isMv(KIND)){el.innerHTML='';return;}
   if(!D||!D.mc){el.innerHTML='<div class="hint">직원이 PC에서 개통 정보를 보내면 여기에 요금제와 해지·하향 가능일이 표시돼요.</div>';return;}
   var i=mvCalc(D.mc,D.mp,parseYmd(D.d));
   el.innerHTML='<div class="mvbox"><div><b>통신사</b>'+esc(D.mc)+'</div><div><b>요금제</b>'+esc(i.fee)+'</div><div><b>기본 제공량</b>'+esc(i.quota||'-')+'</div><div class="r"><b>해지·하향 가능일</b>'+esc(i.cancel)+'</div><div class="sm">※ 약정·위약금은 없어요. 위 날짜까지만 유지해 주세요.</div></div>';}
 /* v3.0: 서류 종류 바꾸기 (확인사항·제목·안내 문구) */
-function setKind(k){KIND=KSTEPS[k]?k:'used';NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&(isEvent(n)||n.nr));});
+function setKind(k){KIND=KSTEPS[k]?k:'used';
+  try{var hx=hwIdx(KIND);[0,1,2].forEach(function(i){var f=$('f_hw'+(i+1));if(!f)return;var on=hx.indexOf(i)>=0;f.classList.toggle('hide',!on);var n=f.querySelector('.hwq .n');if(n&&on)n.textContent=hx.indexOf(i)+1;});}catch(e){}NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&(isEvent(n)||n.nr));});
   /* v4.2: 회색(일반) 항목이 1개만 남으면 외롭지 않게 빨간 확인 카드로 */
   if(NOTICE.filter(function(n){return !n.r;}).length===1)NOTICE=NOTICE.map(function(n){return n.r?n:{r:1,t:n.t};});calcRed();noticeFLD();NSTEP=KSTEPS[KIND].length;
   if(custReady||$('ckList'))buildNotice();
   $('custTitle').textContent=KTITLE[KIND];
   [].forEach.call(document.querySelectorAll('.stp .sh .tl'),function(e){var sec=e.closest('.stp').getAttribute('data-sec');e.textContent=secName(KIND,sec);});
-  $('ckLead').textContent=(KIND==='mvno'?'개통 전에 꼭 읽어 주세요.':'거래 전에 꼭 읽어 주세요.')+'\n다 읽으셨으면 맨 아래에서 한 번에 확인할 수 있어요.';
-  $('pvLead').textContent=KIND==='mvno'?'요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기의 금액을 확인해 주세요.\n계약서는 스크롤 및 확대·축소가 가능합니다.';
-  $('sgLead').textContent=KIND==='mvno'?'최종 서류를 확인하고 아래에 서명해 주세요.':'최종 계약서를 확인하고 아래에 서명해 주세요.';
+  $('ckLead').textContent=(isMv(KIND)?'개통 전에 꼭 읽어 주세요.':'거래 전에 꼭 읽어 주세요.')+'\n다 읽으셨으면 맨 아래에서 한 번에 확인할 수 있어요.';
+  $('pvLead').textContent=isMv(KIND)?'요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기의 금액을 확인해 주세요.\n계약서는 스크롤 및 확대·축소가 가능합니다.';
+  $('sgLead').textContent=isMv(KIND)?'최종 서류를 확인하고 아래에 서명해 주세요.':'최종 계약서를 확인하고 아래에 서명해 주세요.';
   $('ag2Items').textContent=ag2Items(KIND);}
 
 function buildNotice(){
@@ -2322,7 +2336,7 @@ function showStep(n){
   window.scrollTo(0,0);}
 function go(n){history.pushState({ef:n,id:sess},'');showStep(n);}
 function next(){
-  if(step>=idxOf('preview')&&step<=NSTEP&&!D){toast(KIND==='mvno'?'직원이 PC에서 개통 정보를 보내면 넘어갈 수 있어요':'직원이 PC에서 기기 정보를 보내면 넘어갈 수 있어요',4000);return;}
+  if(step>=idxOf('preview')&&step<=NSTEP&&!D){toast(isMv(KIND)?'직원이 PC에서 개통 정보를 보내면 넘어갈 수 있어요':'직원이 PC에서 기기 정보를 보내면 넘어갈 수 있어요',4000);return;}
   if(step>=1&&step<NSTEP){if(!validateStep(step))return;go(step+1);return;}
   if(step===NSTEP)finish();}
 /* v3.0: 태블릿 → PC 상태 알림 (서류 종류·단계만) */
@@ -2589,8 +2603,8 @@ function finish(){
       return new Promise(function(r){cv.toBlob(r,'image/jpeg',0.9);});});})
   .then(function(blob){if(!isRemote)return blob;b.textContent='보내는 중…';return remoteUpload(blob,st).then(function(){return blob;});})
   .then(function(blob){cap.innerHTML='';outBlob=blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
-    outName=({used:'매매계약서_',unopened:'미개봉자급제매매계약서_',preact:'가개통매매계약서_',sealed:'미해지폰매매계약서_',mvno:'알뜰폰개통서류_'})[KIND]+(C.name||'').replace(/[\\\/:*?"<>|\s]/g,'')+'_'+st.file+(blob.type==='image/jpeg'?'.jpg':'.png');
-    $('tDone2').textContent=KIND==='mvno'?'개통 서류를 보내 드릴게요.':'10분 내로 입금 예정입니다.';
+    outName=({used:'매매계약서_',unopened:'미개봉자급제매매계약서_',preact:'가개통매매계약서_',sealed:'미해지폰매매계약서_',mvno:'알뜰폰후불개통서류_',prepaid:'알뜰폰선불개통서류_'})[KIND]+(C.name||'').replace(/[\\\/:*?"<>|\s]/g,'')+'_'+st.file+(blob.type==='image/jpeg'?'.jpg':'.png');
+    $('tDone2').textContent=isMv(KIND)?'개통 서류를 보내 드릴게요.':'10분 내로 입금 예정입니다.';
     $('outImg').src=outUrl;$('outName').textContent=outName;$('outPhone').textContent=C.phone;$('outVcf').textContent=vcfName();paidRefresh();
     b.disabled=false;b.textContent='작성 완료';
     timerStop();if(curId)doneIds[curId]=1;go(DONE);
@@ -2630,11 +2644,11 @@ var INTRO_TEXT='2011년부터 부평에서 중고폰 매입·판매를 해 온 �
  '🕘 평일 09:00~21:00 / 주말·공휴일 12:00~21:00\n'+
  '📱 중고폰 매입·판매 · 데이터 복원 · 알뜰폰·선불폰 개통\n'+
  '🔗 https://naver.me/FRLk6x6Y';
-function greetText(){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(C&&C.name?C.name+' 고객님, ':'')+'이용해 주셔서 감사합니다.\n'+(KIND==='mvno'?'오늘 개통하신 서류 보내드려요 😊':'오늘 거래하신 계약서 보내드려요 😊')+'\n\n'+INTRO_TEXT;}
+function greetText(){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(C&&C.name?C.name+' 고객님, ':'')+'이용해 주셔서 감사합니다.\n'+(isMv(KIND)?'오늘 개통하신 서류 보내드려요 😊':'오늘 거래하신 계약서 보내드려요 😊')+'\n\n'+INTRO_TEXT;}
 /* v4.3: 입금 완료 문자 (손님이 '아니요, 문자 주세요'를 고른 경우) */
 function paidText(){var t=D?total(D.p):0;return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(C&&C.name?C.name:'')+' 고객님, 판매금액 '+won(t)+'원 입금 완료했습니다.\n이용해 주셔서 감사합니다.\n건강하시고 또 뵙겠습니다.\n\n'+INTRO_TEXT;}
 function paidHref(){return 'sms:'+String(C&&C.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(paidText());}
-function paidRefresh(){var on=!isRemote&&KIND!=='mvno'&&C&&C.dep==='sms';$('paidBox').classList.toggle('hide',!on);if(on)$('bPaid').setAttribute('href',paidHref());}
+function paidRefresh(){var on=!isRemote&&!isMv(KIND)&&C&&C.dep==='sms';$('paidBox').classList.toggle('hide',!on);if(on)$('bPaid').setAttribute('href',paidHref());}
 function shareGreet(){
   var can=!!(navigator.share&&(!navigator.canShare||navigator.canShare({text:greetText()})));
   if(can){return navigator.share({text:greetText()}).catch(function(e){if(e&&e.name!=='AbortError')copyText(greetText()).then(function(){toast('공유창을 열 수 없어 인사말을 복사했어요. 채팅창에 붙여넣어 주세요',5000);});});}
@@ -2653,7 +2667,7 @@ function shortModel(t){t=String(t||'').replace(/\(.*?\)/g,' ').replace(/갤럭�
   t=t.replace(/\s+/g,'').toUpperCase();return t.slice(0,10)||'폰';}
 function vcfName(){var n=new Date(),ps=(D&&D.p)||[],m=ps.length?shortModel(ps[0][1]||ps[0][0]):'';
   if(ps.length>1)m+='외';
-  if(KIND==='mvno')return (C.name||'')+'님 '+mvShort(D&&D.mc)+'개통 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());
+  if(isMv(KIND))return (C.name||'')+'님 '+mvShort(D&&D.mc)+'개통 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());
   return C.name+'님 '+m+'매입 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());}
 function saveVcf(){
   var nm=vcfName(),tel=C.phone;
@@ -2727,7 +2741,7 @@ function openCustomer(data,pre,msg){
   setKind(data.k||'used');
   D=mkD(data);curId=data.id;$('staff').classList.add('hide');$('cust').classList.remove('hide');
   if(!custReady){custInit();custReady=true;}
-  resetForm();applyPre(pre,false);if(KIND==='mvno')C.mvNeed=!C.name||!C.phone;banner(msg||'');sess=Date.now();
+  resetForm();applyPre(pre,false);if(isMv(KIND))C.mvNeed=!C.name||!C.phone;banner(msg||'');sess=Date.now();
   refreshDyn();
   if(!isRemote)timerStart();
   try{if(history.state&&history.state.ef===0)history.replaceState({ef:1,id:sess},'');else history.pushState({ef:1,id:sess},'');}catch(e){}
@@ -2743,7 +2757,7 @@ function attach(v,r,resend){
   var vk=v.k||'used',sw=vk!==KIND;
   if(sw)switchKind(vk);
   D=mkD(v);curId=v.id;try{history.replaceState({ef:step,id:sess},'');}catch(e){}
-  applyPre(r.pre,true);if(KIND==='mvno')C.mvNeed=!C.name||!C.phone;
+  applyPre(r.pre,true);if(isMv(KIND))C.mvNeed=!C.name||!C.phone;
   var bm=[];if(sw)bm.push('직원이 「'+KN[vk]+'」 서류로 보냈어요. 서류 종류가 바뀌어 처음부터 다시 확인해 주세요.');if(r.msg)bm.push(r.msg);banner(bm.join(' '));
   refreshDyn();renderPreview();if(!tInt)timerStart();
   toast(sw?'서류가 「'+KN[vk]+'」(으)로 바뀌었어요':(resend?'직원이 서류를 고쳐서 다시 보냈어요':(secOf(step)==='preview'?'정보가 왔어요. 서류를 확인해 주세요':'직원이 정보를 보냈어요')),sw?5000:2600);}
@@ -2779,7 +2793,7 @@ function routeRemote(){
   RT.get(remoteTok).then(function(rec){
     if(!rec||rec.st!=='open'||Date.now()>rec.ex)throw new Error('closed');
     return KC.decJ(remoteKey,rec.x,remoteTok);})
-  .then(function(o){var v=o.v||{};if(v.k==='mvno')throw new Error('closed');
+  .then(function(o){var v=o.v||{};if(isMv(v.k))throw new Error('closed');
     openCustomer(v,o.pre||null,'');
     $('rFoot').style.display='';
     var mb=document.querySelector('#minorBox .minor');if(mb)mb.textContent='만 19세 미만은 보호자(법정대리인) 동의가 있어야 판매할 수 있어요. 보호자 동의를 받으셨다면 아래 버튼을 누르고 보호자 정보를 적어 주세요. 매장에서 보호자께 전화로 확인드려요.';

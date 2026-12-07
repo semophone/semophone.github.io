@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.18</title>
+<title>세모폰 전자서류 v5.18.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1265,10 +1265,10 @@ body.remote #idHd{color:var(--o)}
 </div></div>
 <div class="modal hide" id="vwM"><div class="box vwbox"><div class="vwh"><b id="vwT"></b><button class="btn gray" id="vwX" type="button">닫기</button></div><div class="vwimg" id="vwImg"></div></div></div>
 <div class="modal hide" id="kkM"><div class="box kkbox">
-  <div class="kkt">카톡 친구 목록<br>새로고침 하셨나요?</div>
-  <div class="kkd">방금 저장한 손님은<br><span class="nw">카톡 → 친구 → ⚙ → 친구 →</span><br><b class="nw">친구 목록 새로고침(↻)</b>을 눌러야<br>보내기 목록에 떠요.</div>
+  <div class="kkt">카톡에서 친구 목록<br>새로고침(↻) 하고 돌아오세요</div>
+  <div class="kkd"><span class="nw">카톡 → 친구 → ⚙ → 친구 →</span><br><b class="nw">친구 목록 새로고침(↻)</b><br>돌아와서 <b>[보내기]</b>를 누르면 공유창이 떠요.</div>
   <label class="kks"><input type="checkbox" id="kkSkip"> 오늘은 다시 묻지 않기</label>
-  <div class="kkb"><button class="btn sub" id="kkOpen" type="button">카톡 열기<br><small>(새로고침하러)</small></button><button class="btn kakao" id="kkGo" type="button">했어요, 보내기</button></div>
+  <div class="kkb"><button class="btn sub" id="kkOpen" type="button">카톡 다시 열기</button><button class="btn kakao" id="kkGo" type="button">보내기</button></div>
   <button class="btn gray kkx" id="kkX" type="button">닫기</button>
 </div></div>
 <div class="modal hide" id="tstM"><div class="box" style="max-width:420px;text-align:left">
@@ -2630,8 +2630,7 @@ function openKakaoApp(){/* v5.16.1: 안드로이드 크롬·홈화면 앱은 kak
   var and=/Android/i.test(navigator.userAgent),url=and?'intent://main#Intent;scheme=kakaotalk;package=com.kakao.talk;end':'kakaotalk://main';
   var t=setTimeout(function(){if(!document.hidden)toast('카톡이 안 열리면 홈 화면에서 카톡을 직접 열어 주세요',4000);},2000);
   document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v);}});
-  try{var a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
-  catch(e){try{location.href=url;}catch(e2){clearTimeout(t);toast('카톡을 열지 못했어요. 직접 열어 주세요',4000);}}}
+  try{window.location.href=url;}catch(e){clearTimeout(t);toast('카톡을 열지 못했어요. 직접 열어 주세요',4000);}}
 function kSkipKey(){var d=new Date();return 'semophone_kk_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
 function rKakaoGo(t,s,b){var bl=rImgCache[t];if(!bl){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(){});return;}
   var txt=rGreetFor(t,s);copyText(txt);
@@ -2648,11 +2647,14 @@ function rUpmText(t,s){var fc=(remoteRec[t]||{}).f==='face',d=s.det||{},b=d.birt
   return [cleanName(s.name||''),b,s.phone||''].join('/ ')+'\n'+(fc?'매장방문':'택배')+'/ 계좌이체';}
 function rKakao(t,s,b){
   if(!rImgCache[t]){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(e){toast('계약서를 못 불러왔어요: '+(e&&e.message||e),5000);});return;}
-  rKakaoGo(t,s,b);return; /* v5.17: 확인 창(카톡 열기→했어요) 없이 바로 공유창 */
+  var skip=false;try{skip=localStorage.getItem(kSkipKey())==='1';}catch(e){}
+  if(skip){rKakaoGo(t,s,b);return;}
+  /* v5.18.1: 누르자마자 카톡부터 열기(친구 목록 새로고침용) → 돌아오면 [보내기] */
   var m=$('kkM');$('kkSkip').checked=false;m.classList.remove('hide');
   $('kkOpen').onclick=openKakaoApp;
   $('kkGo').onclick=function(){if($('kkSkip').checked){try{localStorage.setItem(kSkipKey(),'1');}catch(e){}}m.classList.add('hide');rKakaoGo(t,s,b);};
-  $('kkX').onclick=function(){m.classList.add('hide');};}
+  $('kkX').onclick=function(){m.classList.add('hide');};
+  openKakaoApp();}
 function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
   var ready=!!rImgCache[t];b.disabled=true;
   return rImgBlob(t,s).then(function(bl){b.disabled=false;

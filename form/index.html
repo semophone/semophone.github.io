@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.10</title>
+<title>세모폰 전자서류 v5.11</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -413,6 +413,57 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .ragrid .btn.wide{grid-column:1/-1;min-height:54px!important;font-size:17px!important}
 .ragrid.sm{grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}
 .ragrid.sm .btn{min-height:40px!important;font-size:13.5px!important}
+.rfl{font-size:13px;color:#999;font-weight:700;align-self:center;margin-right:2px;white-space:nowrap;flex:0 0 auto}
+.rfil button b{font-weight:800;margin-left:4px;color:inherit;opacity:.75}
+#rList tr.rgh td{background:#fbf3ec;color:#7a4a2c;font-weight:800;font-size:14px;padding:8px 10px;border-bottom:1px solid #f0dfd2}
+.rpst{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.rpst.todo{background:#fff4e5;color:#b45309;border:1px solid #f6cf9c}.rpst.ok{background:#effaf3;color:#1f7a44;border:1px solid #bfe5cc}
+.rptog{display:block;margin-top:4px;border:0;background:none;color:#888;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:2px 0;white-space:nowrap}
+#pList{display:none}
+.ptabs{display:none}
+#staff.pmode .ptabs{display:flex;position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #eadfd7;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.ptabs button{flex:1 1 0;min-width:0;min-height:54px;border:0;background:none;font-size:15px;font-weight:800;color:#777;border-bottom:3px solid transparent;padding:4px 2px;white-space:nowrap;cursor:pointer}
+.ptabs button.on{color:var(--o);border-bottom-color:var(--o)}
+.ptabs button b{display:inline-block;min-width:22px;border-radius:11px;background:#ddd;color:#fff;font-size:13px;padding:0 6px;line-height:20px}
+.ptabs button b.has{background:var(--red)}
+#staff.pmode:not([data-pt="send"]) #kTabs,#staff.pmode:not([data-pt="send"]) .wrap>.card:not(#rCard),#staff.pmode:not([data-pt="send"]) .wrap>p{display:none!important}
+#staff.pmode[data-pt="send"] #rCard{display:none!important}
+#staff.pmode #rList,#staff.pmode #rCard>h2,#staff.pmode #asBar,#staff.pmode #rFilP{display:none!important}
+#staff.pmode #pList{display:block}
+#staff.pmode #rCard{padding:10px 12px;border:0;box-shadow:none;background:transparent}
+#staff.pmode #rFil,#staff.pmode #rFilK{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+#staff.pmode .rfil button{flex:0 0 auto;min-height:40px;font-size:15px;white-space:nowrap}
+#staff.pmode #rFil .tdel{display:none}
+.pgh{font-size:15px;font-weight:800;color:#7a4a2c;margin:18px 2px 6px;word-break:keep-all}
+.pgh:first-child{margin-top:10px}
+.pcard{background:#fff;border:1.5px solid #eadfd7;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.pcard .pch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pcard .pch .pn{font-size:21px;font-weight:800;color:#222;margin-right:2px}
+.pcard .pcw{font-size:16px;font-weight:800;color:var(--o);margin-top:4px}
+.pcard .pcd{font-size:16px;color:#333;margin-top:4px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.pcard .pcd b{white-space:nowrap}
+.pcard .pcm{font-size:14px;color:#888;margin-top:4px;word-break:keep-all}
+.pcard .pcm span{white-space:nowrap}
+.pcard .rdep{font-size:15px;margin-top:6px}
+.pcard .rsent{font-size:14px;margin-top:6px}
+.pcard .rnoimg{font-size:13.5px;margin-top:6px}
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pacts .btn{margin:0!important;min-height:60px!important;font-size:17px!important;font-weight:800;border-radius:12px;white-space:nowrap;padding:4px 6px!important;letter-spacing:-.3px}
+@media (max-width:370px){.pacts .btn{font-size:16px!important}}
+.pacts .btn.full{grid-column:1/-1}
+.pacts .btn.kakao{background:#fee500;color:#191600;border:0}
+.pacts .btn.did{border:1.5px solid #2e9e5b!important;color:#1f7a44!important;background:#effaf3!important}
+.pacts.sm{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-top:8px}
+.pacts.sm .btn{min-height:44px!important;font-size:14.5px!important;font-weight:700}
+.pmv{display:block;width:100%;margin-top:10px;min-height:48px;border:1.5px dashed #cfc2b8;border-radius:12px;background:#fff;color:#666;font-size:15px;font-weight:700;cursor:pointer}
+.pcard.cmp{padding:10px 12px}
+.pcard.cmp>summary{list-style:none;cursor:pointer}
+.pcard.cmp>summary::-webkit-details-marker{display:none}
+.pcard.cmp .pch .pn{font-size:18px}
+.pcard.cmp .pcm{font-size:13.5px}
+.pempty{text-align:center;color:#999;font-size:16px;padding:36px 10px;line-height:1.6}
+.popen{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.popen .btn{min-height:40px!important;font-size:14px!important;margin:0!important}
 .rnew{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;border:0;border-radius:22px;background:var(--o);color:#fff;font-weight:800;font-size:16px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
 .cmpBox{max-width:940px!important;text-align:left!important}.cmpH{font-size:22px;font-weight:800;margin-bottom:12px}.cmpG{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.cmpL{background:#f4f4f4;border-radius:10px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}.cmpL img{max-width:100%;max-height:70vh;display:block;border-radius:6px}.cmpCap{font-size:12px;color:#888;margin-top:4px}.cmpNo{font-size:20px;color:#888;text-align:center;padding:40px 10px;font-weight:700}.cmpT{width:100%;border-collapse:collapse;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}.cmpT th{width:104px;text-align:left;color:#666;font-weight:600;padding:8px 6px;border-bottom:1px solid #eee;vertical-align:top}.cmpT td{padding:8px 6px;border-bottom:1px solid #eee}.cmpT .cmpB{font-size:19px;font-weight:800}.cmpT tr.warn td,.cmpT tr.warn th{background:#fff4ec}.cmpw{display:inline-block;background:#d9480f;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px}.cmpChk{margin-top:14px;background:#fff7f0;border:1px solid #f9c9a8;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.6;word-break:keep-all}@media(max-width:760px){.cmpG{grid-template-columns:1fr}}
 .rdone{border:2px solid var(--o);background:#fff7f1;border-radius:14px;padding:16px;font-size:20px;font-weight:700;color:#333;line-height:1.5;margin:10px 0}
@@ -762,6 +813,7 @@ body.remote #idHd{color:var(--o)}
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
   <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 손님 화면에 [예시로 채우기]가 나와요">🧪 테스트 모드</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
+  <div class="ptabs" id="pTabs"><button type="button" data-pt="todo" class="on">📥 처리할 서류 <b id="ptN">0</b></button><button type="button" data-pt="done">✅ 처리 끝</button><button type="button" data-pt="send">📝 서류 보내기</button></div>
   <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">후불 알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
   <div class="wrap">
     <div class="card kdev">
@@ -909,10 +961,13 @@ body.remote #idHd{color:var(--o)}
     <button type="button" class="rnew hide" id="rNew"></button>
     <div class="card" id="rCard">
       <h2>작성 완료 서류 <small style="font-size:14px;color:#777;font-weight:400">매장 방문(태블릿)과 비대면 링크로 작성한 서류 — 여기서 손님께 보내고 계약서·신분증을 받아요 (이미지는 7일 뒤 지우고 목록은 남겨요)</small></h2>
-      <div class="rfil" id="rFil"><button type="button" class="on" data-f="">전체</button><button type="button" data-f="face">매장 방문</button><button type="button" data-f="rem">비대면</button><button type="button" class="tdel hide" id="bTestDel" data-x="1">🧪 테스트 건 모두 삭제</button></div>
+      <div class="rfil" id="rFil"><span class="rfl">구분</span><button type="button" class="on" data-f="">전체</button><button type="button" data-f="face">매장 방문</button><button type="button" data-f="rem">비대면</button><button type="button" class="tdel hide" id="bTestDel" data-x="1">🧪 테스트 건 모두 삭제</button></div>
+      <div class="rfil" id="rFilK"></div>
+      <div class="rfil" id="rFilP"><span class="rfl">처리</span><button type="button" class="on" data-p="">전체</button><button type="button" data-p="todo">처리할</button><button type="button" data-p="done">처리 끝</button></div>
       <div class="pwline" id="asBar" style="flex-wrap:wrap;gap:8px"><span>자동 저장: <b id="asStat">꺼짐</b></span><button class="btn sub" id="bAsPick" type="button" style="min-height:36px;padding:4px 12px;font-size:14px">저장 폴더 지정</button><button class="btn" id="bAsPerm" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">저장 폴더 다시 허용</button><button class="btn gray" id="bAsOff" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">끄기</button><small style="color:#888" id="asHint">작성 완료된 서류의 계약서·신분증을 지정한 폴더에 자동으로 저장해요 (이 페이지가 열려 있을 때)</small></div>
       <div class="msg" id="rMsgL"></div>
-      <table id="rList"><thead><tr><th>시각</th><th>서류</th><th>기기 · 금액</th><th>손님</th><th>상태</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="6" style="color:#999">불러오는 중…</td></tr></tbody></table>
+      <table id="rList"><thead><tr><th>시각</th><th>서류</th><th>기기 · 금액</th><th>손님</th><th>상태</th><th>처리</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="7" style="color:#999">불러오는 중…</td></tr></tbody></table>
+      <div id="pList"></div>
     </div>
     <p style="font-size:13px;color:#777">태블릿으로는 기기 정보(재고번호·펫네임·일련번호·IMEI·색상·금액·차감/특이사항, 거래일자, 담당자, 비고)를 보내요. '대신 입력'을 쓰면 손님 정보는 매장 비밀번호로 암호화되어 함께 가요. 손님 서명과 계약서 이미지는 태블릿 안에서만 만들어져요. 태블릿에 서류가 뜬 뒤 20분 안에 작성하지 않으면 자동으로 지워져요.</p>
   </div>
@@ -1230,7 +1285,7 @@ var LOGIN_ALIAS={yongmin:'leeyongmin@phonebuyphone.com',sujin:'choisujin@phonebu
 <script>
 (function(){
 'use strict';
-var VERS={used:'SMP-F01e v5.10 (2026.12)',sealed:'SMP-F02e v5.10 (2026.12)',mvno:'SMP-F03e v5.10 (2026.12)',unopened:'SMP-F04e v5.10 (2026.12)',preact:'SMP-F05e v5.10 (2026.12)',prepaid:'SMP-F06e v5.10 (2026.12)'};
+var VERS={used:'SMP-F01e v5.11 (2026.12)',sealed:'SMP-F02e v5.11 (2026.12)',mvno:'SMP-F03e v5.11 (2026.12)',unopened:'SMP-F04e v5.11 (2026.12)',preact:'SMP-F05e v5.11 (2026.12)',prepaid:'SMP-F06e v5.11 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
 var KN={used:'중고폰',unopened:'자급제 미개봉',preact:'가개통',sealed:'미해지폰',mvno:'후불 알뜰폰',prepaid:'선불폰'};
@@ -2061,8 +2116,13 @@ function staffInit(){
   $('rBody').onclick=rAct;
   $('bTestDel').onclick=function(e){e.stopPropagation();var L=rTestToks.slice();if(!L.length)return;
     confirmBox('테스트 서류 '+L.length+'건을 모두 삭제할까요?',function(){Promise.all(L.map(function(t){return RT.del(t).catch(function(){});})).then(function(){L.forEach(function(t){delete remoteInfo[t];});toast('테스트 서류를 지웠어요');rRefresh();});});};
-  $('rNew').onclick=function(){rNewN=0;this.classList.add('hide');try{$('rCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
-  $('rFil').onclick=function(e){var b=e.target.closest('button');if(!b||b.getAttribute('data-x'))return;rFilter=b.getAttribute('data-f')||'';[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});rRefresh();};
+  $('rNew').onclick=function(){rNewN=0;this.classList.add('hide');if($('staff').classList.contains('pmode')){pSetTab('todo');return;}try{$('rCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
+  $('rFil').onclick=function(e){var b=e.target.closest('button');if(!b||b.getAttribute('data-x'))return;rFilter=b.getAttribute('data-f')||'';[].forEach.call(this.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===b);});rRender();};
+  $('rFilK').onclick=function(e){var b=e.target.closest('[data-kf]');if(!b)return;rKind=b.getAttribute('data-kf')||'';rRender();};
+  $('rFilP').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;rProc=b.getAttribute('data-p')||'';[].forEach.call(this.querySelectorAll('[data-p]'),function(x){x.classList.toggle('on',x===b);});rRender();};
+  $('pList').onclick=rAct;
+  $('pTabs').onclick=function(e){var b=e.target.closest('[data-pt]');if(b)pSetTab(b.getAttribute('data-pt'));};
+  pmodeApply();window.addEventListener('resize',function(){var was=$('staff').classList.contains('pmode');pmodeApply();if(was!==$('staff').classList.contains('pmode'))rRender();});
   $('cmpX').onclick=function(){$('cmpM').classList.add('hide');[].forEach.call($('cmpImg').querySelectorAll('img'),function(im){try{URL.revokeObjectURL(im.src);}catch(e){}});};
   $('cmpM').onclick=function(e){if(e.target===this)$('cmpX').onclick();};
   if(!isRemoteUrl()&&!isTabletUrl()){AS.init();rRefresh();setInterval(function(){if(!document.hidden)rRefresh();},6000);}
@@ -2138,7 +2198,7 @@ function staffInit(){
 }
 
 /* v3.1 비대면 서류 목록 (PC) */
-var remoteKeys={},remoteInfo={},remoteSeen={},remoteRec={},rBusy=false,rFilter='',rTestToks=[];
+var remoteKeys={},remoteInfo={},remoteSeen={},remoteRec={},rBusy=false,rFilter='',rKind='',rProc='',rRows=[],rTestToks=[];
 var rNewN=0;function rNewBump(){rNewN++;var el=$('rNew');if(el){el.textContent='🔔 새 서류 '+rNewN+'건';el.classList.remove('hide');}try{if(navigator.vibrate)navigator.vibrate([180,80,180]);}catch(e){}}
 function ymdShort(d){d=String(d||'').replace(/\D/g,'');return d.length===8?d.slice(4,6)+'/'+d.slice(6):'';}
 function rKey(t,rec){if(remoteKeys[t])return Promise.resolve(remoteKeys[t]);
@@ -2158,29 +2218,92 @@ function rRefresh(){if(rBusy){rAgain=true;return;}rBusy=true;
     return Promise.all(toks.map(function(t){return (Crypt.pw()?rInfo(t,all[t]):Promise.reject(new Error('nopw'))).then(function(i){return {t:t,r:all[t],i:i};},function(e){return {t:t,r:all[t],err:e};});}));})
   .then(function(rows){
     rows.forEach(function(o){remoteRec[o.t]=o.r;});
-    var shown=rows.filter(function(o){var fc=o.r.f==='face';return !rFilter||(rFilter==='face'?fc:!fc);});
-    var isT=function(o){var i=o.i||{};return !!((i.s&&i.s.test)||(i.x&&i.x.v&&i.x.v.t));};
-    $('bTestDel').classList.toggle('hide',!rows.some(isT));rTestToks=rows.filter(isT).map(function(o){return o.t;});
-    var H=shown.map(function(o){var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]),fc=r.f==='face',exp=!fc&&r.st==='open'&&Date.now()>r.ex,tt=isT(o);
-      var st=r.st==='done'?'<span class="rst done">작성 완료</span><br><small>'+esc(hm(new Date(r.dt||r.ts)))+'</small>':(exp?'<span class="rst exp">만료</span>':'<span class="rst open">작성 전</span><br><small>~'+esc(hm(new Date(r.ex)).slice(5))+'</small>');
-      var who=s.name?esc(s.name)+'<br><small>'+esc(s.phone||'')+'</small>':(x.pre&&x.pre.n?'<span style="color:#999">'+esc(x.pre.n)+'</span>':'-');
-      if(s.staff||s.date)who+='<div class="rmeta">'+(s.staff?'담당 '+esc(s.staff):'')+(s.staff&&s.date?' · ':'')+(s.date?'거래일 '+esc(ymdShort(s.date)):'')+'</div>';
-      if(s.flags&&s.flags.length)who+='<div class="rflag">⚠ '+s.flags.map(esc).join('<br>⚠ ')+'</div>';
-      var dev=o.err?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':(ps.length?esc(ps[0][1]||ps[0][0])+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+'<br><b>'+won(total(ps))+'원</b>':'-');
-      if(!o.err&&!ps.length&&s.mv&&s.mv.mc)dev=esc(s.mv.mc)+(s.mv.mp?'<br>'+esc(s.mv.mp):'')+(s.mv.fee?'<br><small style="color:#777">'+esc(s.mv.fee)+'</small>':'');
-      var acts='';
-      var noImg=r.img===0;
-      if(r.st==='done'&&!o.err)acts+=rActsHTML(o.t,r,s,fc,noImg);
-      if(r.st==='open'&&!exp&&!o.err)acts+='<button class="btn sub" data-ra="link" data-t="'+o.t+'">링크 복사</button>';
-      if(!(r.st==='done'&&!o.err))acts+='<button class="btn gray" data-ra="del" data-t="'+o.t+'">삭제</button>';
-      if(r.st==='done'&&!remoteSeen[o.t]&&remoteSeen.__init){toast((s.name||'손님')+' 님 '+(fc?'매장 방문':'비대면')+' 서류 작성 완료',5000);rNewBump();}
-      if(r.st==='done')remoteSeen[o.t]=1;
-      return '<tr><td><span class="rbdg '+(fc?'face">매장 방문':'rem">비대면')+'</span>'+(tt?' <span class="rbdg tst">테스트</span>':'')+'<br>'+esc(hm(new Date(r.ts)).slice(5))+'</td><td>'+esc(KN[r.k]||KN.used)+'</td><td>'+dev+'</td><td>'+who+'</td><td>'+st+'</td><td>'+acts+'</td></tr>';}).join('');
-    remoteSeen.__init=1;
-    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!isT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});
-    $('rBody').innerHTML=H||'<tr><td colspan="6" style="color:#999">'+(rows.length?'해당하는 서류가 없어요':'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';})
+    rows.forEach(function(o){var r=o.r,s2=(o.i&&o.i.s)||{};
+      if(r.st==='done'&&!remoteSeen[o.t]&&remoteSeen.__init){toast((s2.name||'손님')+' 님 '+(r.f==='face'?'매장 방문':'비대면')+' 서류 작성 완료',5000);rNewBump();}
+      if(r.st==='done')remoteSeen[o.t]=1;});
+    remoteSeen.__init=1;rRows=rows;rRender();
+    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!rIsT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});})
   .catch(function(e){$('rMsgL').textContent='서류 목록을 못 불러왔어요: '+(e&&e.message||e)+' (로그인·Firebase 규칙 확인)';})
   .then(function(){rBusy=false;if(rAgain){rAgain=false;rRefresh();}});}
+/* v5.11: 목록 묶음(구분·업무) · 처리 상태 · 폰 처리함 */
+var KORD=['used','sealed','preact','unopened','mvno','prepaid'];
+function rIsT(o){var i=o.i||{};return !!((i.s&&i.s.test)||(i.x&&i.x.v&&i.x.v.t));}
+function rKindOf(o){return (o.i&&o.i.s&&o.i.s.kind)||o.r.k||'used';}
+function rProcOk(o){var se=o.r.sent||{};if(o.r.st!=='done')return false;if(se.man===1)return true;if(se.man===-1)return false;return !!((se.kakao||se.mms||se.cimg)&&se.vcf);}
+function rWork(k){return KN[k]+(isMv(k)?' 개통':' 매입');}
+function isPhoneUI(){try{return matchMedia('(max-width:600px)').matches||(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches);}catch(e){return false;}}
+var pTab='todo';try{pTab=sessionStorage.getItem('semophone_ptab')||'todo';}catch(e){}
+function pmodeApply(){var st=$('staff');if(!st)return;var on=!isRemoteUrl()&&!isTabletUrl()&&isPhoneUI();st.classList.toggle('pmode',on);st.setAttribute('data-pt',pTab);
+  [].forEach.call(document.querySelectorAll('#pTabs [data-pt]'),function(b){b.classList.toggle('on',b.getAttribute('data-pt')===pTab);});}
+function pSetTab(t){pTab=t;try{sessionStorage.setItem('semophone_ptab',t);}catch(e){}pmodeApply();rRender();try{window.scrollTo(0,0);}catch(e){}}
+function rDevTxt(o,html){var i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]);
+  if(o.err)return html?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':'열 수 없음';
+  if(ps.length){var nm=ps[0][1]||ps[0][0];try{var sp=petSplit(nm);if(sp&&sp.name)nm=sp.name+(sp.cap?' '+sp.cap:'');}catch(e){}
+    return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' · <b>'+won(total(ps))+'원</b>':nm;}
+  if(s.mv&&s.mv.mc)return html?esc(s.mv.mc)+(s.mv.mp?' · '+esc(s.mv.mp):''):s.mv.mc;
+  return '-';}
+function rFilterRows(rows,usePhone){return rows.filter(function(o){var fc=o.r.f==='face';
+  if(rFilter&&(rFilter==='face'?!fc:fc))return false;
+  if(usePhone){if(pTab==='todo'&&!(o.r.st==='done'&&!rProcOk(o)))return false;if(pTab==='done'&&!(o.r.st==='done'&&rProcOk(o)))return false;}
+  else{if(rProc==='todo'&&!(o.r.st==='done'&&!rProcOk(o)))return false;if(rProc==='done'&&!(o.r.st==='done'&&rProcOk(o)))return false;}
+  return true;});}
+function rGroups(rows){var G={},order=[];rows.forEach(function(o){var key=(o.r.f==='face'?'0':'1')+'|'+(KORD.indexOf(rKindOf(o))+10)+'|'+rKindOf(o);if(!G[key]){G[key]=[];order.push(key);}G[key].push(o);});
+  order.sort();return order.map(function(k){var p=k.split('|'),L=G[k].sort(function(a,b){return ((b.r.dt||b.r.ts)||0)-((a.r.dt||a.r.ts)||0);});return {face:p[0]==='0',kind:p[2],rows:L};});}
+function rKindChips(rows){var c={};rows.forEach(function(o){var k=rKindOf(o);c[k]=(c[k]||0)+1;});
+  if(rKind&&!c[rKind])rKind='';
+  var H='<span class="rfl">업무</span><button type="button" data-kf=""'+(rKind?'':' class="on"')+'>전체<b>'+rows.length+'</b></button>';
+  KORD.forEach(function(k){if(c[k])H+='<button type="button" data-kf="'+k+'"'+(rKind===k?' class="on"':'')+'>'+KN[k]+'<b>'+c[k]+'</b></button>';});
+  $('rFilK').innerHTML=H;$('rFilK').classList.toggle('hide',!rows.length);}
+function rRender(){var rows=rRows||[],ph=$('staff')&&$('staff').classList.contains('pmode');
+  var isT=rIsT;$('bTestDel').classList.toggle('hide',!rows.some(isT));rTestToks=rows.filter(isT).map(function(o){return o.t;});
+  var todoN=rows.filter(function(o){return o.r.st==='done'&&!rProcOk(o);}).length;
+  var tn=$('ptN');if(tn){tn.textContent=todoN;tn.classList.toggle('has',todoN>0);}
+  var base=rFilterRows(rows,ph);rKindChips(base);
+  var shown=base.filter(function(o){return !rKind||rKindOf(o)===rKind;});
+  if(ph){pRender(rows,shown);return;}
+  var H='';rGroups(shown).forEach(function(g){H+='<tr class="rgh"><td colspan="7">'+(g.face?'매장 방문':'비대면')+' · '+esc(KN[g.kind]||g.kind)+' ('+g.rows.length+')</td></tr>';H+=g.rows.map(rRowHTML).join('');});
+  $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length?'해당하는 서류가 없어요':'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';}
+function rRowHTML(o){var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]),fc=r.f==='face',exp=!fc&&r.st==='open'&&Date.now()>r.ex,tt=rIsT(o);
+  var st=r.st==='done'?'<span class="rst done">작성 완료</span><br><small>'+esc(hm(new Date(r.dt||r.ts)))+'</small>':(exp?'<span class="rst exp">만료</span>':'<span class="rst open">작성 전</span><br><small>~'+esc(hm(new Date(r.ex)).slice(5))+'</small>');
+  var who=s.name?esc(s.name)+'<br><small>'+esc(s.phone||'')+'</small>':(x.pre&&x.pre.n?'<span style="color:#999">'+esc(x.pre.n)+'</span>':'-');
+  if(s.staff||s.date)who+='<div class="rmeta">'+(s.staff?'담당 '+esc(s.staff):'')+(s.staff&&s.date?' · ':'')+(s.date?'거래일 '+esc(ymdShort(s.date)):'')+'</div>';
+  if(s.flags&&s.flags.length)who+='<div class="rflag">⚠ '+s.flags.map(esc).join('<br>⚠ ')+'</div>';
+  var dev=o.err?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':(ps.length?esc(ps[0][1]||ps[0][0])+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+'<br><b>'+won(total(ps))+'원</b>':'-');
+  if(!o.err&&!ps.length&&s.mv&&s.mv.mc)dev=esc(s.mv.mc)+(s.mv.mp?'<br>'+esc(s.mv.mp):'')+(s.mv.fee?'<br><small style="color:#777">'+esc(s.mv.fee)+'</small>':'');
+  var acts='',noImg=r.img===0;
+  if(r.st==='done'&&!o.err)acts+=rActsHTML(o.t,r,s,fc,noImg);
+  if(r.st==='open'&&!exp&&!o.err)acts+='<button class="btn sub" data-ra="link" data-t="'+o.t+'">링크 복사</button>';
+  if(!(r.st==='done'&&!o.err))acts+='<button class="btn gray" data-ra="del" data-t="'+o.t+'">삭제</button>';
+  var pc='-';if(r.st==='done'){var ok=rProcOk(o);pc='<span class="rpst '+(ok?'ok">처리 끝':'todo">처리할')+'</span><button type="button" class="rptog" data-ra="'+(ok?'pundo':'pdone')+'" data-t="'+o.t+'">'+(ok?'처리할로 돌리기':'처리 끝으로')+'</button>';}
+  return '<tr><td><span class="rbdg '+(fc?'face">매장 방문':'rem">비대면')+'</span>'+(tt?' <span class="rbdg tst">테스트</span>':'')+'<br>'+esc(hm(new Date(r.ts)).slice(5))+'</td><td>'+esc(KN[r.k]||KN.used)+'</td><td>'+dev+'</td><td>'+who+'</td><td>'+st+'</td><td>'+pc+'</td><td>'+acts+'</td></tr>';}
+function pBtn(t,a,label,cls,sent){var did=sent&&sent[a];return '<button type="button" class="btn '+(cls||'sub')+(did?' did':'')+'" data-ra="'+a+'" data-t="'+t+'">'+(did?'✓ ':'')+label+'</button>';}
+function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rKindOf(o),sent=r.sent||{},noImg=r.img===0,ph=!!s.phone,ok=rProcOk(o),t=o.t;
+  var head='<div class="pch"><span class="pn">'+esc(s.name||'손님')+'님</span><span class="rbdg '+(fc?'face">매장 방문':'rem">비대면')+'</span>'+(rIsT(o)?'<span class="rbdg tst">테스트</span>':'')+'</div>'
+    +'<div class="pcw">'+esc(rWork(k))+'</div>'
+    +'<div class="pcd">'+rDevTxt(o,true)+'</div>'
+    +'<div class="pcm"><span>완료 '+esc(hm(new Date(r.dt||r.ts)).slice(5))+'</span>'+(s.staff?' · <span>담당 '+esc(s.staff)+'</span>':'')+(s.phone?' · <span>'+esc(s.phone)+'</span>':'')+'</div>';
+  var mv=isMv(k),dep=fc&&!mv&&s.dep==='sms'&&ph;
+  var SL={kakao:'카톡',mms:'MMS',gshare:'인사말',vcf:'연락처',cimg:'이미지 복사'},sk=Object.keys(SL).filter(function(x){return sent[x];});
+  var info=(dep?'<div class="rdep">💬 입금 확인 문자 요청</div>':'')+(sk.length?'<div class="rsent">✓ '+sk.map(function(x){return SL[x];}).join(' · ')+'</div>':'')+(noImg?'<div class="rnoimg">이미지 보관 기간(7일)이 지나 지웠어요</div>':'');
+  if(o.err)return '<div class="pcard">'+head+'</div>';
+  var A='';
+  /* 매장 방문·비대면 똑같이 4개 (비대면은 비대면 인사말 — rGreetFor) */
+  if(ph){if(!noImg)A+=pBtn(t,'kakao','카톡으로 보내기','kakao',sent);A+=pBtn(t,'vcf','전화번호 저장','',sent);
+    if(!noImg)A+=pBtn(t,'mms','MMS로 보내기','sub',sent);A+=pBtn(t,'gshare','인사말만 보내기','sub',sent);}
+  var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'')+(ph?pBtn(t,'tel','번호 복사','sub'):'')+'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
+  var body=info+(A?'<div class="pacts">'+A+'</div>':'')+'<div class="pacts sm">'+S+'</div>'
+    +'<button type="button" class="pmv" data-ra="'+(ok?'pundo':'pdone')+'" data-t="'+t+'">'+(ok?'↩ 다시 처리할 서류로':'처리 끝으로 보내기 ▶')+'</button>';
+  if(compact)return '<details class="pcard cmp"><summary>'+head+(sk.length?'<div class="rsent">✓ '+sk.map(function(x){return SL[x];}).join(' · ')+'</div>':'')+'</summary>'+body+'</details>';
+  return '<div class="pcard">'+head+body+'</div>';}
+function pRender(all,shown){var H='';
+  if(pTab==='send'){$('pList').innerHTML='';return;}
+  var gs=rGroups(shown.filter(function(o){return o.r.st==='done';}));
+  gs.forEach(function(g){H+='<div class="pgh">'+(g.face?'매장 방문':'비대면')+' · '+esc(KN[g.kind]||g.kind)+' ('+g.rows.length+')</div>'+g.rows.map(function(o){return pCardHTML(o,pTab==='done');}).join('');});
+  if(!H)H='<div class="pempty">'+(pTab==='todo'?'처리할 서류가 없어요 👍<br><small>손님이 서류를 다 쓰면 여기에 떠요</small>':'처리 끝난 서류가 아직 없어요')+'</div>';
+  if(pTab==='todo'){var op=all.filter(function(o){return o.r.st==='open'&&o.r.f!=='face';});
+    if(op.length){H+='<div class="pgh">작성 기다리는 비대면 링크 ('+op.length+')</div>'+op.map(function(o){var s=(o.i&&o.i.x&&o.i.x.pre)||{},exp=Date.now()>o.r.ex;
+      return '<div class="popen"><span style="flex:1 1 auto;min-width:0">'+esc(s.n||'손님')+' · '+esc(KN[o.r.k]||'')+' <small style="color:#999">'+(exp?'만료':'~'+esc(hm(new Date(o.r.ex)).slice(5)))+'</small></span>'+(exp||o.err?'':'<button type="button" class="btn sub" data-ra="link" data-t="'+o.t+'">링크 복사</button>')+'<button type="button" class="btn gray" data-ra="del" data-t="'+o.t+'">삭제</button></div>';}).join('');}}
+  $('pList').innerHTML=H;}
 function rDownload(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);}
 /* v5.10: 완료 서류 보내기 — 폰은 공유(카톡·MMS·연락처), PC는 복사·다운로드 */
 var CAN_SHARE_FILES=(function(){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]}));}catch(e){return false;}})();
@@ -2210,7 +2333,8 @@ function rActsHTML(t,r,s,fc,noImg){var sent=r.sent||{},ph=!!s.phone,mv=isMv(s.ki
     a+='<button class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
     H+='<div class="raflex">'+a+'</div>';}
   return H;}
-function rMark(t,a,b){var now=Date.now(),o={};o[a]=now;var rec=remoteRec[t];if(rec){rec.sent=rec.sent||{};rec.sent[a]=now;}
+function rMark(t,a,b){var now=Date.now(),o={};o[a]=now;var rec=remoteRec[t];if(rec){rec.sent=rec.sent||{};if(rec.sent.man===-1){rec.sent.man=0;o.man=0;}var was=rProcOk({t:t,r:rec});rec.sent[a]=now;
+    if(!was&&rProcOk({t:t,r:rec}))setTimeout(rRender,2500);}
   if(b&&!b.classList.contains('did')){b.classList.add('did');b.textContent='✓ '+b.textContent;}
   RT.mark(t,o).catch(function(){});}
 var rImgCache={};
@@ -2237,6 +2361,7 @@ function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
   .catch(function(e){b.disabled=false;toast('계약서를 못 불러왔어요: '+(e&&e.message||e),5000);});}
 function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAttribute('data-t'),a=b.getAttribute('data-ra'),i=remoteInfo[t]||{},s=i.s||{};
   var fc=(remoteRec[t]||{}).f==='face';
+  if(a==='pdone'||a==='pundo'){var v=a==='pdone'?1:-1,rc=remoteRec[t];if(rc){rc.sent=rc.sent||{};rc.sent.man=v;}RT.mark(t,{man:v}).catch(function(){});toast(v===1?'처리 끝으로 옮겼어요':'처리할 서류로 돌렸어요',2500);rRender();return;}
   if(a==='kakao'||a==='mms'){rShare(t,s,a,b);return;}
   if(a==='gshare'){var gt=rGreetFor(t,s);if(navigator.share){navigator.share({text:gt}).then(function(){rMark(t,a,b);},function(){});}else copyText(gt).then(function(ok){toast(ok?'인사말을 복사했어요':'복사 실패');});return;}
   if(a==='vcf'){rVcf(s);rMark(t,a,b);return;}
@@ -3266,7 +3391,7 @@ staffInit();route();authInit();
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
 window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(location.hash))route();});
-window.__eform={parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
+window.__eform={KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
 })();
 </script>
 <div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div></div><div class="scmsg" id="scMsg">QR이나 바코드를 네모 안에 비춰 주세요</div></div></div>

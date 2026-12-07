@@ -2824,12 +2824,12 @@ function route(){
 }
 /* ---------- v5.0 로그인 화면 ---------- */
 function loginOpen(forTablet){
-  $('lgErr').textContent='';$('lgPw').value='';if(!$('lgEm').value&&FA.email())$('lgEm').value=FA.email().replace(/@semophone\.kr$/,'');
+  $('lgErr').textContent='';$('lgPw').value='';if(!$('lgEm').value&&FA.email())$('lgEm').value=FA.email().replace(/@phonebuyphone\.com$/,'');
   $('loginSub').textContent=forTablet?'매장 태블릿 계정으로 한 번만 로그인해 두면 계속 유지돼요.':'직원 계정으로 로그인해 주세요. 담당자 이름이 자동으로 들어가요.';
   $('lgKeep').parentNode.classList.toggle('hide',!!forTablet);$('lgKeep').checked=true;
   $('lgN').classList.toggle('hide',!forTablet);$('lgN').onclick=function(){$('loginM').classList.add('hide');};
   $('loginM').classList.remove('hide');setTimeout(function(){($('lgEm').value?$('lgPw'):$('lgEm')).focus();},50);
-  function go(){var em=$('lgEm').value.trim().toLowerCase(),pw=$('lgPw').value;if(!em||!pw){$('lgErr').textContent='아이디와 비밀번호를 넣어 주세요';return;}if(em.indexOf('@')<0)em+='@semophone.kr';
+  function go(){var em=$('lgEm').value.trim().toLowerCase(),pw=$('lgPw').value;if(!em||!pw){$('lgErr').textContent='아이디와 비밀번호를 넣어 주세요';return;}if(em.indexOf('@')<0)em+='@phonebuyphone.com';
     $('lgY').disabled=true;$('lgY').textContent='로그인 중…';$('lgErr').textContent='';
     FA.signIn(em,pw,forTablet?true:$('lgKeep').checked).then(function(){$('lgY').disabled=false;$('lgY').textContent='로그인';$('loginM').classList.add('hide');authUI();toast(forTablet?'태블릿이 로그인됐어요':FA.name()+'님, 로그인됐어요');},
       function(e){$('lgY').disabled=false;$('lgY').textContent='로그인';$('lgErr').textContent=e&&e.message||'로그인하지 못했어요';});}

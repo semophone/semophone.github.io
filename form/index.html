@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.20.2</title>
+<title>세모폰 전자서류 v5.21</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -395,6 +395,11 @@ body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
 .kkb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kkb .btn{min-height:58px;font-size:16px;line-height:1.25;white-space:normal}
 .kkx{width:100%;margin-top:10px;min-height:44px}
 .pmore{margin-top:10px}.pmore>summary{list-style:none;cursor:pointer;font-size:14px;color:#888;padding:8px 2px;min-height:40px;display:flex;align-items:center}.pmore>summary::-webkit-details-marker{display:none}.pmore .pmorein{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}.pmore .pmorein button,.pmore .pmorein .pmv{margin:0;flex:0 0 auto;width:auto;min-height:38px;height:auto;padding:6px 12px;font-size:14px;font-weight:400;background:transparent!important;border:1px solid #ddd!important;color:#666!important;box-shadow:none;border-radius:8px}.pmore .pmorein [data-ra="del"]{color:#b3261e!important;border-color:#efc9c6!important}
+.aswarn{position:sticky;top:0;z-index:45;background:#c62828;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:700;word-break:keep-all;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.aswarn .awtx{flex:1 1 auto;min-width:0}.aswarn .awtx small{display:block;font-weight:500;font-size:13.5px;opacity:.92}
+.aswarn.urgent{background:#8e0000;animation:awp 1.6s ease-in-out infinite}@keyframes awp{50%{background:#c62828}}
+.aswarn button{flex:0 0 auto;background:#fff!important;color:#c62828!important;border:0!important;font-weight:800;min-height:40px;padding:4px 16px;border-radius:8px}
+.aswarnp{background:#fdecea;color:#b3261e;border:1px solid #f5c2bd;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px;font-weight:700;word-break:keep-all}
 .rnoimg{display:block;font-size:13px;color:#888;margin-bottom:4px}
 .tghost{display:inline-block;vertical-align:middle;width:5em;height:1.6em;margin-left:2px;padding:0;border:0;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tfill{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -871,7 +876,9 @@ body.remote #idHd{color:var(--o)}
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
   <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 손님 화면에 [예시로 채우기]가 나와요">🧪 테스트 모드</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
+  <div class="aswarn hide" id="asWarn"></div>
   <div class="ptabs" id="pTabs"><button type="button" data-pt="todo" class="on">📥 처리할 서류 <b id="ptN">0</b></button><button type="button" data-pt="done">✅ 처리 완료</button><button type="button" data-pt="send">📝 서류 보내기</button></div>
+  <div class="aswarnp hide" id="asWarnP" style="margin:8px 12px"></div>
   <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">후불 알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
   <div class="wrap">
     <div class="card kdev">
@@ -1274,6 +1281,11 @@ body.remote #idHd{color:var(--o)}
   <div class="kkb"><button class="btn sub" id="kkOpen" type="button">카톡 다시 열기</button><button class="btn kakao" id="kkGo" type="button">보내기</button></div>
   <button class="btn gray kkx" id="kkX" type="button">닫기</button>
 </div></div>
+<div class="modal hide" id="asWarnM"><div class="box" style="max-width:520px;text-align:left;border:3px solid #c62828">
+  <div style="font-size:21px;font-weight:800;color:#c62828;margin-bottom:8px">⚠ 계약서·신분증 자동 저장이 꺼져 있어요</div>
+  <div id="asWarnMTx" style="font-size:16px;line-height:1.6;color:#333;word-break:keep-all"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn gray" id="asWarnLater" type="button">나중에 (30분)</button><button class="btn" id="asWarnOn" type="button" style="background:#c62828;border-color:#c62828">지금 켜기</button></div>
+</div></div>
 <div class="modal hide" id="tstM"><div class="box" style="max-width:420px;text-align:left">
   <div style="font-size:20px;font-weight:800;margin-bottom:6px" id="tstH">🧪 테스트 모드</div>
   <div style="font-size:15px;color:#555;margin-bottom:10px">직원용이에요. 매장 비밀번호를 넣어 주세요.</div>
@@ -1672,7 +1684,7 @@ var Transport=(function(){
    링크 = 주소#r=<토큰>.<열쇠K>. 열쇠는 주소 # 뒤에만 있어 Firebase로는 가지 않아요.
    Firebase: _remote/<토큰> = {ts, ex(만료), st:'open'|'done', k(서류 종류), x(K로 암호화한 서류 정보), kw(예전 서류만 — v5.18부터는 _rkey/<토큰>={kw,ts}, 직원 전용), s?(K로 암호화한 완료 요약), dt?}
              _rfile/<토큰>  = {ts, img(K로 암호화한 계약서), id?(K로 암호화한 신분증 사본)} — 무거운 파일은 따로 두어 목록을 가볍게 */
-var REMOTE_DAYS=7,REMOTE_KEEP=30,IMG_KEEP=7,KEEP5Y=5*365*864e5; /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
+var REMOTE_DAYS=7,REMOTE_KEEP=30,IMG_KEEP=7,IMG_UNSAVED=30,KEEP5Y=5*365*864e5; /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
 var KC=(function(){
   function b64(buf){var u=new Uint8Array(buf),s='',i,ch=0x8000;for(i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s);}
   function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -2226,7 +2238,7 @@ function staffInit(){
   $('vwX').onclick=function(){$('vwM').classList.add('hide');[].forEach.call($('vwImg').querySelectorAll('img'),function(im){try{URL.revokeObjectURL(im.src);}catch(e){}});$('vwImg').innerHTML='';};
   $('vwM').onclick=function(e){if(e.target===this)$('vwX').onclick();};
   try{TX.init();}catch(e){}
-  if(!isRemoteUrl()&&!isTabletUrl()){AS.init();try{GC.init();}catch(e){}rRefresh();RS.open();
+  if(!isRemoteUrl()&&!isTabletUrl()){AS.init();try{asWarnInit();}catch(e){}try{GC.init();}catch(e){}rRefresh();RS.open();
     if(FA.on){setInterval(function(){if(isStaffAcct())RS.open();},50*60000);FA.sub(function(){if(isStaffAcct())RS.open();else RS.close();});}
     setInterval(function(){if(!document.hidden&&!RS.ok())rRefresh();},60000); /* 실시간 연결이 끊겼을 때만 60초마다 */
     document.addEventListener('visibilitychange',function(){if(!document.hidden)rRefresh();});window.addEventListener('focus',function(){rRefresh();});}
@@ -2356,7 +2368,8 @@ function rRefresh(){if(!isStaffAcct())return;if(rBusy){rAgain=true;return;}rBusy
     toks.forEach(function(t){var r=all[t];
       if(gone(r)){RT.del(t).catch(function(){});return;}
       if(r.st==='done'&&(r.dt||r.ts||0)+KEEP5Y<now){RT.del(t).catch(function(){});r.__old=1;return;} /* v5.15: 거래일로부터 5년 지나면 기록 삭제 */
-      if(r.st==='done'&&r.img!==0&&(r.dt||r.ts||0)+IMG_KEEP*864e5<now){RT.dropImg(t).then(function(){r.img=0;}).catch(function(){});r.img=0;}});
+      /* v5.21: PC에 저장된 서류만 7일 뒤 이미지 삭제, 저장 안 된 건 30일까지 보관 (테스트 서류는 아래에서 7일) */
+      if(r.st==='done'&&r.img!==0){var age=now-(r.dt||r.ts||0);if((age>IMG_KEEP*864e5&&AS.isSaved(t,r))||age>IMG_UNSAVED*864e5){if(!AS.isSaved(t,r))try{console.warn('[자동 저장 안 된 서류 이미지 삭제]',t);}catch(e){}RT.dropImg(t).then(function(){r.img=0;}).catch(function(){});r.img=0;}}});
     toks=toks.filter(function(t){return !gone(all[t])&&!all[t].__old;});
     if(!Crypt.pw()){$('rMsgL').textContent=toks.length?'매장 비밀번호를 설정해야 비대면 서류 내용을 볼 수 있어요.':'';}else $('rMsgL').textContent='';
     return Promise.all(toks.map(function(t){return (Crypt.pw()?rInfo(t,all[t]):Promise.reject(new Error('nopw'))).then(function(i){return {t:t,r:all[t],i:i};},function(e){return {t:t,r:all[t],err:e};});}));})
@@ -2367,7 +2380,9 @@ function rRefresh(){if(!isStaffAcct())return;if(rBusy){rAgain=true;return;}rBusy
       if(r.st==='done'&&!remoteSeen[o.t]&&remoteSeen.__init){toast((s2.name||'손님')+' 님 '+(r.f==='face'?'워크인':'비대면')+' 서류 작성 완료',5000);rNewBump();rNotify('📥 새 서류 — '+(s2.name||'손님')+'님',(r.f==='face'?'워크인':'비대면')+' '+(KN[r.k]||'')+' 서류 작성 완료');}
       if(r.st==='done')remoteSeen[o.t]=1;});
     remoteSeen.__init=1;rRows=rows;rRender();try{GC.run(rows);}catch(e){}
-    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!rIsT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});})
+    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&rIsT(o)&&o.r.img!==0&&Date.now()-(o.r.dt||o.r.ts||0)>IMG_KEEP*864e5){RT.dropImg(o.t).catch(function(){});o.r.img=0;}});
+    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!rIsT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});
+    try{asWarnUpdate();}catch(e){}})
   .catch(function(e){$('rMsgL').textContent='서류 목록을 못 불러왔어요: '+(e&&e.message||e)+' (로그인·Firebase 규칙 확인)';})
   .then(function(){rBusy=false;if(rAgain){rAgain=false;rRefresh();}});}
 /* v5.11: 목록 묶음(구분·업무) · 처리 상태 · 폰 처리함 */
@@ -2421,6 +2436,31 @@ function rChips(base){var el=$('rFil');if(!el)return;
   $('rFReset').classList.toggle('hide',!(Object.keys(rSelF).length||Object.keys(rSelK).length));}
 function rGroups(rows){var G={},order=[];rows.forEach(function(o){var ck=kChip(rKindOf(o)),key=(o.r.f==='face'?'0':'1')+'|'+(CORD.indexOf(ck)+10)+'|'+ck;if(!G[key]){G[key]=[];order.push(key);}G[key].push(o);});
   order.sort();return order.map(function(k){var p=k.split('|'),L=G[k].sort(function(a,b){return ((b.r.dt||b.r.ts)||0)-((a.r.dt||a.r.ts)||0);});return {face:p[0]==='0',kind:p[2],rows:L};});}
+/* v5.21: 자동 저장 꺼짐 경고 — PC는 빨간 띠 + 팝업, 폰은 처리함 위 빨간 줄 */
+var asWarnLast=-1;
+function asUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){var r=o.r;return r&&r.st==='done'&&!o.err&&!rIsT(o)&&r.img!==0&&!AS.isSaved(o.t,r);})
+  .map(function(o){var age=now-(o.r.dt||o.r.ts||now);return {o:o,age:age,left:Math.ceil((IMG_UNSAVED*864e5-age)/864e5)};}).sort(function(a,b){return b.age-a.age;});}
+function asWarnUpdate(){var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN_SHARE_FILES;
+  var off=pc&&L.length>0&&!AS.active(),soon=L.filter(function(x){return x.left<=3;}).length,old=L[0];
+  var nmOf=function(x){var s=(x.o.i&&x.o.i.s)||{};return cleanName(s.name||'손님')+'님';};
+  b.classList.toggle('hide',!off);b.classList.toggle('urgent',off&&soon>0);
+  if(off){b.innerHTML='<span class="awtx">⚠ 계약서·신분증 자동 저장이 꺼져 있어요 — 저장 안 된 서류 '+L.length+'건'+(soon?' · <u>곧 지워질 서류 '+soon+'건</u>':'')+'<small>저장하지 않으면 '+IMG_UNSAVED+'일 뒤 서버에서 이미지가 지워져요. 가장 오래된 건: '+esc(nmOf(old))+' (D-'+Math.max(0,old.left)+')</small></span><button type="button" id="asWarnBtn">지금 켜기</button>';
+    $('asWarnBtn').onclick=function(){AS.turnOn();};}
+  /* 폰: 10분 넘게 저장 안 된 건만 (PC가 저장할 시간) */
+  var pw=$('asWarnP');if(pw){var LP=L.filter(function(x){return x.age>10*60000;});pw.classList.toggle('hide',!(CAN_SHARE_FILES&&LP.length));
+    if(LP.length)pw.innerHTML='⚠ PC 자동 저장이 안 된 서류 '+LP.length+'건<br><span style="font-weight:500">매장 PC에서 직원 페이지를 열어 주세요</span>';}
+  /* 팝업: 처음 · 건수가 늘 때 (나중에 = 30분) */
+  var m=$('asWarnM');if(!m)return;
+  if(!off){m.classList.add('hide');asWarnLast=L.length;return;}
+  var snz=0;try{snz=+sessionStorage.getItem('semophone_aswarn_snz')||0;}catch(e){}
+  if((asWarnLast<0||L.length>asWarnLast)&&Date.now()>snz){
+    $('asWarnMTx').innerHTML='저장 안 된 서류가 <b style="color:#c62828">'+L.length+'건</b> 있어요.'+(soon?' 그중 <b style="color:#c62828">'+soon+'건은 곧 지워져요.</b>':'')+'<br>이미지는 저장되지 않으면 '+IMG_UNSAVED+'일 뒤 서버에서 지워져요.<br>가장 오래된 건: <b>'+esc(nmOf(old))+'</b> (D-'+Math.max(0,old.left)+')';
+    m.classList.remove('hide');
+    try{var lt=+localStorage.getItem('semophone_aswarn_ntf')||0;if(Date.now()-lt>3600000){rNotify('⚠ 자동 저장 꺼짐','저장 안 된 서류 '+L.length+'건 — PC 직원 페이지에서 [지금 켜기]');localStorage.setItem('semophone_aswarn_ntf',String(Date.now()));}}catch(e){}}
+  asWarnLast=L.length;}
+function asWarnInit(){var m=$('asWarnM');if(!m)return;
+  $('asWarnLater').onclick=function(){try{sessionStorage.setItem('semophone_aswarn_snz',String(Date.now()+30*60000));}catch(e){}m.classList.add('hide');};
+  $('asWarnOn').onclick=function(){m.classList.add('hide');AS.turnOn();};}
 function rRender(){var rows=rRows||[],ph=$('staff')&&$('staff').classList.contains('pmode');
   var isT=rIsT;$('bTestDel').classList.toggle('hide',!rows.some(isT));rTestToks=rows.filter(isT).map(function(o){return o.t;});
   var todoN=rows.filter(function(o){return o.r.st==='done'&&!rProcOk(o);}).length;
@@ -2738,7 +2778,7 @@ function copyImage(blob){
   return toPng(blob).then(function(png){return navigator.clipboard.write([new ClipboardItem({'image/png':png})]);}).then(function(){return true;},function(){return false;});}
 /* v4.5: PC 자동 저장 (File System Access API — 크롬·엣지) */
 var AS=(function(){
-  var DB='semophone_fs',ST='h',LSK='semophone_autosaved',dir=null,perm='',busy={};
+  var DB='semophone_fs',ST='h',LSK='semophone_autosaved',dir=null,perm='',busy={},resaveAll=false;
   var ok=typeof window.showDirectoryPicker==='function'&&!!window.indexedDB;
   function idb(mode,fn){return new Promise(function(res,rej){var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST);};
     r.onerror=function(){rej(r.error);};r.onsuccess=function(){var tx=r.result.transaction(ST,mode),os=tx.objectStore(ST),q=fn(os);tx.oncomplete=function(){res(q&&q.result);r.result.close();};tx.onerror=function(){rej(tx.error);};};});}
@@ -2748,12 +2788,12 @@ var AS=(function(){
     if(!ok){$('bAsPick').style.display='none';$('asStat').textContent='이 브라우저에선 안 돼요';$('asHint').textContent='크롬이나 엣지에서 열면 작성 완료된 서류를 폴더에 자동 저장할 수 있어요';return;}
     $('bAsPerm').style.display=dir&&perm!=='granted'?'':'none';$('bAsOff').style.display=dir?'':'none';
     $('bAsPick').textContent=dir?'폴더 바꾸기':'저장 폴더 지정';
-    $('asStat').textContent=!dir?'꺼짐':(perm==='granted'?'「'+dir.name+'」 폴더 — 켜짐':'「'+dir.name+'」 폴더 — 허용 필요 (아래 버튼)');}
+    $('asStat').textContent=!dir?'꺼짐':(perm==='granted'?'「'+dir.name+'」 폴더 — 켜짐':'「'+dir.name+'」 폴더 — 허용 필요 (아래 버튼)');try{asWarnUpdate();}catch(e){}}
   function check(){if(!dir){perm='';ui();return Promise.resolve();}
     return Promise.resolve(dir.queryPermission?dir.queryPermission({mode:'readwrite'}):'granted').then(function(p){perm=p;ui();},function(){perm='prompt';ui();});}
   function init(){if(!$('asBar'))return;ui();if(!ok)return;
     idb('readonly',function(os){return os.get('dir');}).then(function(h){dir=h||null;return check();}).catch(function(){ui();});
-    $('bAsPick').onclick=function(){window.showDirectoryPicker({mode:'readwrite',id:'semophone-remote'}).then(function(h){dir=h;perm='granted';try{localStorage.removeItem(LSK);}catch(e){} /* v5.20.2: 폴더를 새로 정하면 그 폴더에 다시 저장 */return idb('readwrite',function(os){return os.put(h,'dir');});})
+    $('bAsPick').onclick=function(){window.showDirectoryPicker({mode:'readwrite',id:'semophone-remote'}).then(function(h){dir=h;perm='granted';resaveAll=true;try{localStorage.removeItem(LSK);}catch(e){} /* v5.20.2: 폴더를 새로 정하면 그 폴더에 다시 저장 */return idb('readwrite',function(os){return os.put(h,'dir');});})
       .then(function(){ui();toast('자동 저장 폴더를 정했어요');rRefresh();}).catch(function(e){if(!(e&&e.name==='AbortError'))toast('폴더 지정 실패: '+(e&&e.message||e));});};
     $('bAsPerm').onclick=function(){if(!dir)return;dir.requestPermission({mode:'readwrite'}).then(function(p){perm=p;ui();if(p==='granted'){toast('자동 저장을 다시 켰어요');rRefresh();}});};
     $('bAsOff').onclick=function(){dir=null;perm='';idb('readwrite',function(os){return os.delete('dir');}).catch(function(){});ui();toast('자동 저장을 껐어요');};}
@@ -2762,17 +2802,21 @@ var AS=(function(){
   /* v5.20: 월 폴더(2026-12) 자동 생성, 파일명 '이승욱_점프2매입_261207_계약서' (연락처 이름 규칙과 동일), 같은 이름이 있으면 _2, _3 */
   function exists(d,n){return d.getFileHandle(n).then(function(){return true;},function(){return false;});}
   function freeBase(d,base,ext){var i=1;function tryN(){var b=i===1?base:base+'_'+i;return exists(d,b+'_계약서'+ext).then(function(x){if(x&&i<50){i++;return tryN();}return b;});}return tryN();}
-  function save(t,r,s){if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;busy[t]=1;
+  function isSaved(t,r){return !!((r&&r.sent&&r.sent.save)||saved()[t]);}
+  function save(t,r,s){if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;if(!resaveAll&&r&&r.sent&&r.sent.save)return;busy[t]=1;
     var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'년 '+pad(d0.getMonth()+1)+'월';
     var v2=String(s.vcf2||s.vcf||(nm+'님 '+String(d0.getFullYear()).slice(2)+pad(d0.getMonth()+1)+pad(d0.getDate())));
     var base0=v2.replace(/[\\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_'),ext=(s.mime==='image/jpeg'?'.jpg':'.png'),md,base;
     dir.getDirectoryHandle(mon,{create:true}).then(function(h){md=h;return freeBase(md,base0,ext);}).then(function(b){base=b;return rFile(t,'img');})
     .then(function(buf){return write(base+'_계약서'+ext,new Blob([buf],{type:s.mime||'image/png'}),md);})
     .then(function(){return s.idm?rFile(t,'id').then(function(buf){return write(base+'_신분증.jpg',new Blob([buf],{type:'image/jpeg'}),md);}):null;})
-    .then(function(){mark(t);toast(nm+' 님 서류를 「'+dir.name+'\\'+mon+'」 폴더에 자동 저장했어요',4000);},
+    .then(function(){mark(t);var now=Date.now();r.sent=r.sent||{};r.sent.save=now;RT.mark(t,{save:now}).catch(function(){});try{asWarnUpdate();}catch(e){}toast(nm+' 님 서류를 「'+dir.name+'\\'+mon+'」 폴더에 자동 저장했어요',4000);},
       function(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){perm='prompt';ui();}else toast('자동 저장 실패: '+(e&&e.message||e));})
     .then(function(){delete busy[t];});}
-  return {init:init,save:save,test:{set:function(h){dir=h;perm='granted';ui();},saved:saved}};
+  function active(){return ok&&!!dir&&perm==='granted';}
+  function turnOn(){if(!ok){toast('이 브라우저에선 자동 저장이 안 돼요. 크롬이나 엣지로 열어 주세요',6000);return;}
+    if(dir&&perm!=='granted'){$('bAsPerm').click();return;}$('bAsPick').click();}
+  return {init:init,save:save,active:active,turnOn:turnOn,isSaved:isSaved,supported:function(){return ok;},test:{set:function(h){dir=h;perm='granted';ui();},setPrompt:function(h){dir=h;perm='prompt';ui();},clear:function(){dir=null;perm='';ui();},saved:saved}};
 })();
 function rCompare(t){var i=remoteInfo[t]||{},s=i.s||{},x=i.x||{},v=x.v||{},d=s.det||null,K=remoteKeys[t];if(!K)return;
   var ps=realP(v.p||[]),tot=ps.length?total(ps):(+s.total||0);
@@ -3785,7 +3829,7 @@ staffInit();route();authInit();
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
 window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(location.hash))route();});
-if(/[?&]debug=1\b/.test(location.search))window.__eform={RS:RS,GC:GC,setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,remoteInfo:remoteInfo,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
+if(/[?&]debug=1\b/.test(location.search))window.__eform={RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,remoteInfo:remoteInfo,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
 })();
 </script>
 <div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div></div><div class="scmsg" id="scMsg">QR이나 바코드를 네모 안에 비춰 주세요</div></div></div>

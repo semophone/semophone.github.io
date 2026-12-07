@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.12.1</title>
+<title>세모폰 전자서류 v5.12.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2220,7 +2220,8 @@ function rRefresh(){if(rBusy){rAgain=true;return;}rBusy=true;
     if(!Crypt.pw()){$('rMsgL').textContent=toks.length?'매장 비밀번호를 설정해야 비대면 서류 내용을 볼 수 있어요.':'';}else $('rMsgL').textContent='';
     return Promise.all(toks.map(function(t){return (Crypt.pw()?rInfo(t,all[t]):Promise.reject(new Error('nopw'))).then(function(i){return {t:t,r:all[t],i:i};},function(e){return {t:t,r:all[t],err:e};});}));})
   .then(function(rows){
-    rows.forEach(function(o){remoteRec[o.t]=o.r;});
+    rows.forEach(function(o){remoteRec[o.t]=o.r;try{var ss=o.i&&o.i.s;if(ss&&!o.err){var v=(o.i.x&&o.i.x.v)||{},ps=realP(v.p||[]),d=new Date(o.r.dt||o.r.ts||Date.now()),ymd=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate()),k=ss.kind||o.r.k;
+      ss.vcf2=isMv(k)?(ss.name||'손님')+'님 '+mvShort((ss.mv&&ss.mv.mc)||v.mc)+'개통 '+ymd:(ss.name||'손님')+'님 '+(ps.length?shortModel(ps[0][1]||ps[0][0])+(ps.length>1?'외':''):'')+'매입 '+ymd;}}catch(e){}});
     rows.forEach(function(o){var r=o.r,s2=(o.i&&o.i.s)||{};
       if(r.st==='done'&&!remoteSeen[o.t]&&remoteSeen.__init){toast((s2.name||'손님')+' 님 '+(r.f==='face'?'매장 방문':'비대면')+' 서류 작성 완료',5000);rNewBump();}
       if(r.st==='done')remoteSeen[o.t]=1;});
@@ -2348,7 +2349,7 @@ function rImgBlob(t,s){if(rImgCache[t])return Promise.resolve(rImgCache[t]);
 function rGreetFor(t,s){var fc=(remoteRec[t]||{}).f==='face';return fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name);}
 function rPaidText(s){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(s.name||'')+' 고객님, 판매금액 '+won(s.total||0)+'원 입금 완료했습니다.\n이용해 주셔서 감사합니다.\n건강하시고 또 뵙겠습니다.\n\n'+INTRO_TEXT;}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
-function rVcf(s){var n=new Date(),nm=s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())),tel=s.phone||'';
+function rVcf(s){var n=new Date(),nm=s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())),tel=s.phone||'';
   /* v5.12.1: 안드로이드는 연락처 앱 '새 연락처' 화면을 이름·번호 채워서 바로 열기 (저장 한 번) */
   if(/Android/i.test(navigator.userAgent)){
     var u='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name='+encodeURIComponent(nm)+';S.phone='+encodeURIComponent(tel)+';i.phone_type=2;end';
@@ -2388,7 +2389,7 @@ var GC=(function(){
   function off(){ls(FK,null);ls(EK,null);email='';try{sessionStorage.removeItem(TK);}catch(e){}
     try{if(tok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tok,function(){});}catch(e){}
     tok=null;exp=0;ui();msg('');toast('구글 연락처 자동 저장을 껐어요',2500);}
-  function nameOf(s){var n=new Date();return s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()));}
+  function nameOf(s){var n=new Date();return s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()));}
   function create(s){return fetch('https://people.googleapis.com/v1/people:createContact?personFields=names',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},
       body:JSON.stringify({names:[{unstructuredName:nameOf(s)}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]})})
     .then(function(x){if(x.status===401){tok=null;exp=0;try{sessionStorage.removeItem(TK);}catch(e){}var er=new Error('auth');er.code=401;throw er;}
@@ -3275,8 +3276,9 @@ function shareOut(kind){
   });}
 /* 연락처 저장 이름: "홍길동님 S26U매입 261203" (v2.2) */
 function shortModel(t){t=String(t||'').replace(/\(.*?\)/g,' ').replace(/갤럭시|galaxy/gi,' ').replace(/\d+\s*(GB|TB|기가|테라)\b/gi,' ').replace(/(블랙|화이트|실버|그레이|블루|그린|핑크|퍼플|골드|레드|옐로우|티타늄\S*|색상\S*)/g,' ');
+  var ip=/아이폰|iphone/i.test(t);
   t=t.replace(/울트라|ultra/gi,'U').replace(/프로\s*맥스|pro\s*max/gi,'PM').replace(/플러스|plus|\+/gi,'+').replace(/프로|pro/gi,'P').replace(/아이폰|iphone/gi,'').replace(/(^|\s)Z\s*(?=플립|폴드|flip|fold)/gi,'$1');
-  t=t.replace(/\s+/g,'').toUpperCase();return t.slice(0,10)||'폰';}
+  t=t.replace(/\s+/g,'').toUpperCase();if(ip)t='i'+t;return t.slice(0,10)||'폰';}
 function vcfName(){var n=new Date(),ps=(D&&D.p)||[],m=ps.length?shortModel(ps[0][1]||ps[0][0]):'';
   if(ps.length>1)m+='외';
   if(isMv(KIND))return (C.name||'')+'님 '+mvShort(D&&D.mc)+'개통 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());

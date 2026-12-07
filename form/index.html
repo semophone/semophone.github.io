@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.19.2</title>
+<title>세모폰 전자서류 v5.19.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -851,10 +851,11 @@ body.remote #idHd{color:var(--o)}
 .pcard.cmp .pc8 .c8{min-height:22px}
 .pcard .pch .pn .psl{color:#bbb;font-weight:400;margin:0 2px}
 .pcard .pch .pn .ptel{color:var(--o);text-decoration:none;font-weight:800;white-space:nowrap}
-.racct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;padding:6px 8px;background:#fff7f1;border:1px solid #f3d9c6;border-radius:8px;font-size:14px;word-break:keep-all}
+.racct{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;background:#fff7f1;border:1px solid #f3d9c6;border-radius:8px;font-size:14px;word-break:keep-all}
 .racct .rab{font-weight:700;color:#555;white-space:nowrap}.racct .ran{font-weight:800;font-size:15px;letter-spacing:.3px;white-space:nowrap;font-variant-numeric:tabular-nums}.racct .rah{color:#666;white-space:nowrap}.racct .rawarn{color:#c62828;font-size:12px}
-.racct .racb{margin-left:auto;min-height:34px!important;padding:2px 10px!important;font-size:13.5px!important}
-#rList .racct{font-size:13px;padding:4px 6px}#rList .racct .ran{font-size:13.5px}#rList .racct .racb{margin-left:0}
+.racct .rainfo{flex:1 1 auto;min-width:0;line-height:1.35}.racct .ra1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92em;color:#666}
+.racct .racb{flex:0 0 auto;white-space:nowrap;margin-left:auto;min-height:34px!important;padding:2px 10px!important;font-size:13.5px!important}
+#rList .racct{font-size:13px;padding:4px 6px}#rList .racct .ran{font-size:13.5px}#rList .racct .racb{margin-left:auto}
 .vwbox{max-width:820px!important;width:100%;padding:12px!important;text-align:left!important}.vwh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.vwh b{font-size:17px;word-break:keep-all}
 .vwimg{max-height:80vh;overflow:auto;background:#f4f4f4;border-radius:8px;text-align:center}.vwimg img{width:100%;height:auto;display:block}
 #txBox .txhelp{font-size:13px;color:#666;line-height:1.6;margin:6px 0 8px;word-break:keep-all}#txBox code{background:#f3ece7;border-radius:4px;padding:0 4px;font-size:12.5px}
@@ -2652,7 +2653,7 @@ function rKakaoGo(t,s,b){var bl=rImgCache[t];if(!bl){toast('이미지 준비 중
 /* v5.17: 손님 계좌(은행·예금주·계좌번호) + UPM 서식 */
 function rAcctOf(s){var d=s&&s.det;if(!d||!d.acct)return null;var hd=d.holder||{};return {bank:d.bank||'',acct:String(d.acct||''),holder:hd.name||s.name||'',diff:!!(hd.diff||hd.minor)};}
 function rAcctHTML(t,s){var a=rAcctOf(s);if(!a)return '';
-  return '<div class="racct"><span class="rab">'+esc(a.bank||'은행?')+'</span> <span class="ran">'+esc(a.acct)+'</span> <span class="rah">'+esc(a.holder)+(a.diff?' <b class="rawarn">예금주 다름</b>':'')+'</span><button type="button" class="btn sub racb" data-ra="acct" data-t="'+esc(t)+'">계좌번호 복사</button></div>';}
+  return '<div class="racct"><div class="rainfo"><div class="ra1"><span class="rab">'+esc(a.bank||'은행?')+'</span> · <span class="rah">'+esc(a.holder)+'</span>'+(a.diff?' <b class="rawarn">예금주 다름</b>':'')+'</div><div class="ran">'+esc(a.acct)+'</div></div><button type="button" class="btn sub racb" data-ra="acct" data-t="'+esc(t)+'">계좌번호 복사</button></div>';}
 function rUpmText(t,s){var fc=(remoteRec[t]||{}).f==='face',d=s.det||{},b=d.birth?fmtBirth(d.birth):'';
   return [cleanName(s.name||''),b,s.phone||''].join('/ ')+'\n'+(fc?'매장방문':'택배')+'/ 계좌이체';}
 function rKakao(t,s,b){

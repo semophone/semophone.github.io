@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.13.2</title>
+<title>세모폰 전자서류 v5.13.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2412,6 +2412,8 @@ var GC=(function(){
             var isT=/^테스트 /.test(pName(p));if(!!test!==isT)return;seen[p.resourceName]=1;hits.push(p);});});});},Promise.resolve())
       .then(function(){if(!hits.length)return null;for(var k=0;k<hits.length;k++)if(PAT.test(pName(hits[k])))return hits[k];return hits[0];});});}
   function saveP(s){var nm=nameOf(s);
+    /* v5.13.3: 테스트 번호 010-0000-0000은 실제 저장 없이 저장됨 표시만 */
+    if(nd(s.phone)==='01000000000')return Promise.resolve({act:'skip',name:nm});
     return search(s.phone,!!s.test).then(function(p){
       if(!p)return api('people:createContact?personFields=names',{method:'POST',body:{names:[{unstructuredName:nm}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]}}).then(function(){return {act:'create',name:nm};});
       var old=pName(p),lines=pMemo(p).split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
@@ -2429,7 +2431,7 @@ var GC=(function(){
   function done(t,rec,res){var now=Date.now();rec.sent=rec.sent||{};rec.sent.vcf=now;rec.sent.gsave=1;if(rec.sent.man===-1)rec.sent.man=0;
     RT.mark(t,{vcf:now,gsave:1}).catch(function(){});try{rRender();}catch(e){}return res;}
   function errMsg(e){if(e.code===401){ui();return '구글 연결이 만료됐어요. [다시 연결]을 눌러 주세요.';}if(e.code===403||e.code===429)return '구글이 잠시 저장을 막았어요 ('+e.code+'). 잠시 뒤 다시 해 주세요.';if(e.code===400||e.code===404)return '구글 연락처가 저장을 거절했어요 ('+e.code+').';return '연락처 저장 실패 ('+(e.message||e)+')';}
-  function resTxt(r){return r.act==='update'?r.name+' (이름 갱신, 지난 거래는 메모에)':r.act==='memo'?r.name+' (기존 연락처 메모에 거래 추가)':r.act==='same'?r.name+' (이미 저장돼 있음)':r.name;}
+  function resTxt(r){return r.act==='update'?r.name+' (이름 갱신, 지난 거래는 메모에)':r.act==='memo'?r.name+' (기존 연락처 메모에 거래 추가)':r.act==='same'?r.name+' (이미 저장돼 있음)':r.act==='skip'?r.name+' (테스트 번호라 실제 저장은 안 했어요)':r.name;}
   function saveDoc(t,s,b){var rec=remoteRec[t];if(!rec||!s.phone){toast('번호가 없어 저장할 수 없어요',3000);return;}
     var go=function(){if(b)b.disabled=true;inflight[t]=1;return serial(function(){return saveP(s);}).then(function(r){delete inflight[t];if(b)b.disabled=false;done(t,rec,r);msg('');toast('연락처 저장: '+resTxt(r)+'\n카톡 → 친구 관리 → 친구 목록 새로고침(↻) 후 보내세요',6000);},
       function(e){delete inflight[t];if(b)b.disabled=false;var m=errMsg(e);msg(m);toast(m,5000);});};

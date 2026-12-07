@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.22.3</title>
+<title>세모폰 전자서류 v5.22.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -587,6 +587,8 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .mvfee{margin:10px 0 4px;padding:10px 12px;border:1px solid #eadfd7;border-radius:10px;background:#fffaf6;font-size:15px}
 .mvfee .mfr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
 .mvfee .mfl{min-width:3.5em}
+@media (max-width:600px){.mvfee .mfl{flex:0 0 100%}.mvfee .mfc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 100%}.mvfee .mfc button{padding:0 2px!important;font-size:14.5px!important;letter-spacing:-.3px}}
+@media (max-width:380px){.mvfee .mfc button{font-size:13px!important}}
 .mvfee .mfa{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .mvfee .mfa input{width:7em;height:38px;text-align:right;font-size:16px}
 .mvfee .mfc{display:inline-flex;flex-wrap:wrap;gap:6px}
@@ -961,13 +963,13 @@ body.remote #idHd{color:var(--o)}
       <div class="mode">비워 두면 계약서에 빈칸으로 나가요. 미개봉·유심기변은 기기마다 IMEI가 있어야 보낼 수 있어요.</div>
     </div>
     <div class="card kmvno">
-      <h2>1. 알뜰폰 개통 정보 <span id="mvKindL" style="color:var(--o)"></span></h2>
+      <h2><span id="mvTitleL">1. 알뜰폰 개통 정보</span> <span id="mvKindL" style="color:var(--o)"></span></h2>
       <div class="row">
         <label>통신사<select id="mvC"></select></label>
         <label>요금제<select id="mvP" style="min-width:320px"></select></label>
       </div>
       <div class="mvfee" id="mvFeeBox">
-        <div class="mfr"><b class="mfl">가입비</b><span class="mfa"><input id="mvJA" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="직접 입력">원</span>
+        <div class="mfr"><b class="mfl">가입비</b><span class="mfc" id="mvJC"></span><span class="mfa"><input id="mvJA" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="직접 입력">원</span>
           <label class="mfx"><input type="checkbox" id="mvJ"> 면제</label></div>
         <div class="mfr"><b class="mfl">유심</b><span class="mfc" id="mvUC"></span><span class="mfa"><input id="mvUA" inputmode="numeric" maxlength="7" autocomplete="off">원</span>
           <label class="mfx"><input type="checkbox" id="mvU"> 면제</label></div>
@@ -1445,6 +1447,7 @@ var MV_PLAN=[["프리티(SK) 선불", "절약", 4950, "1.98원/초", "22원/건"
 var MV_FEE={'M모바일':{j:7200,c:'스마트신청서 · 243일 이상 유지 · 캐치콜플러스 가입(월 880원) 시 가입비·유심비 면제 (개통월 포함 4번째 달 말일까지 유지)'},
   '7모바일':{j:9900,c:'184일 이상 유지 시 가입비·유심비 면제'},'U+유모바일':{j:14400,c:'184일 이상 유지 시 가입비·유심비 면제'},'헬로모바일':{j:14400,c:'216일 이상 유지 시 가입비·유심비 면제'}};
 var MV_USIM=[['유심',6600],['유심',8800],['eSIM',2750]];
+var MV_JOIN=[7200,9900,14400]; /* v5.22.3: 가입비 칩 */
 var PRE_FEE={fj:14400,fu:'유심',fua:6600}; /* 선불: 둘 다 항상 면제 */
 var CARRIERS=['SKT','KT','LGU+','알뜰폰'];
 var BANKS=['국민','신한','우리','하나','농협','IBK기업','카카오뱅크','토스뱅크','케이뱅크','새마을금고','우체국','SC제일','수협','신협','iM뱅크(대구)','부산','경남','광주','전북','기타 직접입력'];
@@ -2093,7 +2096,7 @@ function mvCarOpts(){var pre=SK==='prepaid',cur=$('mvC').value;var L=MV_CAR.filt
   $('mvC').innerHTML='<option value="">통신사</option>'+L.map(function(x){return '<option>'+esc(x[0])+'</option>';}).join('');
   if(L.some(function(x){return x[0]===cur;}))$('mvC').value=cur;
   try{mvPlanOpts();mvPrevUpd();}catch(e){}
-  if($('mvKindL'))$('mvKindL').textContent=pre?'· 선불':'· 후불';
+  if($('mvKindL'))$('mvKindL').textContent=pre?'':'· 후불';if($('mvTitleL'))$('mvTitleL').textContent=pre?'1. 선불폰 개통 정보':'1. 알뜰폰 개통 정보';
   try{mvFeeUi(true);mvPrevUpd();}catch(e){}}
 function mvPlanOpts(){var mc=$('mvC').value,cur=$('mvP').value;
   var ps=MV_PLAN.filter(function(x){return x[0]===mc;});
@@ -2104,7 +2107,10 @@ function mvFeeUi(fromCar){var pre=SK==='prepaid';show('mvFeeBox',!pre);show('mvP
   var mc=$('mvC').value,f=MV_FEE[mc];
   if(fromCar){$('mvJA').value=f?won(f.j):'';}
   $('mvCond').textContent=f?'면제 조건: '+f.c:(mc?'이 통신사는 가입비를 직접 넣어 주세요.':'');
+  mvJChips();
   $('mvUC').innerHTML=MV_USIM.map(function(u,i){return '<button type="button" data-u="'+i+'" class="'+(i===mvUK?'on':'')+'">'+u[0]+' '+won(u[1])+'원</button>';}).join('');}
+function mvJChips(){var v=+String($('mvJA').value).replace(/\D/g,'')||0;
+  $('mvJC').innerHTML=MV_JOIN.map(function(a){return '<button type="button" data-j="'+a+'" class="'+(a===v?'on':'')+'">'+won(a)+'원</button>';}).join('');}
 function mvFeeData(){if(SK==='prepaid')return {fj:PRE_FEE.fj,fu:PRE_FEE.fu,fua:PRE_FEE.fua,mj:1,mu:1};
   var j=String($('mvJA').value).replace(/\D/g,''),u=String($('mvUA').value).replace(/\D/g,'');
   return {fj:j===''?null:+j,fu:MV_USIM[mvUK][0],fua:u===''?MV_USIM[mvUK][1]:+u,mj:$('mvJ').checked?1:0,mu:$('mvU').checked?1:0};}
@@ -2188,7 +2194,8 @@ function staffInit(){
   mvCarOpts();
   $('mvC').onchange=function(){mvPlanOpts();mvFeeUi(true);mvPrevUpd();};
   $('mvUC').onclick=function(e){var b=e.target.closest('[data-u]');if(!b)return;mvUK=+b.getAttribute('data-u');$('mvUA').value=won(MV_USIM[mvUK][1]);mvFeeUi();mvPrevUpd();};
-  ['mvJA','mvUA'].forEach(function(id){$(id).addEventListener('input',function(){var v=this.value.replace(/\D/g,'');this.value=v?won(+v):'';mvPrevUpd();});});
+  ['mvJA','mvUA'].forEach(function(id){$(id).addEventListener('input',function(){var v=this.value.replace(/\D/g,'');this.value=v?won(+v):'';if(id==='mvJA')mvJChips();mvPrevUpd();});});
+  $('mvJC').onclick=function(e){var b=e.target.closest('[data-j]');if(!b)return;$('mvJA').value=won(+b.getAttribute('data-j'));mvJChips();mvPrevUpd();};
   ['mvJ','mvU'].forEach(function(id){$(id).addEventListener('change',mvPrevUpd);});
   $('mvUA').value=won(MV_USIM[mvUK][1]);mvFeeUi(true);$('mvP').onchange=mvPrevUpd;$('sDate').addEventListener('change',mvPrevUpd);
   mvPlanOpts();

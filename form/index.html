@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.16</title>
+<title>세모폰 전자서류 v5.16.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2568,6 +2568,12 @@ var GC=(function(){
     ui();setInterval(function(){if(on())ui();},60000);}
   return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade}};
 })();
+function openKakaoApp(){/* v5.16.1: 안드로이드 크롬·홈화면 앱은 kakaotalk:// 를 조용히 무시함 → intent:// 로 카톡 앱을 직접 엶 */
+  var and=/Android/i.test(navigator.userAgent),url=and?'intent://main#Intent;scheme=kakaotalk;package=com.kakao.talk;end':'kakaotalk://main';
+  var t=setTimeout(function(){if(!document.hidden)toast('카톡이 안 열리면 홈 화면에서 카톡을 직접 열어 주세요',4000);},2000);
+  document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v);}});
+  try{var a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
+  catch(e){try{location.href=url;}catch(e2){clearTimeout(t);toast('카톡을 열지 못했어요. 직접 열어 주세요',4000);}}}
 function kSkipKey(){var d=new Date();return 'semophone_kk_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
 function rKakaoGo(t,s,b){var bl=rImgCache[t];if(!bl){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(){});return;}
   var txt=rGreetFor(t,s);copyText(txt);
@@ -2581,7 +2587,7 @@ function rKakao(t,s,b){
   var skip=false;try{skip=localStorage.getItem(kSkipKey())==='1';}catch(e){}
   if(skip){rKakaoGo(t,s,b);return;}
   var m=$('kkM');$('kkSkip').checked=false;m.classList.remove('hide');
-  $('kkOpen').onclick=function(){try{location.href='kakaotalk://';}catch(e){toast('카톡을 열지 못했어요. 직접 열어 주세요',4000);}};
+  $('kkOpen').onclick=openKakaoApp;
   $('kkGo').onclick=function(){if($('kkSkip').checked){try{localStorage.setItem(kSkipKey(),'1');}catch(e){}}m.classList.add('hide');rKakaoGo(t,s,b);};
   $('kkX').onclick=function(){m.classList.add('hide');};}
 function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');

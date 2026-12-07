@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.22.1</title>
+<title>세모폰 전자서류 v5.22.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2154,7 +2154,8 @@ function pwDialog(){
     Crypt.setPw(v);$('pwm').classList.add('hide');pwRefresh();toast(v?'매장 비밀번호를 이 기기에 저장했어요':'매장 비밀번호를 지웠어요');};}
 function staffInit(){
   $('sDate').value=ymd(new Date());
-  $('sMode').textContent='전달 방식: '+Transport.mode;
+  /* v5.22.2: 서버 주소는 화면에 안 보이게 — ?debug=1일 때만 */
+  if(/[?&]debug=1/.test(location.search))$('sMode').textContent='전달 방식: '+Transport.mode;else{$('sMode').textContent='';$('sMode').style.display='none';}
   $('dlBank').innerHTML=BANKS.filter(function(b){return b!==ETC;}).map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
   $('paste').addEventListener('paste',function(){setTimeout(parsePaste,30);});
   $('bParse').onclick=parsePaste;

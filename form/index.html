@@ -1089,7 +1089,9 @@ var FIREBASE_PATH='pending/s786505b49ab501d3';
 /* v5.0 직원 로그인 (Firebase Authentication) — Firebase 콘솔 → 프로젝트 설정 → 일반의 '웹 API 키'를 넣으면 켜져요.
    비워 두면 로그인 없이 예전처럼 동작해요. 계정 이메일 앞부분(@ 앞)으로 담당자 이름을 정해요. */
 var FIREBASE_API_KEY='';
-var STAFF_NAMES={yongmin:'이용민',sujin:'최수진',sumin:'이수민'};
+var STAFF_NAMES={yongmin:'이용민',leeyongmin:'이용민',sujin:'최수진',sumin:'이수민'};
+/* 로그인 아이디 → 실제 계정 이메일 (여기 없으면 아이디@phonebuyphone.com) */
+var LOGIN_ALIAS={yongmin:'leeyongmin@phonebuyphone.com'};
 </script>
 
 <script>
@@ -2824,12 +2826,12 @@ function route(){
 }
 /* ---------- v5.0 로그인 화면 ---------- */
 function loginOpen(forTablet){
-  $('lgErr').textContent='';$('lgPw').value='';if(!$('lgEm').value&&FA.email())$('lgEm').value=FA.email().replace(/@phonebuyphone\.com$/,'');
+  $('lgErr').textContent='';$('lgPw').value='';if(!$('lgEm').value&&FA.email())$('lgEm').value=(function(e){for(var k in LOGIN_ALIAS)if(LOGIN_ALIAS[k]===e)return k;return e.replace(/@phonebuyphone\.com$/,'');})(FA.email());
   $('loginSub').textContent=forTablet?'매장 태블릿 계정으로 한 번만 로그인해 두면 계속 유지돼요.':'직원 계정으로 로그인해 주세요. 담당자 이름이 자동으로 들어가요.';
   $('lgKeep').parentNode.classList.toggle('hide',!!forTablet);$('lgKeep').checked=true;
   $('lgN').classList.toggle('hide',!forTablet);$('lgN').onclick=function(){$('loginM').classList.add('hide');};
   $('loginM').classList.remove('hide');setTimeout(function(){($('lgEm').value?$('lgPw'):$('lgEm')).focus();},50);
-  function go(){var em=$('lgEm').value.trim().toLowerCase(),pw=$('lgPw').value;if(!em||!pw){$('lgErr').textContent='아이디와 비밀번호를 넣어 주세요';return;}if(em.indexOf('@')<0)em+='@phonebuyphone.com';
+  function go(){var em=$('lgEm').value.trim().toLowerCase(),pw=$('lgPw').value;if(!em||!pw){$('lgErr').textContent='아이디와 비밀번호를 넣어 주세요';return;}if(em.indexOf('@')<0)em=LOGIN_ALIAS[em]||(em+'@phonebuyphone.com');
     $('lgY').disabled=true;$('lgY').textContent='로그인 중…';$('lgErr').textContent='';
     FA.signIn(em,pw,forTablet?true:$('lgKeep').checked).then(function(){$('lgY').disabled=false;$('lgY').textContent='로그인';$('loginM').classList.add('hide');authUI();toast(forTablet?'태블릿이 로그인됐어요':FA.name()+'님, 로그인됐어요');},
       function(e){$('lgY').disabled=false;$('lgY').textContent='로그인';$('lgErr').textContent=e&&e.message||'로그인하지 못했어요';});}

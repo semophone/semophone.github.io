@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.17</title>
+<title>세모폰 전자서류 v5.18</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1667,7 +1667,7 @@ var Transport=(function(){
 
 /* ---------- v3.1 비대면 1회용 링크 ----------
    링크 = 주소#r=<토큰>.<열쇠K>. 열쇠는 주소 # 뒤에만 있어 Firebase로는 가지 않아요.
-   Firebase: _remote/<토큰> = {ts, ex(만료), st:'open'|'done', k(서류 종류), x(K로 암호화한 서류 정보), kw(K를 매장 비밀번호로 감싼 것), s?(K로 암호화한 완료 요약), dt?}
+   Firebase: _remote/<토큰> = {ts, ex(만료), st:'open'|'done', k(서류 종류), x(K로 암호화한 서류 정보), kw(예전 서류만 — v5.18부터는 _rkey/<토큰>={kw,ts}, 직원 전용), s?(K로 암호화한 완료 요약), dt?}
              _rfile/<토큰>  = {ts, img(K로 암호화한 계약서), id?(K로 암호화한 신분증 사본)} — 무거운 파일은 따로 두어 목록을 가볍게 */
 var REMOTE_DAYS=7,REMOTE_KEEP=30,IMG_KEEP=7,KEEP5Y=5*365*864e5; /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
 var KC=(function(){
@@ -1686,7 +1686,7 @@ var KC=(function(){
 })();
 var RT=(function(){
   var base=(FIREBASE_DB_URL||'').replace(/\/+$/,'');
-  var mp=base+'/'+FIREBASE_PATH+'_remote',fp=base+'/'+FIREBASE_PATH+'_rfile';
+  var mp=base+'/'+FIREBASE_PATH+'_remote',fp=base+'/'+FIREBASE_PATH+'_rfile',kp=base+'/'+FIREBASE_PATH+'_rkey'; /* v5.18: kw는 직원 전용 _rkey에 (손님은 못 읽음) */
   function j(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
   function req(u,m,body){return FA.afetch(u,{method:m,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(j);}
   return {
@@ -1697,8 +1697,12 @@ var RT=(function(){
     putFile:function(t,o){return req(fp+'/'+t+'.json','PUT',o);},
     getFile:function(t,f){return req(fp+'/'+t+'/'+f+'.json','GET');},
     mark:function(t,o){return req(mp+'/'+t+'/sent.json','PATCH',o);},
+    putKey:function(t,kw){return req(kp+'/'+t+'.json','PUT',{kw:kw,ts:Date.now()});},
+    keys:function(){return req(kp+'.json','GET');},
+    key:function(t){return req(kp+'/'+t+'.json','GET');},
+    unkw:function(t){return req(mp+'/'+t+'.json','PATCH',{kw:null});},
     dropImg:function(t){return req(fp+'/'+t+'.json','DELETE').then(function(){return req(mp+'/'+t+'.json','PATCH',{img:0});});},
-    del:function(t){return req(fp+'/'+t+'.json','DELETE').catch(function(){}).then(function(){return req(mp+'/'+t+'.json','DELETE');});}
+    del:function(t){return req(fp+'/'+t+'.json','DELETE').catch(function(){}).then(function(){return req(kp+'/'+t+'.json','DELETE').catch(function(){});}).then(function(){return req(mp+'/'+t+'.json','DELETE');});}
   };
 })();
 /* v5.16 보안: 이름 정리(제어문자·줄바꿈·; \ 제거, 30자) · 직원 계정 판별 */
@@ -2186,7 +2190,7 @@ function staffInit(){
     v.r=['비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
     var b=this;b.disabled=true;b.textContent='만드는 중…';
     Promise.all([KC.encJ(K,{v:v,pre:pre},tok),Crypt.enc({k:KC.u2url(K)},tok)]).then(function(r){
-      return RT.create(tok,{ts:now,ex:now+REMOTE_DAYS*864e5,st:'open',k:SK,x:r[0],kw:r[1]});})
+      return RT.putKey(tok,r[1]).then(function(){if(rKW)rKW[tok]={kw:r[1]};return RT.create(tok,{ts:now,ex:now+REMOTE_DAYS*864e5,st:'open',k:SK,x:r[0]});});})
     .then(function(){
       var link='https://semophone.github.io/form/#r='+tok+'.'+KC.u2url(K);
       if(!/semophone\.github\.io$/.test(location.hostname))link=location.href.split('#')[0]+'#r='+tok+'.'+KC.u2url(K);
@@ -2303,8 +2307,17 @@ function rNotify(title,body){try{if(!document.hidden||!window.Notification||Noti
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&reg.showNotification)reg.showNotification(title,o);else new Notification(title,o);}).catch(function(){try{new Notification(title,o);}catch(e){}});
   else new Notification(title,o);}catch(e){}}
 function ymdShort(d){d=String(d||'').replace(/\D/g,'');return d.length===8?d.slice(4,6)+'/'+d.slice(6):'';}
+/* v5.18: 건별 열쇠 kw — 새 서류는 직원 전용 _rkey에서, 예전 서류(기록 안 kw)는 _rkey로 옮기고 기록에서 지움 */
+var rKW=null,rKWp=null;
+function rKwAll(force){if(rKWp&&!force)return rKWp;rKWp=RT.keys().then(function(m){rKW=m||{};return rKW;},function(e){rKWp=null;throw e;});return rKWp;}
+function rKwOf(t,rec){
+  if(rec&&rec.kw){var kw=rec.kw;
+    if(isStaffAcct())RT.putKey(t,kw).then(function(){if(rKW)rKW[t]={kw:kw};return RT.unkw(t);}).then(function(){try{delete rec.kw;}catch(e){}},function(){});
+    return Promise.resolve(kw);}
+  return (rKW?Promise.resolve(rKW):rKwAll()).then(function(m){if(m[t]&&m[t].kw)return m[t].kw;
+    return RT.key(t).then(function(o){if(!o||!o.kw)throw new Error('열쇠 없음');rKW[t]=o;return o.kw;});});}
 function rKey(t,rec){if(remoteKeys[t])return Promise.resolve(remoteKeys[t]);
-  return Crypt.dec(rec.kw,t).then(function(o){remoteKeys[t]=KC.url2u(o.k);return remoteKeys[t];});}
+  return rKwOf(t,rec).then(function(kw){return Crypt.dec(kw,t);}).then(function(o){remoteKeys[t]=KC.url2u(o.k);return remoteKeys[t];});}
 function rInfo(t,rec){var c=remoteInfo[t];if(c&&c.st===rec.st)return Promise.resolve(c);
   return rKey(t,rec).then(function(K){return Promise.all([c?c.x:KC.decJ(K,rec.x,t),rec.s?KC.decJ(K,rec.s,t):null]);})
     .then(function(r){var x=r[0]||{},ss=r[1];
@@ -3495,7 +3508,7 @@ function faceUpload(blob){
       KC.encJ(K,sum,tok),KC.encJ(K,{v:v,pre:{}},tok),Crypt.enc({k:KC.u2url(K)},tok)]);});
   var tries=0;
   function attempt(r){tries++;var f={ts:now,img:r[0]};if(r[1])f.id=r[1];
-    return RT.putFile(tok,f).then(function(){return RT.create(tok,{ts:now,ex:now,dt:now,st:'done',f:'face',k:KIND,x:r[3],kw:r[4],s:r[2],sz:String(f.img||'').length+String(f.id||'').length});})
+    return RT.putFile(tok,f).then(function(){return RT.putKey(tok,r[4]).catch(function(e){if(tries<2)throw e;});}).then(function(){return RT.create(tok,{ts:now,ex:now,dt:now,st:'done',f:'face',k:KIND,x:r[3],s:r[2],sz:String(f.img||'').length+String(f.id||'').length});})
       .then(function(){msg('직원 목록에 올렸어요 ✓','ok');},
         function(e){if(tries<3){msg('직원 목록에 올리는 중… (다시 시도 '+tries+'/2)');return new Promise(function(ok){setTimeout(ok,tries*3000);}).then(function(){return attempt(r);});}
           msg('직원 목록에 못 올렸어요 ('+(e&&e.message||e)+')'+KEEP_HINT,'bad');fb();});}

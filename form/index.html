@@ -2158,7 +2158,7 @@ function rCompare(t){var i=remoteInfo[t]||{},s=i.s||{},x=i.x||{},v=x.v||{},d=s.d
     .catch(function(e){L.innerHTML='<div class="cmpNo">신분증을 못 불러왔어요<br><small>'+esc(e&&e.message||e)+'</small></div>';});}
 /* v5.7.4: 매장 태블릿 전체화면 — 홈 화면 앱(manifest: fullscreen) + 브라우저로 열었을 때는 첫 터치에 전체화면 */
 (function(){if(!/^#tablet/.test(location.hash)&&!/[?&]mode=tablet/.test(location.search))return;
-  try{var l=document.createElement('link');l.rel='manifest';l.href='tablet.webmanifest';document.head.appendChild(l);
+  try{var l=document.createElement('link');l.rel='manifest';l.href='tablet-app.webmanifest';document.head.appendChild(l);
     var m=document.createElement('meta');m.name='theme-color';m.content='#F26B21';document.head.appendChild(m);}catch(e){}
   var standalone=false;try{standalone=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;}catch(e){}
   function off(){try{return localStorage.getItem('semophone_fs_off')==='1';}catch(e){return false;}}

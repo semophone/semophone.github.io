@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.20.1</title>
+<title>세모폰 전자서류 v5.20.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2753,7 +2753,7 @@ var AS=(function(){
     return Promise.resolve(dir.queryPermission?dir.queryPermission({mode:'readwrite'}):'granted').then(function(p){perm=p;ui();},function(){perm='prompt';ui();});}
   function init(){if(!$('asBar'))return;ui();if(!ok)return;
     idb('readonly',function(os){return os.get('dir');}).then(function(h){dir=h||null;return check();}).catch(function(){ui();});
-    $('bAsPick').onclick=function(){window.showDirectoryPicker({mode:'readwrite',id:'semophone-remote'}).then(function(h){dir=h;perm='granted';return idb('readwrite',function(os){return os.put(h,'dir');});})
+    $('bAsPick').onclick=function(){window.showDirectoryPicker({mode:'readwrite',id:'semophone-remote'}).then(function(h){dir=h;perm='granted';try{localStorage.removeItem(LSK);}catch(e){} /* v5.20.2: 폴더를 새로 정하면 그 폴더에 다시 저장 */return idb('readwrite',function(os){return os.put(h,'dir');});})
       .then(function(){ui();toast('자동 저장 폴더를 정했어요');rRefresh();}).catch(function(e){if(!(e&&e.name==='AbortError'))toast('폴더 지정 실패: '+(e&&e.message||e));});};
     $('bAsPerm').onclick=function(){if(!dir)return;dir.requestPermission({mode:'readwrite'}).then(function(p){perm=p;ui();if(p==='granted'){toast('자동 저장을 다시 켰어요');rRefresh();}});};
     $('bAsOff').onclick=function(){dir=null;perm='';idb('readwrite',function(os){return os.delete('dir');}).catch(function(){});ui();toast('자동 저장을 껐어요');};}

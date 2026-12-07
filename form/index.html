@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.14.1</title>
+<title>세모폰 전자서류 v5.14.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2319,10 +2319,10 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
   else if(ph){var gr=GC.ready();A+=pBtn(t,'vcf',sent.gsave?'구글 저장됨':(gr?'① 연락처 저장(구글)':'① 연락처 저장'),'',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
     if(!noImg)A+=pBtn(t,'mms','MMS로 보내기','sub',sent);A+=pBtn(t,'gshare','인사말만 보내기','sub',sent);}
   var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'');
-  var L2=(ph&&CAN_SHARE_FILES&&s.phone)?'<div class="plinks">'+(sent.gsave?'<button type="button" class="plk" data-ra="vcfre" data-t="'+t+'">연락처 다시 저장</button>':'')+'</div>':'';
+  var L2='',RE=(ph&&CAN_SHARE_FILES&&s.phone&&sent.gsave)?'<button type="button" class="btn sub" data-ra="vcfre" data-t="'+t+'">연락처 다시 저장</button>':'';
   /* v5.14.1: 처리 완료·삭제는 [⋯ 더보기] 안에 (실수 방지) */
   var body=info+(A?'<div class="pacts">'+A+'</div>'+L2:'')+(S?'<div class="pacts sm">'+S+'</div>':'')
-    +'<details class="pmore"><summary>⋯ 더보기 ('+(ok?'다시 처리할 서류로':'처리 완료')+' · 삭제)</summary><div class="pmorein">'
+    +'<details class="pmore"><summary>⋯ 더보기 ('+(ok?'다시 처리할 서류로':'처리 완료')+(RE?' · 연락처 다시 저장':'')+' · 삭제)</summary><div class="pmorein">'+RE
     +'<button type="button" class="pmv" data-ra="'+(ok?'pundo':'pdone')+'" data-t="'+t+'">'+(ok?'↩ 다시 처리할 서류로':'처리 완료로 보내기 ▶')+'</button>'
     +'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button></div></details>';
   if(compact)return '<details class="pcard cmp"><summary>'+head+(sk.length?'<div class="rsent">✓ '+sk.map(function(x){return SL[x];}).join(' · ')+'</div>':'')+'</summary>'+body+'</details>';

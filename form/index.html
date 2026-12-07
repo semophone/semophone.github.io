@@ -464,6 +464,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .scraw{margin-top:10px;background:#fff;border:1px dashed #d8c7bb;border-radius:8px;padding:8px 10px;font-size:14px}
 .scraw summary{cursor:pointer;font-weight:700;color:#7a4b00}
 .scraw pre{white-space:pre-wrap;word-break:break-all;font-size:12px;background:#faf6f3;padding:8px;border-radius:6px;max-height:180px;overflow:auto}
+#custTitle{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .scm{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center}
 .scbox{background:#111;border-radius:14px;width:min(560px,94vw);overflow:hidden;color:#fff}
 .sch{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.sch button{border:0;background:#fff;color:#111;border-radius:999px;padding:6px 14px;font-weight:700}
@@ -1061,6 +1062,13 @@ body.remote #idHd{color:var(--o)}
   <label class="hide" id="testRow" style="margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:15px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="tTest"> 🧪 테스트 모드 <small style="color:#888">(이 태블릿만 — 예시로 채우기, 계약서에 테스트 표시)</small></label>
   <div class="hide" id="idMemRow" style="margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:14px;color:#666;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>신분증 가림 위치: <b>직원이 맞춘 위치</b>를 기억 중</span><button class="btn gray" id="bIdMemClr" type="button" style="min-height:34px;padding:4px 12px;font-size:14px">기억 지우기</button></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray" id="pwN">닫기</button><button class="btn" id="pwY">저장</button></div>
+</div></div>
+<div class="modal hide" id="tstM"><div class="box" style="max-width:420px;text-align:left">
+  <div style="font-size:20px;font-weight:800;margin-bottom:6px" id="tstH">🧪 테스트 모드</div>
+  <div style="font-size:15px;color:#555;margin-bottom:10px">직원용이에요. 매장 비밀번호를 넣어 주세요.</div>
+  <input id="tstPw" type="password" autocomplete="off" class="big" style="height:54px;font-size:20px">
+  <div class="err" id="tstErr"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray" id="tstN" type="button">닫기</button><button class="btn" id="tstY" type="button">확인</button></div>
 </div></div>
 <div class="modal hide" id="loginM"><div class="box" style="max-width:440px">
   <div style="font-size:24px;font-weight:800;color:var(--o);margin:4px 0 4px">세모폰 직원 로그인</div>
@@ -1836,6 +1844,18 @@ function pwRefresh(){var on=!!Crypt.pw();
   [['pwStat'],['pwStatT'],['pwStatM']].forEach(function(a){var e=$(a[0]);if(!e)return;e.textContent=on?'설정됨':'미설정';e.className=on?'on':'off';});
   $('preSet').disabled=!on||!Crypt.ok();
   $('bPw').textContent=$('bPwM').textContent=on?'매장 비밀번호 변경':'매장 비밀번호 설정';}
+/* v5.7.1: 손님 화면 왼쪽 위 서류 제목을 3초 안에 5번 누르면 테스트 모드 켜기/끄기 (매장 비밀번호 확인) */
+(function(){var n=0,t0=0;
+  function openT(){var on=TEST.on();$('tstH').textContent=on?'🧪 테스트 모드 끄기':'🧪 테스트 모드 켜기';$('tstPw').value='';$('tstErr').textContent='';$('tstM').classList.remove('hide');setTimeout(function(){try{$('tstPw').focus();}catch(e){}},50);
+    $('tstN').onclick=function(){$('tstM').classList.add('hide');};
+    $('tstY').onclick=function(){var v=$('tstPw').value,pw=Crypt.pw();
+      if(!pw){$('tstErr').textContent='이 태블릿에 매장 비밀번호가 없어요. [직원] 설정에서 먼저 넣어 주세요';return;}
+      if(v!==pw){$('tstErr').textContent='비밀번호가 맞지 않아요';return;}
+      $('tstM').classList.add('hide');TEST.set(!on);TEST.ui();toast(!on?'🧪 테스트 모드를 켰어요':'테스트 모드를 껐어요',3000);};
+    $('tstPw').onkeydown=function(e){if(e.key==='Enter')$('tstY').click();};}
+  document.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('#custTitle');if(!el||isRemoteUrl())return;
+    var now=Date.now();if(now-t0>3000){n=0;t0=now;}n++;if(n>=5){n=0;openT();}},true);
+})();
 function pwDialog(){
   $('pwIn').value='';$('pwErr').textContent='';$('pwShow').checked=false;$('pwIn').type='password';$('pwm').classList.remove('hide');
   $('pwShow').onchange=function(){$('pwIn').type=this.checked?'text':'password';};

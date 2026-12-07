@@ -2291,9 +2291,12 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
   if(o.err)return '<div class="pcard">'+head+'</div>';
   var A='';
   /* 매장 방문·비대면 똑같이 4개 (비대면은 비대면 인사말 — rGreetFor) */
-  if(ph){A+=pBtn(t,'vcf',sent.gsave?'자동 저장됨':'① 전화번호 저장','',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
+  if(!CAN_SHARE_FILES){/* PC(공유 불가): 전화번호 저장·MMS·번호 복사 없음 */
+    if(!noImg)A+=pBtn(t,'cimg','이미지 복사','',sent);A+=pBtn(t,'greet','인사말 복사','sub',sent);
+    if(!noImg)A+=pBtn(t,'img','계약서 받기','sub',sent)+(s.idm?pBtn(t,'id','신분증 받기','sub',sent):'');}
+  else if(ph){A+=pBtn(t,'vcf',sent.gsave?'자동 저장됨':'① 전화번호 저장','',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
     if(!noImg)A+=pBtn(t,'mms','MMS로 보내기','sub',sent);A+=pBtn(t,'gshare','인사말만 보내기','sub',sent);}
-  var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'')+(ph?pBtn(t,'tel','번호 복사','sub'):'')+'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
+  var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'')+(ph&&CAN_SHARE_FILES?pBtn(t,'tel','번호 복사','sub'):'')+'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
   var body=info+(A?'<div class="pacts">'+A+'</div>':'')+'<div class="pacts sm">'+S+'</div>'
     +'<button type="button" class="pmv" data-ra="'+(ok?'pundo':'pdone')+'" data-t="'+t+'">'+(ok?'↩ 다시 처리할 서류로':'처리 끝으로 보내기 ▶')+'</button>';
   if(compact)return '<details class="pcard cmp"><summary>'+head+(sk.length?'<div class="rsent">✓ '+sk.map(function(x){return SL[x];}).join(' · ')+'</div>':'')+'</summary>'+body+'</details>';
@@ -2332,7 +2335,6 @@ function rActsHTML(t,r,s,fc,noImg){var sent=r.sent||{},ph=!!s.phone,mv=isMv(s.ki
     a+=rBtn(t,'greet','인사말 복사','sub',sent);
     if(!noImg)a+=rBtn(t,'img','계약서 받기','sub',sent)+(s.idm?rBtn(t,'id','신분증 받기','blue',sent):'');
     if(!noImg)a+=rBtn(t,'cmp','신분증 대조','sub',sent);
-    if(ph)a+=rBtn(t,'tel','번호 복사','sub',sent);
     a+='<button class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
     H+='<div class="raflex">'+a+'</div>';}
   return H;}

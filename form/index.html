@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.20</title>
+<title>세모폰 전자서류 v5.20.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2763,9 +2763,9 @@ var AS=(function(){
   function exists(d,n){return d.getFileHandle(n).then(function(){return true;},function(){return false;});}
   function freeBase(d,base,ext){var i=1;function tryN(){var b=i===1?base:base+'_'+i;return exists(d,b+'_계약서'+ext).then(function(x){if(x&&i<50){i++;return tryN();}return b;});}return tryN();}
   function save(t,r,s){if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;busy[t]=1;
-    var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'-'+pad(d0.getMonth()+1);
+    var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'년 '+pad(d0.getMonth()+1)+'월';
     var v2=String(s.vcf2||s.vcf||(nm+'님 '+String(d0.getFullYear()).slice(2)+pad(d0.getMonth()+1)+pad(d0.getDate())));
-    var base0=v2.replace(/님(\s|$)/,'$1').replace(/[\\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_'),ext=(s.mime==='image/jpeg'?'.jpg':'.png'),md,base;
+    var base0=v2.replace(/[\\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_'),ext=(s.mime==='image/jpeg'?'.jpg':'.png'),md,base;
     dir.getDirectoryHandle(mon,{create:true}).then(function(h){md=h;return freeBase(md,base0,ext);}).then(function(b){base=b;return rFile(t,'img');})
     .then(function(buf){return write(base+'_계약서'+ext,new Blob([buf],{type:s.mime||'image/png'}),md);})
     .then(function(){return s.idm?rFile(t,'id').then(function(buf){return write(base+'_신분증.jpg',new Blob([buf],{type:'image/jpeg'}),md);}):null;})

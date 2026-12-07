@@ -173,7 +173,7 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 .s-price .prart,.s-privacy .pvart{position:absolute;right:64px;bottom:276px;width:450px;height:450px}
 .s-price .prart svg,.s-privacy .pvart svg{width:100%;height:100%}
 .s-price .title,.s-privacy .title{font-size:var(--vt,140px);line-height:1.1;margin-top:40px;letter-spacing:-5px;white-space:nowrap}
-.s-price .title{--vt:132px;margin-top:24px}
+.s-price .title{--vt:132px}
 .s-price .sub{margin-top:18px;font-size:50px;font-weight:700;color:#5E554A}
 .s-privacy .title{--vt:112px;line-height:1.16;margin-top:52px}
 .s-price .steps.pk .st{--bk:52px}
@@ -462,13 +462,12 @@ var SCENES = [
   { id:'price', sec:12, cls:'s-price', html:
     '<div class="kicker in d1">중고폰 삽니다</div>'+
     '<div class="title in d1">자신 있으니까<br><span class="hl">매일 시세 공개</span>합니다.</div>'+
-    '<div class="sub in d2">가격이 안 맞으면 안 파셔도 괜찮아요.</div>'+
     '<div class="prart in d2">'+ART.price+'</div>'+
     '<div class="steps pk in d2">'+
       '<div class="st"><b>매일 12시 발행</b></div>'+
-      '<div class="st"><b>누구나 확인 가능</b></div>'+
       '<div class="st"><b>차감 기준 공개</b></div>'+
-      '<div class="st"><b>안 팔아도 OK</b></div>'+
+      '<div class="st"><b>비교 견적 환영</b></div>'+
+      '<div class="st"><b>안 파셔도 OK</b></div>'+
     '</div>' },
 
   { id:'privacy', sec:12, cls:'s-privacy', html:

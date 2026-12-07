@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.12.5</title>
+<title>세모폰 전자서류 v5.13</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -385,6 +385,7 @@ input,select,textarea{font:inherit;color:inherit}
 .tsw.on{background:#fff;color:#7b2cbf;border-color:#fff}
 body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
 .tband{background:#7b2cbf;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:4px 10px;position:sticky;top:0;z-index:19}
+.plinks{display:flex;justify-content:flex-end;gap:14px;margin:4px 2px 2px}.plk{background:none;border:0;padding:6px 2px;font-size:13px;color:#777;text-decoration:underline;cursor:pointer;min-height:32px}
 .rnoimg{display:block;font-size:13px;color:#888;margin-bottom:4px}
 .tghost{display:inline-block;vertical-align:middle;width:5em;height:1.6em;margin-left:2px;padding:0;border:0;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tfill{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -2295,10 +2296,11 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
   if(!CAN_SHARE_FILES){/* PC(공유 불가): 전화번호 저장·MMS·번호 복사 없음 */
     if(!noImg)A+=pBtn(t,'cimg','이미지 복사','',sent);A+=pBtn(t,'greet','인사말 복사','sub',sent);
     if(!noImg)A+=pBtn(t,'img','계약서 받기','sub',sent)+(s.idm?pBtn(t,'id','신분증 받기','sub',sent):'');}
-  else if(ph){A+=pBtn(t,'vcf',sent.gsave?'자동 저장됨':'① 전화번호 저장','',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
+  else if(ph){var gr=GC.ready();A+=pBtn(t,'vcf',sent.gsave?'구글 저장됨':(gr?'① 연락처 저장(구글)':'① 연락처 저장'),'',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
     if(!noImg)A+=pBtn(t,'mms','MMS로 보내기','sub',sent);A+=pBtn(t,'gshare','인사말만 보내기','sub',sent);}
   var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'')+(ph&&CAN_SHARE_FILES?pBtn(t,'tel','번호 복사','sub'):'')+'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
-  var body=info+(A?'<div class="pacts">'+A+'</div>':'')+'<div class="pacts sm">'+S+'</div>'
+  var L2=(ph&&CAN_SHARE_FILES&&s.phone)?'<div class="plinks">'+(sent.gsave?'<button type="button" class="plk" data-ra="vcfre" data-t="'+t+'">연락처 다시 저장</button>':'')+'<button type="button" class="plk" data-ra="vcffile" data-t="'+t+'">파일로 받기</button></div>':'';
+  var body=info+(A?'<div class="pacts">'+A+'</div>'+L2:'')+'<div class="pacts sm">'+S+'</div>'
     +'<button type="button" class="pmv" data-ra="'+(ok?'pundo':'pdone')+'" data-t="'+t+'">'+(ok?'↩ 다시 처리할 서류로':'처리 끝으로 보내기 ▶')+'</button>';
   if(compact)return '<details class="pcard cmp"><summary>'+head+(sk.length?'<div class="rsent">✓ '+sk.map(function(x){return SL[x];}).join(' · ')+'</div>':'')+'</summary>'+body+'</details>';
   return '<div class="pcard">'+head+body+'</div>';}
@@ -2323,7 +2325,7 @@ function rActsHTML(t,r,s,fc,noImg){var sent=r.sent||{},ph=!!s.phone,mv=isMv(s.ki
   if(CAN_SHARE_FILES){
     var g='';
     if(!noImg&&ph)g+=rBtn(t,'kakao','카톡으로 보내기','kakao wide',sent)+rBtn(t,'mms','MMS로 보내기','sub',sent);
-    if(ph)g+=rBtn(t,'gshare','인사말만 보내기','sub',sent)+rBtn(t,'vcf','고객 전화번호 저장','sub',sent);
+    if(ph)g+=rBtn(t,'gshare','인사말만 보내기','sub',sent)+rBtn(t,'vcf',sent.gsave?'구글 저장됨':'연락처 저장(구글)','sub',sent);
     if(g)H+='<div class="ragrid">'+g+'</div>';
     var c='';
     if(!noImg)c+=rBtn(t,'cmp','신분증 대조','sub',sent);
@@ -2385,32 +2387,70 @@ var GC=(function(){
     try{if(tok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tok,function(){});}catch(e){}
     tok=null;exp=0;ui();msg('');toast('구글 연락처 자동 저장을 껐어요',2500);}
   function nameOf(s){var n=new Date();return (s.test?'테스트 ':'')+(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())));}
-  function create(s){return fetch('https://people.googleapis.com/v1/people:createContact?personFields=names',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},
-      body:JSON.stringify({names:[{unstructuredName:nameOf(s)}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]})})
+  /* v5.13: 번호로 기존 연락처 찾기 → 있으면 이름 갱신 + 메모에 지난 거래 이력, 없으면 새로 만들기 */
+  var PE='https://people.googleapis.com/v1/',warmed=false;
+  function api(path,opt){opt=opt||{};var h={Authorization:'Bearer '+tok};if(opt.body)h['Content-Type']='application/json';
+    return fetch(PE+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined})
     .then(function(x){if(x.status===401){tok=null;exp=0;try{sessionStorage.removeItem(TK);}catch(e){}var er=new Error('auth');er.code=401;throw er;}
-      if(!x.ok){var e2=new Error('http '+x.status);e2.code=x.status;throw e2;}return x.json();});}
+      if(!x.ok){var e2=new Error('http '+x.status);e2.code=x.status;throw e2;}return x.status===204?{}:x.json();});}
+  function nd(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('82')===0&&d.length>=11)d='0'+d.slice(2);return d;}
+  function dash(d){return d.length===11?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d.length===10?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d;}
+  var PAT=/^(테스트 )?(.+?)님 (\S+(?:매입|개통)) (\d{6})$/;
+  function trade(nm){var m=PAT.exec(String(nm||'').trim());return m?m[3]+' '+m[4]:'';}
+  function pName(p){return (p&&p.names&&p.names[0]&&(p.names[0].unstructuredName||p.names[0].displayName))||'';}
+  function pMemo(p){return (p&&p.biographies&&p.biographies[0]&&p.biographies[0].value)||'';}
+  function search(phone,test){var d=nd(phone);if(!d)return Promise.resolve(null);
+    var w=warmed?Promise.resolve():api('people:searchContacts?query=&readMask=names').then(function(){warmed=true;},function(e){if(e.code===401)throw e;warmed=true;});
+    return w.then(function(){var qs=[d,dash(d)].filter(function(q,k,a){return a.indexOf(q)===k;}),hits=[],seen={};
+      return qs.reduce(function(pr,q){return pr.then(function(){return api('people:searchContacts?query='+encodeURIComponent(q)+'&readMask=names,phoneNumbers,biographies&pageSize=10').then(function(r){
+          (r.results||[]).forEach(function(x){var p=x.person||{};if(seen[p.resourceName])return;
+            if(!(p.phoneNumbers||[]).some(function(n){return nd(n.value||n.canonicalForm)===d;}))return;
+            var isT=/^테스트 /.test(pName(p));if(!!test!==isT)return;seen[p.resourceName]=1;hits.push(p);});});});},Promise.resolve())
+      .then(function(){if(!hits.length)return null;for(var k=0;k<hits.length;k++)if(PAT.test(pName(hits[k])))return hits[k];return hits[0];});});}
+  function saveP(s){var nm=nameOf(s);
+    return search(s.phone,!!s.test).then(function(p){
+      if(!p)return api('people:createContact?personFields=names',{method:'POST',body:{names:[{unstructuredName:nm}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]}}).then(function(){return {act:'create',name:nm};});
+      var old=pName(p),lines=pMemo(p).split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+      if(old===nm)return {act:'same',name:nm};
+      var ot=trade(old),add=ot||trade(nm),rename=!!ot;
+      if(!add)return {act:'same',name:old};
+      lines=[add].concat(lines.filter(function(x){return x!==add;}));
+      var body={etag:p.etag,biographies:[{value:lines.join('\n'),contentType:'TEXT_PLAIN'}]},f='biographies';
+      if(rename){body.names=[{unstructuredName:nm}];f='names,biographies';}
+      return api(p.resourceName+':updateContact?updatePersonFields='+f+'&personFields=names',{method:'PATCH',body:body}).then(function(){return {act:rename?'update':'memo',name:rename?nm:old,prev:old};});});}
   function todo(rows){return (rows||[]).filter(function(o){var r=o.r||{},s=(o.i&&o.i.s)||{},sent=r.sent||{};
     return r.st==='done'&&!o.err&&s.phone&&!sent.gsave&&!inflight[o.t];});}
+  var qP=Promise.resolve();
+  function serial(fn){var p=qP.then(fn,fn);qP=p.catch(function(){});return p;}
+  function done(t,rec,res){var now=Date.now();rec.sent=rec.sent||{};rec.sent.vcf=now;rec.sent.gsave=1;if(rec.sent.man===-1)rec.sent.man=0;
+    RT.mark(t,{vcf:now,gsave:1}).catch(function(){});try{rRender();}catch(e){}return res;}
+  function errMsg(e){if(e.code===401){ui();return '구글 연결이 만료됐어요. [다시 연결]을 눌러 주세요.';}if(e.code===403||e.code===429)return '구글이 잠시 저장을 막았어요 ('+e.code+'). 잠시 뒤 다시 해 주세요.';if(e.code===400||e.code===404)return '구글 연락처가 저장을 거절했어요 ('+e.code+').';return '연락처 저장 실패 ('+(e.message||e)+')';}
+  function resTxt(r){return r.act==='update'?r.name+' (이름 갱신, 지난 거래는 메모에)':r.act==='memo'?r.name+' (기존 연락처 메모에 거래 추가)':r.act==='same'?r.name+' (이미 저장돼 있음)':r.name;}
+  function saveDoc(t,s,b){var rec=remoteRec[t];if(!rec||!s.phone){toast('번호가 없어 저장할 수 없어요',3000);return;}
+    var go=function(){if(b)b.disabled=true;inflight[t]=1;return serial(function(){return saveP(s);}).then(function(r){delete inflight[t];if(b)b.disabled=false;done(t,rec,r);msg('');toast('연락처 저장: '+resTxt(r)+'\n카톡 → 친구 관리 → 친구 목록 새로고침(↻) 후 보내세요',6000);},
+      function(e){delete inflight[t];if(b)b.disabled=false;var m=errMsg(e);msg(m);toast(m,5000);});};
+    if(inflight[t]&&!(b&&b.getAttribute('data-ra')==='vcfre')){toast('저장하는 중이에요',2000);return;}
+    if(valid())return go();
+    inflight[t]=1;
+    return ask(on()?'':'consent').then(function(){if(valid())return go();delete inflight[t];},function(){delete inflight[t];});}
   function run(rows){ui();if(!on()||busy)return;if(Date.now()<failT)return;var L=todo(rows);if(!L.length)return;
     if(!valid()){ui();return;}
     busy=true;var saved=[];
     (function next(){var o=L.shift();if(!o){busy=false;if(saved.length){toast('연락처 자동 저장: '+saved.join(', ')+(saved.length>1?'':'')+'\n카톡 → 친구 관리 → 친구 목록 새로고침(↻) 후 보내세요',7000);}return;}
       var s=(o.i&&o.i.s)||{},rec=remoteRec[o.t]||o.r;if(rec.sent&&rec.sent.gsave){next();return;}
       inflight[o.t]=1;
-      create(s).then(function(){var now=Date.now();rec.sent=rec.sent||{};rec.sent.vcf=now;rec.sent.gsave=1;
-          if(rec.sent.man===-1){rec.sent.man=0;}
-          RT.mark(o.t,{vcf:now,gsave:1}).catch(function(){});saved.push(nameOf(s));msg('');
-          try{rRender();}catch(e){}next();},
+      serial(function(){return saveP(s);}).then(function(r){delete inflight[o.t];done(o.t,rec,r);saved.push(resTxt(r));msg('');next();},
         function(e){delete inflight[o.t];busy=false;
-          if(e.code===401){ui();msg('구글 연결이 만료됐어요. [다시 연결]을 눌러 주세요.');}
+          if(e.code===401){ui();msg(errMsg(e));}
           else if(e.code===403||e.code===429){failT=Date.now()+5*60000;msg('구글이 잠시 저장을 막았어요 ('+e.code+'). 5분 뒤 다시 해요. 급하면 [① 전화번호 저장]을 눌러 주세요.');}
+          else if(e.code===400||e.code===404){inflight[o.t]=1;msg(errMsg(e)+' 이 건은 [① 연락처 저장]으로 다시 해 주세요.');next();return;}
           else{failT=Date.now()+60000;msg('연락처 자동 저장 실패 ('+(e.message||e)+'). 1분 뒤 다시 해요.');}
           if(saved.length)toast('연락처 자동 저장: '+saved.join(', '),5000);});})();}
   function init(){if(!$('gcBar'))return;
     $('gcOn').onclick=function(){ask('consent');};$('gcRe').onclick=function(){ask('');};
     $('gcOff').onclick=function(){if(typeof confirmBox==='function')confirmBox('이 기기에서 구글 연락처 자동 저장을 끌까요?',off);else off();};
     ui();setInterval(function(){if(on())ui();},60000);}
-  return {init:init,run:run,ui:ui,test:{valid:valid,set:function(t,e){tok=t;exp=e;}}};
+  return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade}};
 })();
 function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
   var ready=!!rImgCache[t];b.disabled=true;
@@ -2429,7 +2469,8 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
   if(a==='pdone'||a==='pundo'){var v=a==='pdone'?1:-1,rc=remoteRec[t];if(rc){rc.sent=rc.sent||{};rc.sent.man=v;}RT.mark(t,{man:v}).catch(function(){});toast(v===1?'처리 끝으로 옮겼어요':'처리할 서류로 돌렸어요',2500);rRender();return;}
   if(a==='kakao'||a==='mms'){rShare(t,s,a,b);return;}
   if(a==='gshare'){var gt=rGreetFor(t,s);if(navigator.share){navigator.share({text:gt}).then(function(){rMark(t,a,b);},function(){});}else copyText(gt).then(function(ok){toast(ok?'인사말을 복사했어요':'복사 실패');});return;}
-  if(a==='vcf'){rVcf(s);rMark(t,a,b);setTimeout(function(){toast('저장한 뒤 카톡 → 친구 관리 → 친구 목록 새로고침(↻)을 누르고 카톡으로 보내세요',6000);},1500);return;}
+  if(a==='vcf'||a==='vcfre'){GC.saveDoc(t,s,b);return;}
+  if(a==='vcffile'){rVcf(s);toast('저장한 뒤 카톡 → 친구 관리 → 친구 목록 새로고침(↻)을 누르고 카톡으로 보내세요',6000);return;}
   if(a==='paid'){if(CAN_SHARE_FILES){rOpenSms(s.phone,rPaidText(s));rMark(t,a,b);}else copyText(rPaidText(s)).then(function(ok){toast(ok?'입금 완료 문구를 복사했어요':'복사 실패');if(ok)rMark(t,a,b);});return;}
   if(a==='tel'){copyText(String(s.phone||'').replace(/\D/g,'')).then(function(ok){toast(ok?'번호 '+(s.phone||'')+' 복사했어요':'복사 실패');});return;}
   if(a==='sms'){rMark(t,a,b);var body=fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name),href='sms:'+String(s.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);

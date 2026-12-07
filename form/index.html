@@ -1035,6 +1035,7 @@ body.remote #idHd{color:var(--o)}
   <input id="pwIn" type="password" autocomplete="new-password" class="big" style="height:54px;font-size:20px">
   <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px"><input type="checkbox" id="pwShow"> 비밀번호 보이기</label>
   <div class="err" id="pwErr"></div>
+  <div class="hide" id="idMemRow" style="margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:14px;color:#666;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>신분증 가림 위치: <b>직원이 맞춘 위치</b>를 기억 중</span><button class="btn gray" id="bIdMemClr" type="button" style="min-height:34px;padding:4px 12px;font-size:14px">기억 지우기</button></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray" id="pwN">닫기</button><button class="btn" id="pwY">저장</button></div>
 </div></div>
 <div class="modal hide" id="loginM"><div class="box" style="max-width:440px">
@@ -1056,10 +1057,10 @@ body.remote #idHd{color:var(--o)}
   <div id="idEd">
   <div class="q" style="margin-top:4px">신분증 종류</div>
   <div class="chips c2" id="idKind"></div>
-  <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>모서리를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 와요. 운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
+  <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>모서리를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 와요.<br>운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
   <div class="idstage" id="idStage"><div class="idlay" id="idLay"><canvas id="idCv"></canvas><div id="idBoxes"></div></div></div>
   <div class="idtools"><button class="btn gray" type="button" id="idZout">－</button><button class="btn gray" type="button" id="idZin">＋</button><button class="btn gray" type="button" id="idFit">전체 보기</button></div>
-  <div class="idtools"><button class="btn gray" type="button" id="idRot">↻ 사진 회전</button><button class="btn sub" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
+  <div class="idtools"><button class="btn sub" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
   <div class="err" id="idErr"></div>
   <div class="idacts"><button class="btn gray" type="button" id="idCancel">취소</button><button class="btn sub" type="button" id="idRetake">다시 찍기</button><button class="btn" type="button" id="idSave">미리보기 ▶</button></div>
   </div>
@@ -2385,7 +2386,7 @@ function custInit(){
   window.addEventListener('popstate',onPop);
   window.addEventListener('beforeunload',function(e){if((isTablet&&(D||tInt)||isRemote)&&step>=1&&step<=NSTEP){e.preventDefault();e.returnValue='';return '';}});
 }
-function pwDialogT(){pwDialog();var y=$('pwY').onclick;$('pwY').onclick=function(){y();pwRefresh();efShown='';banner('');if(isTablet)Transport.get().then(onPending,function(){});};}
+function pwDialogT(){pwDialog();var mr=$('idMemRow');mr.classList.toggle('hide',!IdEd.memHas());$('bIdMemClr').onclick=function(){IdEd.memClear();mr.classList.add('hide');toast('신분증 가림 위치를 기본값으로 되돌렸어요');};var y=$('pwY').onclick;$('pwY').onclick=function(){y();pwRefresh();efShown='';banner('');if(isTablet)Transport.get().then(onPending,function(){});};}
 /* 단계 이동 + 안드로이드 뒤로가기 */
 function showStep(n){
   step=n;var inF=n>=1&&n<=NSTEP,sec=inF?secOf(n):'';
@@ -2520,9 +2521,14 @@ var IdEd=(function(){
   /* 기본 가림 위치: 사진(=신분증) 기준 비율 x,y,w,h — 한국 주민등록증·운전면허증 표준 배치 */
   /* v4.5 근거: 주민등록증 — 이름 아래 줄에 주민번호(앞 6 − 뒤 7), 사진은 오른쪽 → 뒷자리는 가로 약 30~58%, 세로 약 36~52%.
      운전면허증 — 도로교통법 시행규칙 별지 제55호의2서식: 위 (면허종별)(면허번호), 왼쪽 사진, 오른쪽에 성명·주민등록번호·주소 순.
-     구형·신형(2022 디자인)의 차이를 덮도록 상자를 넉넉히: 주민번호 뒷자리(가로 52~90%, 세로 34~56%) + 면허번호 뒷부분(가로 55~92%, 세로 11~28%). */
-  var DEF={'주민등록증':[{x:.28,y:.35,w:.32,h:.18}],
-           '운전면허증':[{x:.52,y:.34,w:.38,h:.22},{x:.55,y:.11,w:.37,h:.17}]};
+     v5.5: 촬영 틀(신분증 비율)에 맞춰 찍으면 위치가 거의 고정이라, 상자를 숫자 한 줄 높이로 줄임(매장 피드백: 너무 두껍고 길다).
+     주민등록증 뒷자리 가로 31~57%·세로 37~48%, 운전면허증 주민번호 뒷자리 가로 55~85%·세로 38~49%, 면허번호 뒷부분 가로 60~88%·세로 14~24%.
+     태블릿(대면)은 직원이 옮겨 저장한 위치를 종류별로 기억해 다음 기본값으로 씀(회전 0일 때만). 비대면은 항상 이 기본값. */
+  var DEF={'주민등록증':[{x:.31,y:.37,w:.26,h:.11}],
+           '운전면허증':[{x:.55,y:.38,w:.30,h:.11},{x:.60,y:.14,w:.28,h:.10}]};
+  var MEMK='semophone_idbox_v1';
+  function memGet(){try{return JSON.parse(localStorage.getItem(MEMK)||'{}')||{};}catch(e){return {};}}
+  function memSet(k,bs){try{var m=memGet();m[k]=bs.map(function(b){return {x:+b.x.toFixed(4),y:+b.y.toFixed(4),w:+b.w.toFixed(4),h:+b.h.toFixed(4)};});localStorage.setItem(MEMK,JSON.stringify(m));}catch(e){}}
   var img=null,srcUrl=null,kind='',boxes=[],hist=[],rot=0,sel=0,Z={z:1,px:0,py:0};
   var stage,lay,cv,bxEl,ptrs={},drag=null,pinch=null,SW=0,SH=0,ready=false,outBlob=null,outUrl=null;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -2542,7 +2548,8 @@ var IdEd=(function(){
     [].forEach.call(bxEl.children,function(el,i){boxStyle(el,boxes[i]);});
     var u=$('idUndo');if(u)u.disabled=!hist.length;}
   function snap(){hist.push(JSON.stringify(boxes));if(hist.length>40)hist.shift();}
-  function preset(){return (DEF[kind]||DEF[KINDS[0]]).map(function(b){return {x:b.x,y:b.y,w:b.w,h:b.h};});}
+  function preset(){var k=DEF[kind]?kind:KINDS[0],m=(!isRemote&&rot===0)?memGet()[k]:null;
+    return ((m&&m.length)?m:DEF[k]).map(function(b){return {x:b.x,y:b.y,w:b.w,h:b.h};});}
   function layout(){if(!stage||!img)return;var bx=$('idm').querySelector('.box'),d=dims(),A=d.w/d.h;
     var BW=Math.max(220,Math.min(bx.clientWidth-32,760)),MH=Math.max(220,Math.round(window.innerHeight*(window.innerWidth<600?.48:(window.innerHeight<860?.4:.55))));
     SW=Math.floor(Math.min(BW,MH*A));SH=Math.round(SW/A);
@@ -2622,6 +2629,7 @@ var IdEd=(function(){
   function commit(){var blob=outBlob;if(!blob)return;
     var nm=((C&&C.name)||'').replace(/[\\\/:*?"<>|\s]/g,'')||'미상',fname='신분증_'+nm+'_'+stampF()+'.jpg',k=kind;
     if(isRemote){remoteIdBlob=blob;outBlob=null;close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);toast('신분증 사진을 올렸어요 (주민번호 뒷자리 가림)',3000);return;}
+    if(rot===0&&boxes.length)memSet(k,boxes); /* 태블릿: 직원이 맞춘 위치를 다음 기본값으로 */
     var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();
     setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
     close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);
@@ -2636,7 +2644,6 @@ var IdEd=(function(){
     stage.addEventListener('wheel',function(e){e.preventDefault();var p=rel(e);zoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y);},{passive:false});
     $('idZin').onclick=function(){zoomAt(1.4,SW/2,SH/2);};$('idZout').onclick=function(){zoomAt(1/1.4,SW/2,SH/2);};
     $('idFit').onclick=function(){Z={z:1,px:0,py:0};applyZ();};
-    $('idRot').onclick=function(){if(!img)return;snap();rot=(rot+90)%360;boxes=preset();sel=0;Z={z:1,px:0,py:0};layout();};
     $('idAdd').onclick=function(){snap();var b={x:.36,y:.6,w:.26,h:.14},cx=(SW/2-Z.px)/(SW*Z.z),cy=(SH/2-Z.py)/(SH*Z.z);
       b.x=clamp(cx-b.w/2,0,1-b.w);b.y=clamp(cy-b.h/2,0,1-b.h);boxes.push(b);sel=boxes.length-1;renderBoxes();};
     $('idUndo').onclick=function(){if(!hist.length)return;boxes=JSON.parse(hist.pop());sel=Math.min(sel,Math.max(0,boxes.length-1));renderBoxes();};
@@ -2652,7 +2659,7 @@ var IdEd=(function(){
     window.addEventListener('resize',function(){if(img&&!$('idm').classList.contains('hide')&&!$('idEd').classList.contains('hide'))layout();});}
   function reset(){close();kind='';boxes=[];rot=0;}
   function preKind(k){if(KINDS.indexOf(k)>=0)kind=k;}
-  return {init:init,open:open,reset:reset,preKind:preKind,kinds:KINDS,
+  return {init:init,open:open,reset:reset,preKind:preKind,kinds:KINDS,memHas:function(){return Object.keys(memGet()).length>0;},memClear:function(){try{localStorage.removeItem(MEMK);}catch(e){}},
     test:{state:function(){return {kind:kind,boxes:boxes,rot:rot,Z:Z,hasImg:!!img,SW:SW,SH:SH,out:!!outBlob};},
       out:function(){return outBlob;}}};
 })();

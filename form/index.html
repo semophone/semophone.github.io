@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.22.2</title>
+<title>세모폰 전자서류 v5.22.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -290,7 +290,10 @@ input,select,textarea{font:inherit;color:inherit}
 /* ===== v3.0: 서류 종류 3가지 ===== */
 .ktabs{display:flex;gap:8px;max-width:1240px;margin:12px auto 0;padding:0 16px}
 .ktabs button{flex:1;border:2px solid var(--o);background:#fff;color:var(--o);border-radius:12px;min-height:56px;font-size:19px;font-weight:800}
-.ktabs button.on{background:var(--o);color:#fff}
+.ktabs button.on{background:var(--o);color:#fff;box-shadow:0 3px 0 #c2501a}
+/* v5.22.3: 폰은 서류 종류 탭 3칸×2줄 (스크롤 없음) */
+#staff.pmode .ktabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:0 10px}
+#staff.pmode .ktabs button{min-height:46px;font-size:16px;padding:0 4px;white-space:nowrap}
 .authbar{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;font-weight:700}.authbar button{border:0;background:#fff;color:var(--o);border-radius:999px;padding:3px 10px;margin-left:4px;font-weight:700;cursor:pointer}
 .authwarn{background:#fff1e6;border:1px solid var(--o);color:#a33f00;border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px;font-weight:700}
 .tabstat{margin-left:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:14px!important;font-weight:700}
@@ -438,6 +441,17 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .gcpop #gcRe{background:var(--red);border-color:var(--red);color:#fff}.gcpop .gcmsg{font-size:13px;color:#a4161a;margin-top:8px}.gcpop .gcmsg:empty{display:none}
 .gclink{border:0;background:none;color:#888;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
 #staff.pmode .gclink{display:none}
+/* v5.22.3: PC는 UPM 붙여넣기가 주 입력, 수기 추가는 아래 작은 링크(예외) — 폰은 반대 */
+#staff:not(.pmode) .kdev1{display:flex;flex-direction:column}
+#staff:not(.pmode) .kdev1>.c1h{order:0;margin-bottom:4px}#staff:not(.pmode) .kdev1>.upmhint{order:1}#staff:not(.pmode) .kdev1>#paste{order:2}
+#staff:not(.pmode) .kdev1>.prow{order:3}#staff:not(.pmode) .kdev1>#pmsg{order:4}#staff:not(.pmode) .kdev1>#manF{order:5;margin-top:12px}
+#staff:not(.pmode) .kdev1>*{order:6}
+#staff:not(.pmode) #bMan{display:none}
+#staff:not(.pmode) #paste{height:170px;font-size:14px;border-width:2.5px}
+#staff:not(.pmode) #paste:focus{outline:none;border-style:solid;background:#fff;box-shadow:0 0 0 4px rgba(242,107,33,.15)}
+.h2s{font-size:14px;font-weight:600;color:#888;white-space:nowrap}
+.upmhint{font-size:14px;color:#666;margin:0 0 8px}.upmhint b{color:#c2501a}
+.mlink{border:0;background:none;color:#888;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 4px;margin-left:auto}.mlink:hover{color:#555}
 /* v5.22.1: 폰은 UPM 붙여넣기 숨김 — [＋ 기기 추가]가 주 입력 */
 #staff.pmode .noph{display:none!important}
 #staff.pmode .kdev .c1h{display:flex;flex-direction:column;align-items:stretch;gap:10px}
@@ -650,7 +664,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 @media (max-width:520px){
   #staff .top{padding:8px 10px;gap:6px}#staff .top b{font-size:16px}#staff .top #sTopSub{display:none}
   #staff .tabstat{margin-left:0;font-size:12px!important}
-  .ktabs{overflow-x:auto;padding:0 10px;gap:6px}.ktabs button{flex:0 0 auto;min-height:44px;font-size:15px;padding:0 12px}
+  .ktabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px;gap:6px}.ktabs button{min-height:46px;font-size:16px;padding:0 4px;white-space:nowrap}
   #staff .wrap{padding:10px}.card{padding:12px}
   .card h2{font-size:17px}
   .mgrid{grid-template-columns:1fr 1fr}.mgrid .w2{grid-column:span 2}
@@ -895,10 +909,11 @@ body.remote #idHd{color:var(--o)}
   <div class="gcwarnp hide" id="gcWarnP" style="margin:8px 12px 0"></div>
   <div class="gcext hide" id="gcExt" style="margin:8px 12px 0"></div>
   <div class="aswarnp hide" id="asWarnP" style="margin:8px 12px"></div>
-  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">후불 알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
+  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제</button><button type="button" data-k="mvno">알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
   <div class="wrap">
-    <div class="card kdev">
-      <div class="c1h"><h2>1. 기기 정보<span class="noph"> — UPM 붙여넣기 또는 직접 추가</span></h2><button class="btn blue" id="bMan" type="button">＋ 기기 추가</button></div>
+    <div class="card kdev kdev1">
+      <div class="c1h"><h2>1. 기기 정보<span class="noph"> — UPM에서 복사해 붙여넣기</span></h2><button class="btn blue" id="bMan" type="button">＋ 기기 추가</button></div>
+      <div class="upmhint noph">UPM 출고 엑셀에서 제품 줄을 복사한 뒤 <b>아래 칸을 누르고 Ctrl+V</b> 하세요. 붙여넣으면 바로 읽어요.</div>
       <div id="manF" class="hide">
         <div class="mt">기기 추가 <small>*#248659# QR이나 IMEI 바코드를 찍으면 읽은 값이 채워져요</small></div>
         <div class="row" style="margin:0 0 10px"><button class="btn blue" id="bScanQR" type="button">📷 QR·바코드 스캔</button></div>
@@ -922,15 +937,16 @@ body.remote #idHd{color:var(--o)}
         <datalist id="dlColor"><option>블랙</option><option>화이트</option><option>실버</option><option>그레이</option><option>블루</option><option>네이비</option><option>그린</option><option>민트</option><option>핑크</option><option>라벤더</option><option>퍼플</option><option>바이올렛</option><option>골드</option><option>크림</option><option>티타늄</option></datalist>
       </div>
       <textarea class="noph" id="paste" placeholder="UPM 출고 엑셀에서 '순번' 머리글 줄부터(또는 제품 줄만) 복사해서 여기에 붙여넣으세요 (Ctrl+V)&#10;열 순서: 순번 · P/G No · 모델명 · 펫네임 · 일련번호 · IMEI · IMEI2 · 색상 · 매입원가 · 차감금액 · 차감항목 · 실매입가 · 특이사항 · 폰종류 · 보증기간"></textarea>
-      <div class="row" style="margin-top:8px">
+      <div class="row prow" style="margin-top:8px">
         <button class="btn sub noph" id="bParse">붙여넣은 내용 다시 읽기</button>
         <button class="btn gray" id="bAdd">+ 빈 줄 추가</button>
         <button class="btn gray" id="bClr">전체 비우기</button>
+        <button class="mlink noph" id="bMan2" type="button">＋ 수기로 기기 추가 (예외)</button>
       </div>
       <div class="msg" id="pmsg"></div>
     </div>
     <div class="card kdev">
-      <h2>2. 계약서에 들어갈 제품 (칸을 눌러 바로 수정)</h2>
+      <h2>2. 계약서에 들어갈 제품 <small class="h2s">칸을 눌러 바로 수정</small></h2>
       <div class="tblw"><table id="ptbl"><thead><tr>
         <th style="width:34px">#</th><th style="width:110px">재고번호(P/G No)</th><th style="width:150px">펫네임(없으면 모델명)</th><th style="width:110px">일련번호</th><th style="width:140px">IMEI</th><th style="width:140px">IMEI2</th><th style="width:70px">색상</th><th style="width:96px">실매입가</th><th style="width:110px">차감항목</th><th>특이사항</th><th style="width:34px"></th>
       </tr></thead><tbody></tbody></table></div>
@@ -2267,8 +2283,9 @@ function staffInit(){
   $('npN').onclick=function(){$('noProd').classList.add('hide');};
   /* 직접 입력 → v5.1 기기 추가 카드 */
   var MAN=['mPg','mModel','mSerial','mImei','mImei2','mColor','mPrice','mDeduct','mNote','mCap'];
-  function manOpen(on){var f=$('manF');f.classList.toggle('hide',!on);$('bMan').textContent=on?'기기 추가 닫기':'＋ 기기 추가';if(on){fillModelList();$('mModel').focus();}}
+  function manOpen(on){var f=$('manF');f.classList.toggle('hide',!on);$('bMan').textContent=on?'기기 추가 닫기':'＋ 기기 추가';if($('bMan2'))$('bMan2').textContent=on?'수기 추가 닫기':'＋ 수기로 기기 추가 (예외)';if(on){fillModelList();$('mModel').focus();}}
   $('bMan').onclick=function(){manOpen($('manF').classList.contains('hide'));};
+  if($('bMan2'))$('bMan2').onclick=function(){manOpen($('manF').classList.contains('hide'));};
   $('bManX').onclick=function(){manOpen(false);};
   $('mPrice').addEventListener('input',function(){var d=digits(this.value).replace(/^0+(?=\d)/,'');this.value=d?won(d):'';});
   function imeiChk(id,eid,req,final){var v=$(id).value,e='';

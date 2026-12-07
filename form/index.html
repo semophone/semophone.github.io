@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.7.4</title>
+<title>세모폰 전자서류 v5.8</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -346,6 +346,7 @@ input,select,textarea{font:inherit;color:inherit}
 .tsw.on{background:#fff;color:#7b2cbf;border-color:#fff}
 body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
 .tband{background:#7b2cbf;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:4px 10px;position:sticky;top:0;z-index:19}
+.rnoimg{display:block;font-size:13px;color:#888;margin-bottom:4px}
 .tghost{display:inline-block;vertical-align:middle;width:5em;height:1.6em;margin-left:2px;padding:0;border:0;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tfill{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 body.tst .tfill{display:flex}
@@ -1457,7 +1458,7 @@ var Transport=(function(){
    링크 = 주소#r=<토큰>.<열쇠K>. 열쇠는 주소 # 뒤에만 있어 Firebase로는 가지 않아요.
    Firebase: _remote/<토큰> = {ts, ex(만료), st:'open'|'done', k(서류 종류), x(K로 암호화한 서류 정보), kw(K를 매장 비밀번호로 감싼 것), s?(K로 암호화한 완료 요약), dt?}
              _rfile/<토큰>  = {ts, img(K로 암호화한 계약서), id?(K로 암호화한 신분증 사본)} — 무거운 파일은 따로 두어 목록을 가볍게 */
-var REMOTE_DAYS=7,REMOTE_KEEP=30;
+var REMOTE_DAYS=7,REMOTE_KEEP=30,IMG_KEEP=7; /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
 var KC=(function(){
   function b64(buf){var u=new Uint8Array(buf),s='',i,ch=0x8000;for(i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s);}
   function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -1484,6 +1485,7 @@ var RT=(function(){
     done:function(t,o){return req(mp+'/'+t+'.json','PATCH',o);},
     putFile:function(t,o){return req(fp+'/'+t+'.json','PUT',o);},
     getFile:function(t,f){return req(fp+'/'+t+'/'+f+'.json','GET');},
+    dropImg:function(t){return req(fp+'/'+t+'.json','DELETE').then(function(){return req(mp+'/'+t+'.json','PATCH',{img:0});});},
     del:function(t){return req(fp+'/'+t+'.json','DELETE').catch(function(){}).then(function(){return req(mp+'/'+t+'.json','DELETE');});}
   };
 })();
@@ -1920,7 +1922,7 @@ function staffInit(){
   $('npY').onclick=doSend;
   /* v3.1 비대면 링크 */
   /* 임시: 테스트용으로 비대면 링크 필수 입력 검사 끔 (2026-12-04 요청) — 다시 켜려면 false */
-  var REMOTE_TEST_LOOSE=true;
+  var REMOTE_TEST_LOOSE=false; /* v5.8: 필수 검사 다시 켬 — 테스트 모드일 때만 건너뜀 */
   $('bTest').onclick=function(){TEST.set(!TEST.on());toast(TEST.on()?'🧪 테스트 모드를 켰어요. 보내는 서류에 테스트 표시가 붙어요':'테스트 모드를 껐어요',4000);};TEST.ui();
   $('bRemote').onclick=function(){
     $('smsg').textContent='';testDev();
@@ -1928,9 +1930,9 @@ function staffInit(){
     if(!Crypt.ok()){$('smsg').textContent='이 브라우저는 암호화를 지원하지 않아요 (https 주소로 열어 주세요).';return;}
     if(!Crypt.pw()){$('smsg').textContent='비대면 링크를 만들려면 먼저 [매장 비밀번호 설정]을 해 주세요. (다른 PC에서도 결과를 열기 위해 필요해요)';return;}
     var real=realP(P);
-    if(!REMOTE_TEST_LOOSE&&!real.length){$('smsg').textContent='기기를 먼저 넣어 주세요. 비대면 링크는 검수가 끝난 기기·금액으로 만들어요.';return;}
-    if(!REMOTE_TEST_LOOSE&&real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
-    if(!REMOTE_TEST_LOOSE&&real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
+    if(!REMOTE_TEST_LOOSE&&!TEST.on()&&!real.length){$('smsg').textContent='기기를 먼저 넣어 주세요. 비대면 링크는 검수가 끝난 기기·금액으로 만들어요.';return;}
+    if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
+    if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
     var v=payload(),pre=collectPre(),tok=KC.u2url(KC.rnd(16)),K=KC.rnd(32),now=Date.now();
     v.r=['비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
     var b=this;b.disabled=true;b.textContent='만드는 중…';
@@ -2039,8 +2041,11 @@ function rInfo(t,rec){var c=remoteInfo[t];if(c&&c.st===rec.st)return Promise.res
 var rAgain=false;
 function rRefresh(){if(rBusy){rAgain=true;return;}rBusy=true;
   RT.list().then(function(all){all=all||{};var now=Date.now(),toks=Object.keys(all).sort(function(a,b){return (all[b].ts||0)-(all[a].ts||0);});
-    toks.forEach(function(t){if((all[t].ts||0)+REMOTE_KEEP*864e5<now){RT.del(t).catch(function(){});}});
-    toks=toks.filter(function(t){return (all[t].ts||0)+REMOTE_KEEP*864e5>=now;});
+    function gone(r){return r.st!=='done'&&(r.ex||r.ts||0)+IMG_KEEP*864e5<now;}
+    toks.forEach(function(t){var r=all[t];
+      if(gone(r)){RT.del(t).catch(function(){});return;}
+      if(r.st==='done'&&r.img!==0&&(r.dt||r.ts||0)+IMG_KEEP*864e5<now){RT.dropImg(t).then(function(){r.img=0;}).catch(function(){});r.img=0;}});
+    toks=toks.filter(function(t){return !gone(all[t]);});
     if(!Crypt.pw()){$('rMsgL').textContent=toks.length?'매장 비밀번호를 설정해야 비대면 서류 내용을 볼 수 있어요.':'';}else $('rMsgL').textContent='';
     return Promise.all(toks.map(function(t){return (Crypt.pw()?rInfo(t,all[t]):Promise.reject(new Error('nopw'))).then(function(i){return {t:t,r:all[t],i:i};},function(e){return {t:t,r:all[t],err:e};});}));})
   .then(function(rows){
@@ -2055,7 +2060,9 @@ function rRefresh(){if(rBusy){rAgain=true;return;}rBusy=true;
       if(s.flags&&s.flags.length)who+='<div class="rflag">⚠ '+s.flags.map(esc).join('<br>⚠ ')+'</div>';
       var dev=o.err?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':(ps.length?esc(ps[0][1]||ps[0][0])+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+'<br><b>'+won(total(ps))+'원</b>':'-');
       var acts='';
-      if(r.st==='done'&&!o.err){acts+='<button class="btn sub" data-ra="cmp" data-t="'+o.t+'">신분증 대조</button><button class="btn" data-ra="img" data-t="'+o.t+'">계약서 받기</button><button class="btn sub" data-ra="cimg" data-t="'+o.t+'">이미지 복사</button><button class="btn sub" data-ra="greet" data-t="'+o.t+'">인사말 복사</button>';if(s.idm)acts+='<button class="btn blue" data-ra="id" data-t="'+o.t+'">신분증 받기</button>';
+      var noImg=r.img===0;
+      if(r.st==='done'&&!o.err&&noImg)acts+='<span class="rnoimg">이미지 보관 기간(7일)이 지나 지웠어요</span><button class="btn sub" data-ra="greet" data-t="'+o.t+'">인사말 복사</button>';
+      if(r.st==='done'&&!o.err&&!noImg){acts+='<button class="btn sub" data-ra="cmp" data-t="'+o.t+'">신분증 대조</button><button class="btn" data-ra="img" data-t="'+o.t+'">계약서 받기</button><button class="btn sub" data-ra="cimg" data-t="'+o.t+'">이미지 복사</button><button class="btn sub" data-ra="greet" data-t="'+o.t+'">인사말 복사</button>';if(s.idm)acts+='<button class="btn blue" data-ra="id" data-t="'+o.t+'">신분증 받기</button>';
         if(s.phone)acts+='<button class="btn sub" data-ra="tel" data-t="'+o.t+'">번호 복사</button><button class="btn sub" data-ra="sms" data-t="'+o.t+'" title="번호와 인사말이 채워진 문자 앱을 열어요. 계약서 이미지는 문자 앱에서 직접 첨부해 주세요. (PC는 휴대폰과 연결 같은 앱이 있을 때만 열려요)">문자 보내기</button>';}
       if(r.st==='open'&&!exp&&!o.err)acts+='<button class="btn sub" data-ra="link" data-t="'+o.t+'">링크 복사</button>';
       acts+='<button class="btn gray" data-ra="del" data-t="'+o.t+'">삭제</button>';
@@ -2063,7 +2070,7 @@ function rRefresh(){if(rBusy){rAgain=true;return;}rBusy=true;
       if(r.st==='done')remoteSeen[o.t]=1;
       return '<tr><td><span class="rbdg '+(fc?'face">대면':'rem">비대면')+'</span>'+(tt?' <span class="rbdg tst">테스트</span>':'')+'<br>'+esc(hm(new Date(r.ts)).slice(5))+'</td><td>'+esc(KN[r.k]||KN.used)+'</td><td>'+dev+'</td><td>'+who+'</td><td>'+st+'</td><td>'+acts+'</td></tr>';}).join('');
     remoteSeen.__init=1;
-    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!isT(o))AS.save(o.t,o.r,(o.i&&o.i.s)||{});});
+    rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!isT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});
     $('rBody').innerHTML=H||'<tr><td colspan="6" style="color:#999">'+(rows.length?'해당하는 서류가 없어요':'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';})
   .catch(function(e){$('rMsgL').textContent='서류 목록을 못 불러왔어요: '+(e&&e.message||e)+' (로그인·Firebase 규칙 확인)';})
   .then(function(){rBusy=false;if(rAgain){rAgain=false;rRefresh();}});}
@@ -2410,7 +2417,7 @@ function custInit(){
     if(sc==='info'||sc==='hand'){tf=document.createElement('div');tf.className='tfill';tf.innerHTML='<button type="button" data-tfill>🧪 테스트: 전부 채우기</button><button type="button" data-tauto>🧪 끝까지 자동</button>';}
     else if(sc==='sign'){tf=document.createElement('div');tf.className='tfill';tf.innerHTML='<button type="button" data-tsig>🧪 예시 서명</button>';}
     if(tf)n.parentNode.insertBefore(tf,n.nextSibling);});
-  document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote)return;window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
+  document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote&&!(D&&D.t))return;window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
   $('cForm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tfill],[data-tauto],[data-tsig]');if(!b)return;e.preventDefault();
     if(b.hasAttribute('data-tauto'))tAuto();else if(b.hasAttribute('data-tsig')){if(!SIG.has())tDraw($('sig'));}else{tFill();toast('🧪 ①·②·④를 채웠어요. 신분증·서명은 직접 해 주세요');}});
@@ -2496,7 +2503,7 @@ function showStep(n){
   var pr='';for(var i=1;i<=NSTEP;i++)pr+='<i class="'+(i===n?'on':(i<n?'dn':''))+'">'+i+'</i>';
   $('prog').innerHTML=inF?pr:'';
   $('stepTxt').textContent=inF?n+'/'+NSTEP+' · '+secName(KIND,sec):(n===DONE?'완료':'');
-  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=(inF&&(sec==='info'||sec==='hand')&&!isRemote)?'visible':'hidden';}catch(e){}
+  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=(inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))?'visible':'hidden';}catch(e){}
   $('custTitle').textContent=n===0?'세모폰 전자서류':KTITLE[KIND];
   if(sec==='preview'||sec==='sign')renderPreview();
   if(sec==='sign')setTimeout(SIG.size,0);

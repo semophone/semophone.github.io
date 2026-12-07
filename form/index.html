@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.12.4</title>
+<title>세모폰 전자서류 v5.12.5</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2384,18 +2384,18 @@ var GC=(function(){
   function off(){ls(FK,null);ls(EK,null);email='';try{sessionStorage.removeItem(TK);}catch(e){}
     try{if(tok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tok,function(){});}catch(e){}
     tok=null;exp=0;ui();msg('');toast('구글 연락처 자동 저장을 껐어요',2500);}
-  function nameOf(s){var n=new Date();return s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()));}
+  function nameOf(s){var n=new Date();return (s.test?'테스트 ':'')+(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())));}
   function create(s){return fetch('https://people.googleapis.com/v1/people:createContact?personFields=names',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},
       body:JSON.stringify({names:[{unstructuredName:nameOf(s)}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]})})
     .then(function(x){if(x.status===401){tok=null;exp=0;try{sessionStorage.removeItem(TK);}catch(e){}var er=new Error('auth');er.code=401;throw er;}
       if(!x.ok){var e2=new Error('http '+x.status);e2.code=x.status;throw e2;}return x.json();});}
   function todo(rows){return (rows||[]).filter(function(o){var r=o.r||{},s=(o.i&&o.i.s)||{},sent=r.sent||{};
-    return r.st==='done'&&!o.err&&s.phone&&!(s.test)&&!(typeof rIsT==='function'&&rIsT(o))&&!sent.vcf&&!sent.gsave&&!inflight[o.t];});}
+    return r.st==='done'&&!o.err&&s.phone&&!sent.gsave&&!inflight[o.t];});}
   function run(rows){ui();if(!on()||busy)return;if(Date.now()<failT)return;var L=todo(rows);if(!L.length)return;
     if(!valid()){ui();return;}
     busy=true;var saved=[];
     (function next(){var o=L.shift();if(!o){busy=false;if(saved.length){toast('연락처 자동 저장: '+saved.join(', ')+(saved.length>1?'':'')+'\n카톡 → 친구 관리 → 친구 목록 새로고침(↻) 후 보내세요',7000);}return;}
-      var s=(o.i&&o.i.s)||{},rec=remoteRec[o.t]||o.r;if(rec.sent&&(rec.sent.vcf||rec.sent.gsave)){next();return;}
+      var s=(o.i&&o.i.s)||{},rec=remoteRec[o.t]||o.r;if(rec.sent&&rec.sent.gsave){next();return;}
       inflight[o.t]=1;
       create(s).then(function(){var now=Date.now();rec.sent=rec.sent||{};rec.sent.vcf=now;rec.sent.gsave=1;
           if(rec.sent.man===-1){rec.sent.man=0;}

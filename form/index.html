@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.11</title>
+<title>세모폰 전자서류 v5.11.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2288,7 +2288,7 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
   if(o.err)return '<div class="pcard">'+head+'</div>';
   var A='';
   /* 매장 방문·비대면 똑같이 4개 (비대면은 비대면 인사말 — rGreetFor) */
-  if(ph){if(!noImg)A+=pBtn(t,'kakao','카톡으로 보내기','kakao',sent);A+=pBtn(t,'vcf','전화번호 저장','',sent);
+  if(ph){A+=pBtn(t,'vcf','① 전화번호 저장','',sent);if(!noImg)A+=pBtn(t,'kakao','② 카톡으로 보내기','kakao',sent);
     if(!noImg)A+=pBtn(t,'mms','MMS로 보내기','sub',sent);A+=pBtn(t,'gshare','인사말만 보내기','sub',sent);}
   var S=(!noImg&&s.idm?pBtn(t,'cmp','신분증 대조','sub'):'')+(ph?pBtn(t,'tel','번호 복사','sub'):'')+'<button type="button" class="btn gray" data-ra="del" data-t="'+t+'">삭제</button>';
   var body=info+(A?'<div class="pacts">'+A+'</div>':'')+'<div class="pacts sm">'+S+'</div>'
@@ -2364,7 +2364,7 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
   if(a==='pdone'||a==='pundo'){var v=a==='pdone'?1:-1,rc=remoteRec[t];if(rc){rc.sent=rc.sent||{};rc.sent.man=v;}RT.mark(t,{man:v}).catch(function(){});toast(v===1?'처리 끝으로 옮겼어요':'처리할 서류로 돌렸어요',2500);rRender();return;}
   if(a==='kakao'||a==='mms'){rShare(t,s,a,b);return;}
   if(a==='gshare'){var gt=rGreetFor(t,s);if(navigator.share){navigator.share({text:gt}).then(function(){rMark(t,a,b);},function(){});}else copyText(gt).then(function(ok){toast(ok?'인사말을 복사했어요':'복사 실패');});return;}
-  if(a==='vcf'){rVcf(s);rMark(t,a,b);return;}
+  if(a==='vcf'){rVcf(s);rMark(t,a,b);setTimeout(function(){toast('저장한 뒤 카톡 → 친구 관리 → 친구 목록 새로고침(↻)을 누르고 카톡으로 보내세요',6000);},1500);return;}
   if(a==='paid'){if(CAN_SHARE_FILES){rOpenSms(s.phone,rPaidText(s));rMark(t,a,b);}else copyText(rPaidText(s)).then(function(ok){toast(ok?'입금 완료 문구를 복사했어요':'복사 실패');if(ok)rMark(t,a,b);});return;}
   if(a==='tel'){copyText(String(s.phone||'').replace(/\D/g,'')).then(function(ok){toast(ok?'번호 '+(s.phone||'')+' 복사했어요':'복사 실패');});return;}
   if(a==='sms'){rMark(t,a,b);var body=fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name),href='sms:'+String(s.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);

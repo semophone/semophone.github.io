@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.12</title>
+<title>세모폰 전자서류 v5.12.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2349,6 +2349,11 @@ function rGreetFor(t,s){var fc=(remoteRec[t]||{}).f==='face';return fc?greetFor(
 function rPaidText(s){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(s.name||'')+' 고객님, 판매금액 '+won(s.total||0)+'원 입금 완료했습니다.\n이용해 주셔서 감사합니다.\n건강하시고 또 뵙겠습니다.\n\n'+INTRO_TEXT;}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
 function rVcf(s){var n=new Date(),nm=s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())),tel=s.phone||'';
+  /* v5.12.1: 안드로이드는 연락처 앱 '새 연락처' 화면을 이름·번호 채워서 바로 열기 (저장 한 번) */
+  if(/Android/i.test(navigator.userAgent)){
+    var u='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name='+encodeURIComponent(nm)+';S.phone='+encodeURIComponent(tel)+';i.phone_type=2;end';
+    try{location.href=u;toast('연락처 앱에서 [저장]을 눌러 주세요',4000);return;}catch(e){}
+  }
   var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:'+nm+';;;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
   rDownload(new Blob([v],{type:'text/x-vcard;charset=utf-8'}),nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf');
   toast('연락처 파일을 받았어요. 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',6000);}

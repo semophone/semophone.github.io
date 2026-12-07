@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.12.3</title>
+<title>세모폰 전자서류 v5.12.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2351,12 +2351,8 @@ function rPaidText(s){return '안녕하세요. 스마트폰 거래소 세모폰 
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
 function rVcf(s){var n=new Date(),nm=s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())),tel=s.phone||'';
   var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:'+nm+';;;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
-  /* v5.12.3: 폰은 공유 창으로 넘겨 [연락처] 앱을 고르면 바로 저장 화면 (크롬은 vcf를 다운로드만 하므로) */
-  var fn=nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf';
-  try{var f=new File([v],fn,{type:'text/x-vcard'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){},function(){});toast('공유 창에서 [연락처]를 고르면 저장 화면이 떠요',5000);return;}}catch(e){}
   rDownload(new Blob([v],{type:'text/x-vcard;charset=utf-8'}),nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf');
-  toast('연락처 파일을 받았어요. 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',6000);}
+  toast(/Android/i.test(navigator.userAgent)?'아래에 뜨는 다운로드 알림에서 [열기]를 누르면 연락처에 저장돼요':'연락처 파일을 받았어요. 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',7000);}
 /* v5.12: 구글 연락처 자동 저장 — 켠 기기(업무폰)에서만. 토큰은 메모리+sessionStorage(55분), 만료되면 [다시 연결] (팝업은 직원이 눌러야 열림) */
 var GC=(function(){
   var CID='379067868451-gc9d10rnboihg46ro4lh7jdsuu7mqesg.apps.googleusercontent.com',SCOPE='https://www.googleapis.com/auth/contacts openid email';

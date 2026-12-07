@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.19</title>
+<title>세모폰 전자서류 v5.19.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2525,7 +2525,7 @@ function rGreetFor(t,s){var fc=(remoteRec[t]||{}).f==='face';return fc?greetFor(
 function rPaidText(s){return '안녕하세요. 스마트폰 거래소 세모폰 입니다.\n'+(s.name||'')+' 고객님, 판매금액 '+won(s.total||0)+'원 입금 완료했습니다.\n이용해 주셔서 감사합니다.\n건강하시고 또 뵙겠습니다.\n\n'+INTRO_TEXT;}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
 function rVcf(s){var n=new Date(),nm=cleanName(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))),tel=s.phone||'';
-  var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:'+nm+';;;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
+  var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:;'+nm+';;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
   rDownload(new Blob([v],{type:'text/x-vcard;charset=utf-8'}),nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf');
   toast(/Android/i.test(navigator.userAgent)?'아래에 뜨는 다운로드 알림에서 [열기]를 누르면 연락처에 저장돼요':'연락처 파일을 받았어요. 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',7000);}
 /* v5.12: 구글 연락처 자동 저장 — 켠 기기(업무폰)에서만. 토큰은 메모리+sessionStorage(55분), 만료되면 [다시 연결] (팝업은 직원이 눌러야 열림) */
@@ -2574,7 +2574,13 @@ var GC=(function(){
   function dash(d){return d.length===11?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d.length===10?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d;}
   var PAT=/^(테스트 )?(.+?)님 (\S+(?:매입|개통)) (\d{6})$/;
   function trade(nm){var m=PAT.exec(String(nm||'').trim());return m?m[3]+' '+m[4]:'';}
-  function pName(p){return (p&&p.names&&p.names[0]&&(p.names[0].unstructuredName||p.names[0].displayName))||'';}
+  function pName(p){var n=p&&p.names&&p.names[0];if(!n)return '';
+    /* 예전에 순서가 섞여 저장된 것도 우리 형식으로 알아보게: 보낸 원문(unstructuredName)·이름칸·표시이름·성+이름 조합 중 형식에 맞는 것 */
+    var c=[n.unstructuredName,(!n.familyName&&!n.middleName)?n.givenName:'',n.displayName,[n.familyName,n.middleName,n.givenName].filter(Boolean).join(' '),[n.givenName,n.middleName,n.familyName].filter(Boolean).join(' ')].filter(Boolean);
+    for(var i=0;i<c.length;i++)if(PAT.test(String(c[i]).trim()))return String(c[i]).trim();
+    return n.displayName||n.unstructuredName||n.givenName||'';}
+  /* v5.19: 구글이 성/이름으로 쪼개 순서를 바꾸지 않게 전체 문자열을 이름(givenName) 칸 하나에만 넣음 */
+  function nmObj(nm){return [{givenName:nm}];}
   function pMemo(p){return (p&&p.biographies&&p.biographies[0]&&p.biographies[0].value)||'';}
   function search(phone,test){var d=nd(phone);if(!d)return Promise.resolve(null);
     var w=warmed?Promise.resolve():api('people:searchContacts?query=&readMask=names').then(function(){warmed=true;},function(e){if(e.code===401)throw e;warmed=true;});
@@ -2588,14 +2594,14 @@ var GC=(function(){
     /* v5.13.3: 테스트 번호 010-0000-0000은 실제 저장 없이 저장됨 표시만 */
     if(nd(s.phone)==='01000000000')return Promise.resolve({act:'skip',name:nm});
     return search(s.phone,!!s.test).then(function(p){
-      if(!p)return api('people:createContact?personFields=names',{method:'POST',body:{names:[{unstructuredName:nm}],phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]}}).then(function(){return {act:'create',name:nm};});
+      if(!p)return api('people:createContact?personFields=names',{method:'POST',body:{names:nmObj(nm),phoneNumbers:[{value:String(s.phone||''),type:'mobile'}]}}).then(function(){return {act:'create',name:nm};});
       var old=pName(p),lines=pMemo(p).split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
       if(old===nm)return {act:'same',name:nm};
       var ot=trade(old),add=ot||trade(nm),rename=!!ot;
       if(!add)return {act:'same',name:old};
       lines=[add].concat(lines.filter(function(x){return x!==add;}));
       var body={etag:p.etag,biographies:[{value:lines.join('\n'),contentType:'TEXT_PLAIN'}]},f='biographies';
-      if(rename){body.names=[{unstructuredName:nm}];f='names,biographies';}
+      if(rename){body.names=nmObj(nm);f='names,biographies';}
       return api(p.resourceName+':updateContact?updatePersonFields='+f+'&personFields=names',{method:'PATCH',body:body}).then(function(){return {act:rename?'update':'memo',name:rename?nm:old,prev:old};});});}
   function todo(rows){return (rows||[]).filter(function(o){var r=o.r||{},s=(o.i&&o.i.s)||{},sent=r.sent||{};
     return r.st==='done'&&!o.err&&s.phone&&!sent.gsave&&!inflight[o.t];});}
@@ -2632,7 +2638,7 @@ var GC=(function(){
     $('gcOn').onclick=function(){ask('consent');};$('gcRe').onclick=function(){ask('');};
     $('gcOff').onclick=function(){if(typeof confirmBox==='function')confirmBox('이 기기에서 구글 연락처 자동 저장을 끌까요?',off);else off();};
     ui();setInterval(function(){if(on())ui();},60000);}
-  return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade}};
+  return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade,saveP:saveP,pName:pName}};
 })();
 function openKakaoApp(){/* v5.16.1: 안드로이드 크롬·홈화면 앱은 kakaotalk:// 를 조용히 무시함 → intent:// 로 카톡 앱을 직접 엶 */
   var and=/Android/i.test(navigator.userAgent),url=and?'intent://main#Intent;scheme=kakaotalk;package=com.kakao.talk;end':'kakaotalk://main';
@@ -3588,7 +3594,7 @@ function vcfName(){var n=new Date(),ps=(D&&D.p)||[],m=ps.length?shortModel(ps[0]
   return C.name+'님 '+m+'매입 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate());}
 function saveVcf(){
   var nm=vcfName(),tel=C.phone;
-  var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:'+nm+';;;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
+  var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:;'+nm+';;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
   var blob=new Blob([v],{type:'text/x-vcard;charset=utf-8'}),u=URL.createObjectURL(blob);
   var a=document.createElement('a');a.href=u;a.download=nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf';document.body.appendChild(a);a.click();
   setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);

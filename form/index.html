@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.21</title>
+<title>세모폰 전자서류 v5.21.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2803,7 +2803,10 @@ var AS=(function(){
   function exists(d,n){return d.getFileHandle(n).then(function(){return true;},function(){return false;});}
   function freeBase(d,base,ext){var i=1;function tryN(){var b=i===1?base:base+'_'+i;return exists(d,b+'_계약서'+ext).then(function(x){if(x&&i<50){i++;return tryN();}return b;});}return tryN();}
   function isSaved(t,r){return !!((r&&r.sent&&r.sent.save)||saved()[t]);}
-  function save(t,r,s){if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;if(!resaveAll&&r&&r.sent&&r.sent.save)return;busy[t]=1;
+  function save(t,r,s){
+    /* v5.21.1: 예전에 이 PC에만 저장 기록이 있던 건은 서버에도 '저장됨'을 남겨 폰 경고가 사라지게 */
+    if(saved()[t]&&r&&!(r.sent&&r.sent.save)&&!busy[t]){var now0=Date.now();r.sent=r.sent||{};r.sent.save=now0;RT.mark(t,{save:now0}).catch(function(){});try{asWarnUpdate();}catch(e){}return;}
+    if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;if(!resaveAll&&r&&r.sent&&r.sent.save)return;busy[t]=1;
     var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'년 '+pad(d0.getMonth()+1)+'월';
     var v2=String(s.vcf2||s.vcf||(nm+'님 '+String(d0.getFullYear()).slice(2)+pad(d0.getMonth()+1)+pad(d0.getDate())));
     var base0=v2.replace(/[\\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_'),ext=(s.mime==='image/jpeg'?'.jpg':'.png'),md,base;

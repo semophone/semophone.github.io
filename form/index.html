@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.21.1</title>
+<title>세모폰 전자서류 v5.22</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -399,6 +399,8 @@ body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
 .aswarn .awtx{flex:1 1 auto;min-width:0}.aswarn .awtx small{display:block;font-weight:500;font-size:13.5px;opacity:.92}
 .aswarn.urgent{background:#8e0000;animation:awp 1.6s ease-in-out infinite}@keyframes awp{50%{background:#c62828}}
 .aswarn button{flex:0 0 auto;background:#fff!important;color:#c62828!important;border:0!important;font-weight:800;min-height:40px;padding:4px 16px;border-radius:8px}
+.gcwarnp{background:#c62828;color:#fff;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700;word-break:keep-all;display:flex;align-items:center;gap:8px}.gcwarnp .gwtx{flex:1 1 auto;min-width:0;line-height:1.4}.gcwarnp button{flex:0 0 auto;background:#fff!important;color:#c62828!important;border:0!important;font-weight:800;min-height:40px;padding:4px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
+.gcext{background:#fff8e1;color:#7a4a00;border:1px solid #f3d27a;border-radius:8px;padding:6px 10px;font-size:14px;display:flex;align-items:center;gap:8px;word-break:keep-all}.gcext span{flex:1 1 auto;min-width:0}.gcext button{flex:0 0 auto;min-height:36px;padding:2px 12px;font-size:14px;white-space:nowrap}
 .aswarnp{background:#fdecea;color:#b3261e;border:1px solid #f5c2bd;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px;font-weight:700;word-break:keep-all}
 .rnoimg{display:block;font-size:13px;color:#888;margin-bottom:4px}
 .tghost{display:inline-block;vertical-align:middle;width:5em;height:1.6em;margin-left:2px;padding:0;border:0;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -878,6 +880,8 @@ body.remote #idHd{color:var(--o)}
   <div class="top"><b>세모폰 전자서류 · 직원용</b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 손님 화면에 [예시로 채우기]가 나와요">🧪 테스트 모드</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
   <div class="aswarn hide" id="asWarn"></div>
   <div class="ptabs" id="pTabs"><button type="button" data-pt="todo" class="on">📥 처리할 서류 <b id="ptN">0</b></button><button type="button" data-pt="done">✅ 처리 완료</button><button type="button" data-pt="send">📝 서류 보내기</button></div>
+  <div class="gcwarnp hide" id="gcWarnP" style="margin:8px 12px 0"></div>
+  <div class="gcext hide" id="gcExt" style="margin:8px 12px 0"></div>
   <div class="aswarnp hide" id="asWarnP" style="margin:8px 12px"></div>
   <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button><button type="button" data-k="mvno">후불 알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
   <div class="wrap">
@@ -1280,6 +1284,11 @@ body.remote #idHd{color:var(--o)}
   <label class="kks"><input type="checkbox" id="kkSkip"> 오늘은 다시 묻지 않기</label>
   <div class="kkb"><button class="btn sub" id="kkOpen" type="button">카톡 다시 열기</button><button class="btn kakao" id="kkGo" type="button">보내기</button></div>
   <button class="btn gray kkx" id="kkX" type="button">닫기</button>
+</div></div>
+<div class="modal hide" id="gcWarnM"><div class="box" style="max-width:480px;text-align:left;border:3px solid #c62828">
+  <div style="font-size:19px;font-weight:800;color:#c62828;margin-bottom:8px;word-break:keep-all;line-height:1.4">⚠ 구글 연락처 자동 저장이<br>꺼져 있어요</div>
+  <div id="gcWarnMTx" style="font-size:16px;line-height:1.6;color:#333;word-break:keep-all"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px;flex-wrap:wrap"><button class="btn gray" id="gcWarnLater" type="button">나중에 (30분)</button><button class="btn" id="gcWarnOn" type="button" style="background:#c62828;border-color:#c62828">다시 연결</button></div>
 </div></div>
 <div class="modal hide" id="asWarnM"><div class="box" style="max-width:520px;text-align:left;border:3px solid #c62828">
   <div style="font-size:21px;font-weight:800;color:#c62828;margin-bottom:8px">⚠ 계약서·신분증 자동 저장이 꺼져 있어요</div>
@@ -2238,7 +2247,7 @@ function staffInit(){
   $('vwX').onclick=function(){$('vwM').classList.add('hide');[].forEach.call($('vwImg').querySelectorAll('img'),function(im){try{URL.revokeObjectURL(im.src);}catch(e){}});$('vwImg').innerHTML='';};
   $('vwM').onclick=function(e){if(e.target===this)$('vwX').onclick();};
   try{TX.init();}catch(e){}
-  if(!isRemoteUrl()&&!isTabletUrl()){AS.init();try{asWarnInit();}catch(e){}try{GC.init();}catch(e){}rRefresh();RS.open();
+  if(!isRemoteUrl()&&!isTabletUrl()){AS.init();try{asWarnInit();}catch(e){}try{GC.init();}catch(e){}try{gcWarnInit();}catch(e){}rRefresh();RS.open();
     if(FA.on){setInterval(function(){if(isStaffAcct())RS.open();},50*60000);FA.sub(function(){if(isStaffAcct())RS.open();else RS.close();});}
     setInterval(function(){if(!document.hidden&&!RS.ok())rRefresh();},60000); /* 실시간 연결이 끊겼을 때만 60초마다 */
     document.addEventListener('visibilitychange',function(){if(!document.hidden)rRefresh();});window.addEventListener('focus',function(){rRefresh();});}
@@ -2440,7 +2449,7 @@ function rGroups(rows){var G={},order=[];rows.forEach(function(o){var ck=kChip(r
 var asWarnLast=-1;
 function asUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){var r=o.r;return r&&r.st==='done'&&!o.err&&!rIsT(o)&&r.img!==0&&!AS.isSaved(o.t,r);})
   .map(function(o){var age=now-(o.r.dt||o.r.ts||now);return {o:o,age:age,left:Math.ceil((IMG_UNSAVED*864e5-age)/864e5)};}).sort(function(a,b){return b.age-a.age;});}
-function asWarnUpdate(){var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN_SHARE_FILES;
+function asWarnUpdate(){try{gcWarnUpdate();}catch(e){}var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN_SHARE_FILES;
   var off=pc&&L.length>0&&!AS.active(),soon=L.filter(function(x){return x.left<=3;}).length,old=L[0];
   var nmOf=function(x){var s=(x.o.i&&x.o.i.s)||{};return cleanName(s.name||'손님')+'님';};
   b.classList.toggle('hide',!off);b.classList.toggle('urgent',off&&soon>0);
@@ -2458,6 +2467,32 @@ function asWarnUpdate(){var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN
     m.classList.remove('hide');
     try{var lt=+localStorage.getItem('semophone_aswarn_ntf')||0;if(Date.now()-lt>3600000){rNotify('⚠ 자동 저장 꺼짐','저장 안 된 서류 '+L.length+'건 — PC 직원 페이지에서 [지금 켜기]');localStorage.setItem('semophone_aswarn_ntf',String(Date.now()));}}catch(e){}}
   asWarnLast=L.length;}
+/* v5.22: 업무폰 구글 연락처 자동 저장 꺼짐 경고 — 빨간 줄 + 팝업, 만료 5분 전 '연결 연장' */
+var gcWarnLast=-1,gcWarnForce=true;
+function gcUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){var r=o.r,s=(o.i&&o.i.s)||{},sent=(r&&r.sent)||{};
+  return r&&r.st==='done'&&!o.err&&!rIsT(o)&&s.phone&&!sent.gsave&&(now-(r.dt||r.ts||now))>2*60000;});}
+function gcWarnUpdate(){var bar=$('gcWarnP');if(!bar)return;var ph=!!CAN_SHARE_FILES,st=GC.state(),L=gcUnsaved();
+  var off=ph&&L.length>0&&!(st.on&&st.valid),expired=st.on&&!st.valid;
+  bar.classList.toggle('hide',!off);
+  if(off){bar.innerHTML='<span class="gwtx">⚠ 구글 연락처 자동 저장이 꺼져 있어요<br><span style="font-weight:500">저장 안 된 손님 '+L.length+'명</span></span><button type="button" id="gcWarnBtn">'+(st.on?'다시 연결':'연결하기')+'</button>';
+    $('gcWarnBtn').onclick=function(){GC.connect();};}
+  /* 만료 5분 전 연장 */
+  var ext=$('gcExt');if(ext){var soon=ph&&st.on&&st.valid&&st.exp-Date.now()<5*60000&&!document.hidden;ext.classList.toggle('hide',!soon);
+    if(soon&&!ext.firstChild){ext.innerHTML='<span>구글 연결이 곧 풀려요</span><button type="button" class="btn sub" id="gcExtBtn">구글 연결 연장</button>';$('gcExtBtn').onclick=function(){GC.connect();};}
+    if(!soon)ext.innerHTML='';}
+  var m=$('gcWarnM');if(!m)return;
+  if(!off){m.classList.add('hide');gcWarnLast=L.length;return;}
+  var snz=0;try{snz=+sessionStorage.getItem('semophone_gcwarn_snz')||0;}catch(e){}
+  if((gcWarnForce||gcWarnLast<0||L.length>gcWarnLast)&&Date.now()>snz&&!document.hidden){
+    $('gcWarnMTx').innerHTML=(expired?'구글 연결이 1시간마다 풀려요.<br><b>[다시 연결]</b>을 한 번 눌러 주세요.':'이 폰에서 <b>[연결하기]</b>를 한 번 눌러<br>자동 저장을 켜 주세요.')+'<br><br>저장 안 된 손님 <b style="color:#c62828">'+L.length+'명</b>';
+    $('gcWarnOn').textContent=st.on?'다시 연결':'연결하기';m.classList.remove('hide');}
+  if(document.hidden){try{var lt=+localStorage.getItem('semophone_gcwarn_ntf')||0;if(Date.now()-lt>3600000){rNotify('⚠ 구글 연락처 저장 꺼짐','저장 안 된 손님 '+L.length+'명 — [다시 연결]을 눌러 주세요');localStorage.setItem('semophone_gcwarn_ntf',String(Date.now()));}}catch(e){}}
+  gcWarnForce=false;gcWarnLast=L.length;}
+function gcWarnInit(){var m=$('gcWarnM');if(!m)return;
+  $('gcWarnLater').onclick=function(){try{sessionStorage.setItem('semophone_gcwarn_snz',String(Date.now()+30*60000));}catch(e){}m.classList.add('hide');};
+  $('gcWarnOn').onclick=function(){m.classList.add('hide');GC.connect();};
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){gcWarnForce=true;}gcWarnUpdate();});
+  setInterval(gcWarnUpdate,30000);}
 function asWarnInit(){var m=$('asWarnM');if(!m)return;
   $('asWarnLater').onclick=function(){try{sessionStorage.setItem('semophone_aswarn_snz',String(Date.now()+30*60000));}catch(e){}m.classList.add('hide');};
   $('asWarnOn').onclick=function(){m.classList.add('hide');AS.turnOn();};}
@@ -2579,7 +2614,7 @@ var GC=(function(){
   /* v5.15: 작은 칩 + 눌러서 여는 작은 창 */
   function chip(cls,txt){var c=$('gcChip');if(!c)return;c.className='gcchip '+cls;c.innerHTML=txt;
     var w=$('gcWrap'),pm=$('staff')&&$('staff').classList.contains('pmode');if(w)w.classList.toggle('pcoff',!pm&&!on());}
-  function ui(){var b=$('gcBar');if(!b)return;var st=$('gcStat');
+  function ui(){try{if(typeof gcWarnUpdate==='function')setTimeout(gcWarnUpdate,0);}catch(e){}var b=$('gcBar');if(!b)return;var st=$('gcStat');
     if(!on()){st.textContent='꺼짐';st.style.color='';$('gcOn').classList.remove('hide');$('gcRe').classList.add('hide');$('gcOff').classList.add('hide');chip('off','구글 연결');return;}
     $('gcOn').classList.add('hide');$('gcOff').classList.remove('hide');
     if(valid()){st.textContent='켜짐'+(email?' · '+email:'');st.style.color='#1f7a44';$('gcRe').classList.add('hide');chip('ok','구글 연락처 <i></i>');}
@@ -2675,7 +2710,7 @@ var GC=(function(){
     $('gcOn').onclick=function(){ask('consent');};$('gcRe').onclick=function(){ask('');};
     $('gcOff').onclick=function(){if(typeof confirmBox==='function')confirmBox('이 기기에서 구글 연락처 자동 저장을 끌까요?',off);else off();};
     ui();setInterval(function(){if(on())ui();},60000);}
-  return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade,saveP:saveP,pName:pName}};
+  return {init:init,run:run,ui:ui,saveDoc:saveDoc,ready:function(){return on()&&valid();},state:function(){return {on:on(),valid:valid(),exp:exp,tok:!!tok};},connect:function(){return ask(on()?'':'consent');},test:{valid:valid,set:function(t,e){tok=t;exp=e;},nd:nd,trade:trade,saveP:saveP,pName:pName}};
 })();
 function openKakaoApp(){/* v5.16.1: 안드로이드 크롬·홈화면 앱은 kakaotalk:// 를 조용히 무시함 → intent:// 로 카톡 앱을 직접 엶 */
   var and=/Android/i.test(navigator.userAgent),url=and?'intent://main#Intent;scheme=kakaotalk;package=com.kakao.talk;end':'kakaotalk://main';

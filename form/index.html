@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.22.4</title>
+<title>세모폰 전자서류 v5.22.5</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2147,6 +2147,11 @@ function collectPre(){ // 대신 입력 → 짧은 키 객체 (비어 있으면 
   if(o.gh)o.gt=hm(new Date());
   return o;}
 var sentId=null;
+/* v5.22.5: 손님 작성이 끝나면 직원 화면의 기기·손님 칸을 비워요 — 켜 둔 화면에 지난 손님 정보가 남아 다음 서류로 같이 가는 일 방지 */
+function staffClear(){P=[];renderStaff();if($('pmsg'))$('pmsg').textContent='';
+  Object.keys(PRE_IDS).forEach(function(k){var e=$(PRE_IDS[k]);if(e)e.value='';});if($('pHd'))$('pHd').checked=false;
+  ['mvN','mvPh','sRmk','sdDate','sdAmt'].forEach(function(id){var e=$(id);if(e)e.value='';});
+  try{mvPrevUpd();}catch(e){}}
 function setStat(cls,txt){var s=$('sStat');s.className='stat '+cls;s.textContent=txt;}
 function pwRefresh(){var on=!!Crypt.pw();
   [['pwStat'],['pwStatT'],['pwStatM']].forEach(function(a){var e=$(a[0]);if(!e)return;e.textContent=on?'설정됨':'미설정';e.className=on?'on':'off';});
@@ -2221,7 +2226,11 @@ function staffInit(){
   function testDev(){if(!TEST.on()||isMv(SK)||realP(P).length)return;
     P.push(['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']);renderStaff();toast('🧪 테스트 모드: 예시 기기 1대를 넣었어요');}
   $('bSend').onclick=function(){
-    $('smsg').textContent='';testDev();
+    $('smsg').textContent='';
+    /* v5.22.5: 태블릿이 다른 서류를 작성 중이면 한 번 더 묻기 (보내면 태블릿 서류가 바뀌어요) */
+    {var o0=tabStatV,bs=$('bSend');if(!bs._go&&o0&&o0.ts&&Date.now()-o0.ts<3*60000&&o0.s&&+o0.s!==DONE&&KN[o0.k]&&o0.k!==SK){
+      confirmBox('태블릿은 지금 「'+KN[o0.k]+'」 작성 중이에요. 「'+KN[SK]+'」 서류를 보내면 태블릿 화면이 이 서류로 바뀌어요. 보낼까요?',function(){bs._go=1;try{bs.click();}finally{bs._go=0;}});return;}}
+    testDev();
     if(Transport.fb&&(!Crypt.ok()||!Crypt.pw())){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 기기 정보도 매장 비밀번호로 암호화해서 보내요.';return;}
     if(isMv(SK)){
       if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 골라 주세요.';return;}
@@ -2352,7 +2361,7 @@ function staffInit(){
     previewOnly=true;openCustomer(payload(),isMv(SK)?collectPreM():collectPre());};
   if(!isRemoteUrl())Transport.listen(function(v){
     if(!sentId)return;
-    if(v&&v.id===sentId&&v.st==='done'){setStat('done','손님 작성 완료 (태블릿에서 서명까지 마쳤어요)');sentId=null;Transport.clear();}
+    if(v&&v.id===sentId&&v.st==='done'){staffClear();setStat('done','손님 작성 완료 (태블릿에서 서명까지 마쳤어요) · 다음 손님을 위해 기기·손님 정보 칸을 비웠어요');sentId=null;Transport.clear();}
     else if(v&&v.id===sentId&&v.st==='timeout'){setStat('to','시간 초과로 취소됨 — 태블릿에서 20분 안에 작성하지 않아 입력이 지워졌어요');sentId=null;Transport.clear();}
     else if(!v){setStat('','태블릿 서류가 없어졌어요 (취소 또는 정리됨)');sentId=null;}
     else if(v.id!==sentId){setStat('','다른 PC에서 새 서류를 보냈어요');sentId=null;}

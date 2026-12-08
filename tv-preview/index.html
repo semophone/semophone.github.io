@@ -167,7 +167,7 @@ body{font-family:"SemoSans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sa
 .s-sale .fn{color:#5E554A;opacity:1}
 
 /* v3.21 매입 시세 · 개인정보 보호 (삽니다 다음) */
-.scene.s-price{background:#E8E3DC}
+.scene.s-privacy{background:#E8E3DC}
 .s-price .hl{background:linear-gradient(transparent 60%,#FFC09A 60%,#FFC09A 92%,transparent 92%)}
 .s-privacy .hl{background:linear-gradient(transparent 60%,#F9B98C 60%,#F9B98C 92%,transparent 92%)}
 .s-price .prart,.s-privacy .pvart{position:absolute;right:64px;bottom:276px;width:450px;height:450px}
@@ -406,7 +406,7 @@ var ART = {
     '<path d="M196 244L382 402M373 357L382 402L336 400" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'+
     '<path d="M196 244L382 402M373 357L382 402L336 400" fill="none" stroke="#F26B21" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'+
     '</svg>',
-  price:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#F7F4EE"/>'+
+  price:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#EFE9DF"/>'+
     '<rect x="170" y="56" width="300" height="528" rx="50" fill="#fff" stroke="#1F1B16" stroke-width="14"/>'+
     '<path d="M290 100h60" stroke="#1F1B16" stroke-width="11" stroke-linecap="round"/>'+
     '<text x="208" y="184" font-family="SemoSans,sans-serif" font-weight="900" font-size="44" fill="#1F1B16" letter-spacing="-2">중고폰 시세</text>'+
@@ -418,7 +418,7 @@ var ART = {
     '<g transform="translate(488 96)"><rect x="-96" y="-44" width="192" height="88" rx="44" fill="#F26B21" stroke="#1F1B16" stroke-width="12"/>'+
     '<text x="0" y="17" text-anchor="middle" font-family="SemoSans,sans-serif" font-weight="900" font-size="50" fill="#fff" letter-spacing="-1">12:00</text></g>'+
     '</svg>',
-  privacy:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#EFE9DF"/>'+
+  privacy:'<svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="#F7F4EE"/>'+
     '<rect x="170" y="56" width="300" height="528" rx="50" fill="#fff" stroke="#1F1B16" stroke-width="14"/>'+
     '<path d="M290 100h60" stroke="#1F1B16" stroke-width="11" stroke-linecap="round"/>'+
     '<circle cx="320" cy="262" r="84" fill="#F26B21" stroke="#1F1B16" stroke-width="12"/>'+
@@ -465,6 +465,16 @@ var SCENES = [
       '<div class="st"><i>4</i><b>당일 입금</b></div>'+
     '</div>' },
 
+  { id:'privacy', sec:12, cls:'s-privacy', html:
+    '<div class="kicker in d1">중고폰 삽니다</div>'+
+    '<div class="title in d1"><span class="hl">개인정보 사고 0건</span><br>2011년부터 지켜 왔습니다.</div>'+
+    '<div class="pvart in d2">'+ART.privacy+'</div>'+
+    '<ul class="pvck in d2">'+
+      '<li>복원 불가능한 완전 초기화</li>'+
+      '<li>초기화 화면 직접 확인</li>'+
+      '<li>초기화 인증서 발행 <small>(유료)</small></li>'+
+    '</ul>' },
+
   { id:'price', sec:12, cls:'s-price', html:
     '<div class="kicker in d1">중고폰 삽니다</div>'+
     '<div class="title in d1">자신 있으니까<br><span class="hl">매일 시세 공개</span>합니다.</div>'+
@@ -475,16 +485,6 @@ var SCENES = [
       '<div class="st"><b>차감 기준 공개</b></div>'+
       '<div class="st"><b>안 파셔도 OK</b></div>'+
     '</div>' },
-
-  { id:'privacy', sec:12, cls:'s-privacy', html:
-    '<div class="kicker in d1">중고폰 삽니다</div>'+
-    '<div class="title in d1"><span class="hl">개인정보 사고 0건</span><br>2011년부터 지켜 왔습니다.</div>'+
-    '<div class="pvart in d2">'+ART.privacy+'</div>'+
-    '<ul class="pvck in d2">'+
-      '<li>복원 불가능한 완전 초기화</li>'+
-      '<li>초기화 화면 직접 확인</li>'+
-      '<li>초기화 인증서 발행 <small>(유료)</small></li>'+
-    '</ul>' },
 
   { id:'sale', sec:12, cls:'s-sale', html:
     '<div class="kicker in d1">중고폰 팝니다</div>'+

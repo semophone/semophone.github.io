@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.22.5</title>
+<title>세모폰 전자서류 v5.22.6</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -3208,6 +3208,7 @@ function custInit(){
     if(tf)n.parentNode.insertBefore(tf,n.nextSibling);});
   var tgLast=0;document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote&&!(D&&D.t))return;
     var now=Date.now();if(now-tgLast>1200){tgLast=now;return;}tgLast=0; /* v5.16: 두 번 연속 눌러야 */
+    if(secOf(step)==='preview'){if(!D&&!isRemote&&TEST.cust()){tEnsureD();g.style.visibility='hidden';}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 */
     if(!TEST.cust()&&C&&(String(C.name||'').trim()||String(C.phone||'').trim())){toast('손님이 이미 입력 중이라 테스트로 바꾸지 않았어요',3000);return;}window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
   $('cForm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tfill],[data-tauto],[data-tsig]');if(!b)return;e.preventDefault();
@@ -3295,7 +3296,7 @@ function showStep(n){
   var pr='';for(var i=1;i<=NSTEP;i++)pr+='<i class="'+(i===n?'on':(i<n?'dn':''))+'">'+i+'</i>';
   $('prog').innerHTML=inF?pr:'';
   $('stepTxt').textContent=inF?n+'/'+NSTEP+' · '+secName(KIND,sec):(n===DONE?'완료':'');
-  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=(inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))?'visible':'hidden';}catch(e){}
+  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=((inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))||(sec==='preview'&&!D&&!isRemote&&TEST.cust()))?'visible':'hidden';}catch(e){}
   $('custTitle').textContent=n===0?'세모폰 전자서류':KTITLE[KIND];
   if(sec==='preview'||sec==='sign'){if(sec==='sign'&&!cvOpen)PVZ=1;renderPreview();}
   if(sec==='sign')setTimeout(SIG.size,0);
@@ -3325,7 +3326,8 @@ function tEnsureD(){if(D||!TEST.cust())return;var now=Date.now(),d=new Date(),v=
   D=mkD(v);D.t=1;curId=null;refreshDyn();renderPreview();if(isMv(KIND))renderMvInfo();TEST.ui();toast('🧪 예시 기기 정보로 채웠어요');}
 function tAgree(){['agT','ag2','agID','agU','agH','hok','idok'].forEach(function(id){var e=$(id),f=$('f_'+id);if(e&&f&&!f.classList.contains('hide')&&!e.checked)e.click();});}
 /* ② 화면에서 ①·②·④ 필수를 채움 (신분증·서명은 직접) */
-function tFill(){tEnsureD();var a=$('ckAll');if(a&&!a.classList.contains('on'))a.click();
+/* v5.22.6: 태블릿 매장 테스트는 손님 정보만 채우고 기기 정보는 PC에서 오길 기다려요 (③ 대기 화면도 시험 가능) */
+function tFill(){if(isRemote)tEnsureD();var a=$('ckAll');if(a&&!a.classList.contains('on'))a.click();
   if(secOf(step)==='hand'){tSet('mvNameT','홍길동');tSet('mvPhoneT','01000000000');
     HW.forEach(function(p,i){var f=$('f_hw'+(i+1));if(f&&f.offsetParent!==null&&!p.has())tDraw(f.querySelector('canvas'),true);});return;}
   tSet('cName','홍길동');tSet('cBirth','900101');tSet('cPhone','01000000000');tChip('cCar','SKT');tSet('cAddr','인천 부평구 테스트로 1');
@@ -3333,7 +3335,7 @@ function tFill(){tEnsureD();var a=$('ckAll');if(a&&!a.classList.contains('on'))a
   if(tVis('whyc')&&!WHYP.has())tDraw($('whyc'));
   onAny([]);tAgree();}
 var tAutoRun=false;
-function tAuto(){if(tAutoRun)return;tAutoRun=true;tFill();
+function tAuto(){if(tAutoRun)return;tAutoRun=true;tEnsureD();tFill();
   (function loop(){setTimeout(function(){if(step<1||step>=NSTEP){tAutoRun=false;if(step===NSTEP)toast('🧪 서명 화면이에요. 직접 서명하거나 [예시 서명]을 눌러 주세요',4000);return;}
     if(secOf(step)==='agree')tAgree();var s0=step;next();
     setTimeout(function(){if(step===s0){tAutoRun=false;var idw=secOf(step)==='agree'&&tVis('f_idph')&&!C.idPhoto;
@@ -3826,7 +3828,7 @@ function switchKind(k){var keep=C;setKind(k);C=blankC();
 function attach(v,r,resend){
   var vk=v.k||'used',sw=vk!==KIND;
   if(sw)switchKind(vk);
-  D=mkD(v);curId=v.id;try{history.replaceState({ef:step,id:sess},'');}catch(e){}
+  D=mkD(v);if(window.__tOnce)D.t=1;curId=v.id;try{history.replaceState({ef:step,id:sess},'');}catch(e){}
   applyPre(r.pre,true);if(isMv(KIND))C.mvNeed=!C.name||!C.phone;
   var bm=[];if(sw)bm.push('직원이 「'+KN[vk]+'」 서류로 보냈어요. 서류 종류가 바뀌어 처음부터 다시 확인해 주세요.');if(r.msg)bm.push(r.msg);banner(bm.join(' '));
   refreshDyn();renderPreview();TEST.ui();if(!tInt)timerStart();

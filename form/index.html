@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.6</title>
+<title>세모폰 전자서류 v5.23.7</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -513,6 +513,11 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .pcard .pcm{font-size:14px;color:#888;margin-top:4px;word-break:keep-all}
 .pcard .pcm span{white-space:nowrap}
 .pcard .rdep{font-size:15px;margin-top:6px}
+.pcard .pflags{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.pcard .pflag{font-size:14px;font-weight:600;color:#a4161a;background:#fdecea;border-left:3px solid #c62828;border-radius:6px;padding:4px 8px;line-height:1.45;word-break:keep-all}
+.pcard .pflag b{font-weight:800}
+.pflag .nw,.rflag .nw{white-space:nowrap}
+.pcard.cmp .pflag{font-size:13.5px;padding:3px 8px}
 .pcard .rsent{font-size:14px;margin-top:6px}
 .pcard .rnoimg{font-size:13.5px;margin-top:6px}
 .pacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -2611,7 +2616,7 @@ function rRowHTML(o){var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(
   var who=s.name?esc(s.name)+'<br><small>'+esc(s.phone||'')+'</small>':(x.pre&&x.pre.n?'<span style="color:#999">'+esc(x.pre.n)+'</span>':'-');
   if(s.staff||s.date)who+='<div class="rmeta">'+(s.staff?'담당 '+esc(s.staff):'')+(s.staff&&s.date?' · ':'')+(s.date?'거래일 '+esc(ymdShort(s.date)):'')+'</div>';
   if(s.name&&!o.err)who+=rAcctHTML(o.t,s);
-  if(s.flags&&s.flags.length)who+='<div class="rflag">⚠ '+s.flags.map(esc).join('<br>⚠ ')+'</div>';
+  if(s.flags&&s.flags.length)who+='<div class="rflag">⚠&nbsp;'+s.flags.map(fTok).join('<br>⚠&nbsp;')+'</div>';
   var dev=o.err?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':(ps.length?esc(ps[0][1]||ps[0][0])+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+'<br><b>'+won(total(ps))+'원</b>':'-');
   if(!o.err&&!ps.length&&s.mv&&s.mv.mc)dev=esc(s.mv.mc)+(s.mv.mp?'<br>'+esc(s.mv.mp):'')+(s.mv.fee?'<br><small style="color:#777">'+esc(s.mv.fee)+'</small>':'');
   var acts='',noImg=r.img===0;
@@ -2634,10 +2639,16 @@ function pBtn(t,a,label,cls,sent){var did=sent&&sent[a];return '<button type="bu
 function pChips8(fc,k){var H='<div class="pc8"><span class="c8 '+(fc?'on face':'')+'">워크인</span><span class="c8 '+(!fc?'on rem':'')+'">비대면</span>';
   var L={used:'중고폰',sealed:'미해지',preact:'가개통',unopened:'자급제',open:'개통',sale:'판매'},kc=kChip(k);
   CORD.forEach(function(x){H+='<span class="c8'+(x===kc?' on k':'')+'" title="'+(x==='open'?'개통 (후불 알뜰폰·선불폰)':(KCHIP[x]||L[x]))+'">'+L[x]+'</span>';});return H+'</div>';}
+/* v5.23.7: 업무폰 카드에도 PC 표와 같은 경고(s.flags: 예금주 다름·미성년자·사용자 다름) — 의미 단위로만 줄바꿈 */
+function fTok(x){return esc(x).replace(/(법정대리인 \S+|0\d[\d-]{7,12}|\S+ 확인 필요|\S+ 다름 \([^)]*\))/g,function(a){return '<span class="nw">'+a+'</span>';});}
+function pFlagsHTML(s){var f=s&&s.flags;if(!f||!f.length)return '';
+  function nw(x){return '<span class="nw">'+x+'</span>';}
+  return '<div class="pflags">'+f.map(function(x){var m=String(x).split(' — '),hd=m[0],rest=m.slice(1).join(' — ');
+    return '<div class="pflag"><b>'+nw('⚠ '+esc(hd))+'</b>'+(rest?' '+fTok(rest):'')+'</div>';}).join('')+'</div>';}
 function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rKindOf(o),sent=r.sent||{},noImg=r.img===0,ph=!!s.phone,ok=rProcOk(o),t=o.t;
   var tel=digits(s.phone||''),head='<div class="pch"><span class="pn">'+esc(s.name||'손님')+'님'+(tel?' <span class="psl">/</span> <a class="ptel" href="tel:'+esc(tel)+'" onclick="event.stopPropagation()">'+esc(s.phone)+'</a>':'')+'</span>'+(rIsT(o)?'<span class="rbdg tst">테스트</span>':'')+'</div><div class="pcw">'+esc(rTag(fc,k))+'</div>'+pChips8(fc,k)
     +'<div class="pcd">'+rDevTxt(o,true)+'</div>'
-    +'<div class="pcm"><span>완료 '+esc(hm(new Date(r.dt||r.ts)).slice(5))+'</span>'+(s.staff?' · <span>담당 '+esc(s.staff)+'</span>':'')+'</div>'+rAcctHTML(t,s);
+    +'<div class="pcm"><span>완료 '+esc(hm(new Date(r.dt||r.ts)).slice(5))+'</span>'+(s.staff?' · <span>담당 '+esc(s.staff)+'</span>':'')+'</div>'+rAcctHTML(t,s)+pFlagsHTML(s);
   var mv=isMv(k),dep=fc&&!mv&&s.dep==='sms'&&ph;
   var SL={kakao:'카톡',mms:'MMS',gshare:'인사말',vcf:'연락처',cimg:'이미지 복사'},sk=Object.keys(SL).filter(function(x){return sent[x];});
   var info=(dep?'<div class="rdep">💬 입금 확인 문자 요청</div>':'')+(noImg?'<div class="rnoimg">이미지 보관 기간(7일)이 지나 지웠어요</div>':'');

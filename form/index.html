@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.5</title>
+<title>세모폰 전자서류 v5.23.6</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -386,6 +386,10 @@ input,select,textarea{font:inherit;color:inherit}
 .rst{display:inline-block;border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px}
 .rst.open{background:#eef3ff;color:#2457c5}.rst.done{background:#e8f6ec;color:#1b7a3a}.rst.exp{background:#eee;color:#777}
 .rflag{color:#a4161a;font-size:12px;font-weight:700}
+#rList td{word-break:keep-all;overflow-wrap:anywhere}.rst{white-space:nowrap}
+.sg{display:inline-block;max-width:100%;text-indent:0;text-wrap:balance}
+.pcard .pcd .nw{white-space:nowrap}
+@media (max-width:480px){#cust .chip.c2l{line-height:1.2;padding-top:3px;padding-bottom:3px}}
 .tsw{margin-left:auto;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:16px;padding:3px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tsw.on{background:#fff;color:#7b2cbf;border-color:#fff}
 body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
@@ -1146,7 +1150,7 @@ body.remote #idHd{color:var(--o)}
       <div class="fld" id="f_birth"><div class="q"><span class="req">*</span> 법정 생년월일 <small>6자리(900101) 또는 8자리(19900101)</small></div>
         <input class="big" id="cBirth" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="900101"><div class="err"></div>
         <div id="minorBox" class="hide">
-          <div class="minor">만 19세 미만은 보호자(법정대리인) 동의가 있어야 판매할 수 있어요. 보호자와 연락이 되시면 직원에게 말씀해 주세요.</div>
+          <div class="minor"><span class="nw">만 19세 미만은</span> <span class="nw">보호자(법정대리인) 동의가</span> <span class="nw">있어야 판매할 수 있어요.</span><br><span class="nw">보호자와 연락이 되시면</span> <span class="nw">직원에게 말씀해 주세요.</span></div>
           <button class="btn blue" id="bGuard" type="button" style="margin-top:10px;width:100%;min-height:60px;font-size:20px">[직원] 보호자 동의로 진행</button>
         </div>
       </div>
@@ -1193,7 +1197,7 @@ body.remote #idHd{color:var(--o)}
         <input class="big" id="cAcct" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="20" placeholder="숫자만 입력"><div class="err"></div></div>
       <div class="fld" id="f_dep"><div class="q"><span class="req">*</span> 입금 확인하고 가시겠어요? <small>보통 10분 안에 입금돼요.</small></div><div class="chips c2" id="cDep"></div><div class="err"></div></div>
       <div class="fld" id="f_holder"><div class="q">예금주</div><div class="rob" id="holderShow"></div><div class="err"></div>
-        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700">미성년자 매입 대금은 법정대리인 계좌로만 지급합니다. 법정대리인 명의 계좌를 적어 주세요.</div></div>
+        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700"><span class="nw">미성년자 매입 대금은</span> <span class="nw">법정대리인 계좌로만 지급합니다.</span><br><span class="nw">법정대리인 명의 계좌를</span> <span class="nw">적어 주세요.</span></div></div>
       <label class="tog" id="hdTog"><input type="checkbox" id="hd"> 예금주가 판매자와 달라요</label>
       <div id="holderBox" class="subbox hide">
         <div class="fld" id="f_hname"><div class="q"><span class="req">*</span> 예금주 이름</div><input class="big" id="hName" autocomplete="off" maxlength="20"><div class="err"></div></div>
@@ -1506,6 +1510,8 @@ function exLine(t){return '<span class="ex">예)\u00a0'+t.split(/,\s*/).map(func
 function exSplit(t){var m=/\n예\)\s*([^\n]*)$/.exec(t);return m?{a:t.slice(0,m.index),x:m[1]}:{a:t,x:''};}
 /* v5.23.5: «…» = 의미 묶음(이 안에서는 줄을 바꾸지 않음) — 화면·계약서 모두 묶음 사이에서만 줄바꿈 */
 function nwc(h){return h.replace(/«([^«»]*)»/g,'<span class="nw">$1</span>');}
+/* v5.23.6: 차감항목·특이사항·비고처럼 ' / '·', '·' · '로 이어 쓴 글 — 짧은 항목(구분 기호 포함)은 한 덩어리(inline-block)로, 줄이 바뀌면 항목 사이에서 (긴 항목은 그 안에서 줄바꿈) */
+function segNw(t,max){max=max||18;return String(t==null?'':t).replace(/(\s\/|,|\s·)\s+/g,'$1\u0000').split('\u0000').map(function(x){var e=esc(x);return x.replace(/\s/g,'').length<=max&&/\s/.test(x.trim())?'<span class="sg">'+e+'</span>':e;}).join(' ');}
 function sbr(t){var o=exSplit(String(t));return nwc(esc(o.a)).replace(/\.\s+(?!\()/g,'.<br>').replace(/\n/g,' <br class="t">').replace(/\r/g,' <br class="m">').replace(/\v/g,' <br class="p">')+(o.x?'<br>'+exLine(esc(o.x)):'');}
 function isEvent(n){return /^\[(선착순 행사|비대면 혜택)\]/.test(n.t);}
 var NOTICES={};
@@ -1841,7 +1847,7 @@ function prodRows(ps,minRows,h){
   var out='',i;
   for(i=0;i<ps.length;i++){var p=ps[i];
     var imei=esc(p[3])+(p[4]?'<br>'+esc(p[4]):'');
-    var dn=[p[7],p[8]].filter(function(x){return x;}).map(esc).join('<br>');
+    var dn=[p[7],p[8]].filter(function(x){return x;}).map(function(x){return segNw(x,14);}).join('<br>');
     out+='<tr style="height:'+h+'px"><td>'+esc(p[0])+'</td><td style="font-size:11.5px">'+esc(p[1])+'</td><td>'+esc(p[2])+'</td><td class="sm">'+imei+'</td><td class="sm">'+esc(p[5])+'</td><td class="pr">'+(p[6]!==''&&p[6]!=null?won(p[6])+'원':'')+'</td><td class="sm">'+dn+'</td></tr>';}
   for(i=ps.length;i<minRows;i++)out+='<tr style="height:'+h+'px"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
   return out;}
@@ -1942,7 +1948,7 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
   H+='<div class="sec"><div class="lb">매입<br>단말</div><div class="bd"><table class="pt">'+COLS+PHEAD+(ps.length?prodRows(ps,3,h):'<tr style="height:44px"><td colspan="7" style="font-size:14px;font-weight:700;color:#8a8a8a;letter-spacing:1px">제품 정보 없음</td></tr>')+
    (sealed?'<tr class="tot"><td colspan="2" style="background:#fff">합계</td><td colspan="2" style="font-weight:400">수량 : '+ps.length+' 대</td><td colspan="2">합계 금액</td><td class="big2">'+won(tot)+'원</td></tr>':
    '<tr class="tot"><td colspan="2" style="background:#fff">견적 유효기간</td><td colspan="2" style="font-weight:400">'+ymd(vd)+' 까지</td><td colspan="2">합계 금액'+(ps.length?' ('+ps.length+'대)':'')+'</td><td class="big2">'+won(tot)+'원</td></tr>')+
-   '<tr class="rm"><td style="text-align:center;font-weight:700">비고</td><td colspan="6">'+esc(rmk.filter(function(x){return x;}).join(' / '))+'</td></tr>'+
+   '<tr class="rm"><td style="text-align:center;font-weight:700">비고</td><td colspan="6">'+segNw(rmk.filter(function(x){return x;}).join(' / '),16)+'</td></tr>'+
    '</table></div></div>';
   if(sealed){
     H+='<div class="sec"><div class="lb">매매<br>조항</div><div class="bd bul">'+CLAUSES.map(function(t){return '<div><i>●</i><span>'+esc(t).replace('발생할 경우, 갑은','발생할 경우,<br>갑은').replace(/^(\[[^\]]+\])\s*/,'<b>$1</b> ')+'</span></div>';}).join('')+'</div></div>';
@@ -2510,7 +2516,7 @@ function pSetTab(t){pTab=t;try{sessionStorage.setItem('semophone_ptab',t);}catch
 function rDevTxt(o,html){var i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]);
   if(o.err)return html?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':'열 수 없음';
   if(ps.length){var nm=ps[0][1]||ps[0][0];try{var sp=petSplit(nm);if(sp&&sp.name)nm=sp.name+(sp.cap?' '+sp.cap:'');}catch(e){}
-    return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' · <b>'+won(total(ps))+'원</b>':nm;}
+    return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' <span class="nw">· <b>'+won(total(ps))+'원</b></span>':nm;}
   if(s.mv&&s.mv.mc)return html?esc(s.mv.mc)+(s.mv.mp?' · '+esc(s.mv.mp):''):s.mv.mc;
   return '-';}
 function rFilterRows(rows,usePhone){return rows.filter(function(o){
@@ -3019,7 +3025,9 @@ function secOf(n){return KSTEPS[KIND][n-1]||'';}
 function idxOf(sec){return KSTEPS[KIND].indexOf(sec)+1;}
 function blankC(){return {cf:[],cfr:false,us:'',u:{},hd:false,h:{},g:{},relAuto:false};}
 C=blankC();
-function chips(el,list,cb){el.innerHTML=list.map(function(x){return '<button type="button" class="chip" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
+/* v5.23.6: 폰(480px 이하)에서 칸보다 긴 칩 글자는 '…'로 잘리지 않게 의미 단위로 두 줄 */
+var CHIPBR={'기타 직접입력':'기타\v직접입력','판매자 계좌 사용 불가':'판매자 계좌\v사용 불가'};
+function chips(el,list,cb){el.innerHTML=list.map(function(x){var l=CHIPBR[x];return '<button type="button" class="chip'+(l?' c2l':'')+'" data-v="'+esc(x)+'">'+(l?esc(l).replace(/\v/g,'<br class="p">'):esc(x))+'</button>';}).join('');
   el.onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;var on=!b.classList.contains('on');[].forEach.call(el.children,function(x){x.classList.remove('on');});if(on)b.classList.add('on');cb(on?b.getAttribute('data-v'):'');};}
 function setChip(el,v){[].forEach.call(el.children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===(v||''));});}
 function show(id,on){$(id).classList.toggle('hide',!on);}
@@ -3204,7 +3212,7 @@ function renderSum(){var el=$('pvSum');if(!el)return;
     if(x.cap)m.push(['용량',x.cap]);
     if(x.color)m.push(['색상',x.color]);
     var dn=[r[7],r[8]].filter(function(v){return v;}).join(' · ');if(dn)m.push(['비고',dn]);
-    H+='<div class="pi"><div class="pn">'+esc(x.name||'(모델명 없음)')+'</div>'+(m.length?'<div class="pm">'+m.map(function(v){return '<b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span>';}).join('')+'</div>':'')+
+    H+='<div class="pi"><div class="pn">'+esc(x.name||'(모델명 없음)')+'</div>'+(m.length?'<div class="pm">'+m.map(function(v){return '<b>'+esc(v[0])+'</b><span>'+(v[0]==='비고'?segNw(v[1],14):esc(v[1]))+'</span>';}).join('')+'</div>':'')+
       (many?'<div class="pp2"><span>매입 금액</span><em>'+won(Number(r[6])||0)+'원</em></div>':'')+'</div>';});
   H+='<div class="pt"><span>'+(many?'합계 '+ps.length+'대':'매입 금액')+'</span><em>'+won(total(ps))+'원</em></div></div>';
   var c=C||{},hd=holderTag(c),bank=c.bank?relTxt(c.bank,c.bankEtc):'';
@@ -3917,7 +3925,7 @@ function routeRemote(){
   .then(function(o){var v=o.v||{};if(isMv(v.k))throw new Error('closed');
     openCustomer(v,o.pre||null,'');
     $('rFoot').style.display='';
-    var mb=document.querySelector('#minorBox .minor');if(mb)mb.textContent='만 19세 미만은 보호자(법정대리인) 동의가 있어야 판매할 수 있어요. 보호자 동의를 받으셨다면 아래 버튼을 누르고 보호자 정보를 적어 주세요. 매장에서 보호자께 전화로 확인드려요.';
+    var mb=document.querySelector('#minorBox .minor');if(mb)mb.innerHTML=nwc('«만 19세 미만은» «보호자(법정대리인) 동의가» «있어야 판매할 수 있어요.»<br>«보호자 동의를 받으셨다면» «아래 버튼을 누르고» «보호자 정보를 적어 주세요.»<br>«매장에서 보호자께» «전화로 확인드려요.»');
     $('bGuard').textContent='보호자 동의 받고 진행';
     var sh=document.querySelector('#guardBox .sth');if(sh)sh.textContent='법정대리인(보호자) 정보';
     var sq=document.querySelector('#staffChk>.q');if(sq)sq.textContent='신분증 확인';

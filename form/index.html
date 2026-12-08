@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.3</title>
+<title>세모폰 전자서류 v5.23.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1919,7 +1919,7 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
    '<div class="kvl"><b>이용 목적</b><span>'+ag2Purp(kk,0,1).replace(', 계약 서류 발송',',<br>계약 서류 발송')+' (연락처\u00a0저장\u00a0가능)</span></div>'+
    '<div class="kvl"><b>보유 기간</b><span>거래일로부터 5년</span></div>'+
    '<div class="kvl"><b>거부 권리</b><span>'+ag2Deny(kk)+'</span></div></div><div class="ag"><em>필수</em> '+ck(c.ag2)+' 동의함</div></div>';
-  if(tot>=BIG||isRemote||idAlways(kk))AG+='<div class="agrrow"><div class="lb">신분증 사본<br>수집·이용 동의</div><div class="tx txc">본인 확인을 위해 신분증을 촬영하며,<br>주민등록번호 뒷자리(성별 숫자 이후 6자리)와<br>운전면허번호 일부는 가린 상태로만 보관합니다.'+(c.idPhoto?'<span class="okn">✓ 신분증 사본 촬영(가림 처리) 완료</span>':'')+'</div><div class="ag"><em>필수</em> '+ck(c.agID)+' 동의함</div></div>';
+  if(tot>=BIG||isRemote||idAlways(kk))AG+='<div class="agrrow"><div class="lb">신분증 사본<br>수집·이용 동의</div><div class="tx txc">본인 확인을 위해 신분증을 촬영하며, 주민등록번호 뒷자리(성별 숫자 이후 6자리)와<br>운전면허번호 일부는 가린 상태로만 보관합니다.'+(c.idPhoto?'<span class="okn">✓ 신분증 사본 촬영(가림 처리) 완료</span>':'')+'</div><div class="ag"><em>필수</em> '+ck(c.agID)+' 동의함</div></div>';
   if(other)AG+='<div class="agrrow"><div class="lb">판매 권한<br>책임</div><div class="tx txc">판매자는 이 휴대폰을 판매할 정당한 권한이 있으며, 이에 따른 책임은 판매자에게 있습니다.</div><div class="ag"><em>필수</em> '+ck(c.agU)+' 동의함</div></div>';
   if(hdOn)AG+='<div class="agrrow"><div class="lb">예금주<br>입금 요청</div><div class="tx txc">판매자는 위 예금주 계좌로의 입금을 요청하며, 이에 따른 책임은 판매자에게 있습니다.</div><div class="ag"><em>필수</em> '+ck(c.agH)+' 동의함</div></div>';
   if(!sealed)H+=AG;

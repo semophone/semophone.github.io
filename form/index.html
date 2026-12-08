@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.7</title>
+<title>세모폰 전자서류 v5.23.8</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2521,7 +2521,7 @@ function pSetTab(t){pTab=t;try{sessionStorage.setItem('semophone_ptab',t);}catch
 function rDevTxt(o,html){var i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]);
   if(o.err)return html?'<span style="color:#a4161a">열 수 없음 (매장 비밀번호 확인)</span>':'열 수 없음';
   if(ps.length){var nm=ps[0][1]||ps[0][0];try{var sp=petSplit(nm);if(sp&&sp.name)nm=sp.name+(sp.cap?' '+sp.cap:'');}catch(e){}
-    return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' <span class="nw">· <b>'+won(total(ps))+'원</b></span>':nm;}
+    return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' <span class="nw" style="margin-left:.35em"><b>'+won(total(ps))+'원</b></span>':nm;}
   if(s.mv&&s.mv.mc)return html?esc(s.mv.mc)+(s.mv.mp?' · '+esc(s.mv.mp):''):s.mv.mc;
   return '-';}
 function rFilterRows(rows,usePhone){return rows.filter(function(o){

@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.2</title>
+<title>세모폰 전자서류 v5.23.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1913,9 +1913,9 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
       '<div><i>●</i><span>계약서 서명은 판매자(미성년자) 본인이 합니다.</span></div></div></div>';}
   // 동의
   var AG='<div class="agrrow"><div class="lb">고객 확인사항</div><div class="tx txc">위 고객 확인사항을 항목별로 읽고 확인하였습니다. <span class="nw">(중요 항목 '+RED_IDX.length+'개 개별 확인 + 나머지 일괄 확인)</span></div><div class="ag">'+(noticeAll(c)?'● 항목별 확인 완료':'○ 확인 전')+'</div></div>';
-  if(sealed)AG+='<div class="agrrow"><div class="lb">확인사항·<br>매매조항 동의</div><div class="tx txc">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과 단말기 매매 조항 (당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</div><div class="ag"><em>필수</em> '+ck(c.agT)+' 동의함</div></div>';
+  if(sealed)AG+='<div class="agrrow"><div class="lb">확인사항·<br>매매조항 동의</div><div class="tx txc">위 고객 확인사항(소유권 분쟁 시 실손해액 배상 등)과<br>단말기 매매 조항(당사자 표시, 동시이행 및 책임의 범위)을 모두 읽고 동의합니다.</div><div class="ag"><em>필수</em> '+ck(c.agT)+' 동의함</div></div>';
   AG+='<div class="agrrow"><div class="lb">개인정보<br>수집·이용 동의</div><div class="tx">'+
-   '<div class="kvl"><b>수집 항목</b><span>'+ag2Items(kk)+'</span></div>'+
+   '<div class="kvl"><b>수집 항목</b><span>'+ag2Items(kk).replace(' (해당 시','<br>(해당 시').replace('관계, 신분증','관계,<br>신분증')+'</span></div>'+
    '<div class="kvl"><b>이용 목적</b><span>'+ag2Purp(kk,0,1).replace(', 계약 서류 발송',',<br>계약 서류 발송')+' (연락처\u00a0저장\u00a0가능)</span></div>'+
    '<div class="kvl"><b>보유 기간</b><span>거래일로부터 5년</span></div>'+
    '<div class="kvl"><b>거부 권리</b><span>'+ag2Deny(kk)+'</span></div></div><div class="ag"><em>필수</em> '+ck(c.ag2)+' 동의함</div></div>';

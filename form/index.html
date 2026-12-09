@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.1</title>
+<title>세모폰 전자서류 v5.24.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -3549,6 +3549,9 @@ var IdEd=(function(){
   function applyZ(){if(!lay)return;Z.z=clamp(Z.z,1,5);Z.px=clamp(Z.px,SW-SW*Z.z,0);Z.py=clamp(Z.py,SH-SH*Z.z,0);
     lay.style.transform='translate('+Z.px+'px,'+Z.py+'px) scale('+Z.z+')';lay.style.setProperty('--iz',Z.z);
     var zt=$('idZt');if(zt)zt.textContent=Math.round(Z.z*100)+'%';}
+  /* v5.24.2: 폰(좁은 화면)에서는 처음부터 가림 상자 쪽으로 확대해 둠 — 작아서 옮기기·크기 조절이 어려웠음 */
+  function focusBoxes(){if(!img||!boxes.length||window.innerWidth>=600)return;var x0=1,y0=1,x1=0,y1=0;boxes.forEach(function(b){x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h);});
+    var z=clamp(Math.min(.8/(x1-x0||1),.6/(y1-y0||1),2.4),1.6,2.4);Z.z=z;Z.px=SW/2-((x0+x1)/2)*SW*z;Z.py=SH/2-((y0+y1)/2)*SH*z;applyZ();}
   function zoomAt(f,fx,fy){var z=clamp(Z.z*f,1,5),r=z/Z.z;Z.px=fx-(fx-Z.px)*r;Z.py=fy-(fy-Z.py)*r;Z.z=z;applyZ();}
   function boxStyle(el,b){el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%';el.style.width=(b.w*100)+'%';el.style.height=(b.h*100)+'%';}
   function renderBoxes(){if(!bxEl)return;
@@ -3565,7 +3568,7 @@ var IdEd=(function(){
     var dp=Math.min(2.5,window.devicePixelRatio||1)*2;cv.width=Math.round(SW*dp);cv.height=Math.round(SH*dp);
     render();renderBoxes();applyZ();}
   function setKind(k,keep){kind=k;[].forEach.call($('idKind').children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===k);});
-    if(!keep){if(boxes.length)snap();boxes=preset();sel=0;}renderBoxes();$('idErr').textContent='';}
+    if(!keep){if(boxes.length)snap();boxes=preset();sel=0;}renderBoxes();$('idErr').textContent='';if(!keep&&SW)focusBoxes();}
   function rel(e){var r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
   function pinchStart(){var ids=Object.keys(ptrs);if(ids.length<2)return;var a=ptrs[ids[0]],b=ptrs[ids[1]];
     pinch={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},z0:Z.z,px0:Z.px,py0:Z.py};
@@ -3618,7 +3621,7 @@ var IdEd=(function(){
       if(im.naturalHeight>im.naturalWidth*1.15)rot=90;
       $('idHd').textContent=isRemote?'신분증 사진 가리기':'[직원] 신분증 가리기';
       $('idOk').textContent=isRemote?'이대로 올리기':'이대로 저장';
-      $('idm').classList.remove('hide');showEd(true);boxes=[];setKind(kind||KINDS[0]);hist=[];layout();};
+      $('idm').classList.remove('hide');showEd(true);boxes=[];setKind(kind||KINDS[0]);hist=[];layout();focusBoxes();};
     im.onerror=function(){release();toast('사진을 열 수 없어요. 다시 찍어 주세요');};
     im.src=srcUrl;$('idFile').value='';}
   function stampF(){var n=new Date();return pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes());}

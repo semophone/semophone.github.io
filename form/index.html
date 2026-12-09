@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.10</title>
+<title>세모폰 전자서류 v5.24.11</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -412,6 +412,9 @@ body.tsts #staff .top{box-shadow:inset 0 -4px 0 #7b2cbf}
 .aswarnp{background:#fdecea;color:#b3261e;border:1px solid #f5c2bd;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px;font-weight:700;word-break:keep-all}
 .rnoimg{display:block;font-size:13px;color:#888;margin-bottom:4px}
 .tghost{display:inline-block;vertical-align:middle;width:5em;height:1.6em;margin-left:2px;padding:0;border:0;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* v5.24.11: PC 테스트 모드 — 예시 기기 49만/50만원 (신분증 50만원 기준 시험) */
+.tdevb{display:none;gap:8px;flex-wrap:nowrap}body.tsts .tdevb{display:inline-flex}
+.tdevb .btn{min-height:36px;padding:4px 12px;font-size:14px;white-space:nowrap;border:2px dashed #7b2cbf;background:#f7f0fd;color:#7b2cbf}
 .tfill{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 body.tst .tfill{display:flex}
 .tfill button{min-height:40px;padding:6px 16px;border-radius:10px;border:2px dashed #7b2cbf;background:#f7f0fd;color:#7b2cbf;font-size:15px;font-weight:800;cursor:pointer}
@@ -991,6 +994,7 @@ body.remote #idHd{color:var(--o)}
         <button class="btn gray" id="bAdd">+ 빈 줄 추가</button>
         <button class="btn gray" id="bClr">전체 비우기</button>
         <button class="mlink noph" id="bMan2" type="button">＋ 수기로 기기 추가 (예외)</button>
+        <span class="tdevb"><button class="btn gray" type="button" data-tdev="490000">🧪 예시 기기 49만원</button><button class="btn gray" type="button" data-tdev="500000">🧪 예시 기기 50만원</button></span>
       </div>
       <div class="msg" id="pmsg"></div>
     </div>
@@ -2250,6 +2254,9 @@ function staffInit(){
   $('paste').addEventListener('paste',function(){setTimeout(parsePaste,30);});
   $('bParse').onclick=parsePaste;
   $('bAdd').onclick=function(){P.push(['','','','','','','','','']);renderStaff();};
+  var TDEV={490000:['TEST1','갤럭시 S25 256GB','','351730123456789','','네이비','490000','',''],500000:['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']};
+  [].forEach.call(document.querySelectorAll('[data-tdev]'),function(b){b.onclick=function(){var a=b.getAttribute('data-tdev'),go=function(){P=[TDEV[a].slice()];renderStaff();$('pmsg').textContent='';toast('🧪 예시 기기 '+(a==='490000'?'49만원 (중고폰은 신분증 없음)':'50만원 (신분증 필요)')+'으로 채웠어요',3500);};
+    if(P.some(function(p){return p.some(function(x){return String(x||'').trim();});}))confirmBox('지금 줄을 지우고 예시 기기로 바꿀까요?',go);else go();};});
   $('bClr').onclick=function(){confirmBox('제품 목록을 모두 비울까요?',function(){P=[];renderStaff();$('pmsg').textContent='';});};
   $('ptbl').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;var f=+t.dataset.f;if(f===3||f===4){var dv=digits(t.value).slice(0,15);if(t.value!==dv)t.value=dv;} /* v5.24.8: IMEI 숫자 15자리까지만 */
     P[+t.dataset.i][f]=f===6?num(t.value):t.value;updTot();});
@@ -3289,7 +3296,7 @@ function custInit(){
     if(tf)n.parentNode.insertBefore(tf,n.nextSibling);});
   var tgLast=0;document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote&&!(D&&D.t))return;
     var now=Date.now();if(now-tgLast>1200){tgLast=now;return;}tgLast=0; /* v5.16: 두 번 연속 눌러야 */
-    if(secOf(step)==='preview'){if(!D&&!isRemote&&TEST.cust()){tEnsureD();g.style.visibility='hidden';}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 */
+    if(secOf(step)==='preview'){if((!D||D._ex)&&!isRemote&&TEST.cust()){var a=(D&&D._ex===490000)?500000:490000;D=null;tEnsureD(a);toast(a===490000?'🧪 예시 기기 49만원 (신분증 없음 경우) — 다시 두 번 누르면 50만원':'🧪 예시 기기 50만원 (신분증 필요 경우) — 다시 두 번 누르면 49만원',4000);}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 · v5.24.11: 49만↔50만원 번갈아 */
     if(!TEST.cust()&&C&&(String(C.name||'').trim()||String(C.phone||'').trim())){toast('손님이 이미 입력 중이라 테스트로 바꾸지 않았어요',3000);return;}window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
   $('cForm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tfill],[data-tauto],[data-tsig]');if(!b)return;e.preventDefault();
@@ -3377,7 +3384,7 @@ function showStep(n){
   var pr='';for(var i=1;i<=NSTEP;i++)pr+='<i class="'+(i===n?'on':(i<n?'dn':''))+'">'+i+'</i>';
   $('prog').innerHTML=inF?pr:'';
   $('stepTxt').textContent=inF?n+'/'+NSTEP+' · '+secName(KIND,sec):(n===DONE?'완료':'');
-  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=((inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))||(sec==='preview'&&!D&&!isRemote&&TEST.cust()))?'visible':'hidden';}catch(e){}
+  try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=((inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))||(sec==='preview'&&(!D||D._ex)&&!isRemote&&TEST.cust()))?'visible':'hidden';}catch(e){}
   $('custTitle').textContent=n===0?'세모폰 전자서류':KTITLE[KIND];
   if(sec==='preview'||sec==='sign'){if(sec==='sign'&&!cvOpen)PVZ=1;renderPreview();}
   if(sec==='sign')setTimeout(SIG.size,0);
@@ -3412,10 +3419,10 @@ function tIdBlob(cb){ /* v5.24.4: 실제 주민등록증 배치에 맞춘 견본
   x.save();x.translate(W/2,H/2);x.rotate(-.32);x.globalAlpha=.22;x.fillStyle='#d32f2f';x.font='bold 120px '+F;x.textAlign='center';x.fillText('견 본',0,40);x.font='bold 30px '+F;x.fillText('세모폰 테스트용 · 실제 신분증 아님',0,95);x.restore();
   x.strokeStyle='#c9ced3';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);
   c.toBlob(function(bl){c.width=c.height=1;cb(bl);},'image/jpeg',0.9);}
-function tEnsureD(){if(D||!TEST.cust())return;var now=Date.now(),d=new Date(),v={id:'test'+now.toString(36),ts:now,k:KIND,d:d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),m:'테스트',r:'',t:1,
-    p:isMv(KIND)?[]:[['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']]};
+function tEnsureD(amt){if(D||!TEST.cust())return;amt=amt||500000;var now=Date.now(),d=new Date(),v={id:'test'+now.toString(36),ts:now,k:KIND,d:d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),m:'테스트',r:'',t:1,
+    p:isMv(KIND)?[]:[amt===490000?['TEST1','갤럭시 S25 256GB','','351730123456789','','네이비','490000','','']:['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']]};
   if(isMv(KIND)){var pl=MV_PLAN.filter(function(x){return (/선불/.test(x[0]))===(KIND==='prepaid');})[0];if(pl){v.mc=pl[0];v.mp=pl[1];}if(KIND==='mvno'){v.fj=(MV_FEE[v.mc]||{}).j;v.fu='eSIM';v.fua=2750;}}
-  D=mkD(v);D.t=1;curId=null;refreshDyn();renderPreview();if(isMv(KIND))renderMvInfo();TEST.ui();toast('🧪 예시 기기 정보로 채웠어요');}
+  D=mkD(v);D.t=1;if(!isMv(KIND))D._ex=amt;curId=null;refreshDyn();renderPreview();if(isMv(KIND))renderMvInfo();TEST.ui();if(step>=1&&step<=NSTEP)showStep(step);if(!arguments.length)toast('🧪 예시 기기 정보로 채웠어요');}
 function tAgree(){['agT','ag2','agID','agU','agH','hok','idok'].forEach(function(id){var e=$(id),f=$('f_'+id);if(e&&f&&!f.classList.contains('hide')&&!e.checked)e.click();});}
 /* ② 화면에서 ①·②·④ 필수를 채움 (신분증·서명은 직접) */
 /* v5.22.6: 태블릿 매장 테스트는 손님 정보만 채우고 기기 정보는 PC에서 오길 기다려요 (③ 대기 화면도 시험 가능) */

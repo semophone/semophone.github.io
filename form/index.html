@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.18</title>
+<title>세모폰 전자서류 v5.24.0</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1115,7 +1115,7 @@ body.remote #idHd{color:var(--o)}
       <div id="pList"></div>
     </div>
     <div class="card" id="txBox">
-      <details><summary style="cursor:pointer;font-size:18px;font-weight:800;padding:4px 0">✏️ 인사말·비대면 링크 문구 고치기 <small style="font-size:13px;color:#777;font-weight:400">— 이 기기에만 저장돼요</small></summary>
+      <details><summary style="cursor:pointer;font-size:18px;font-weight:800;padding:4px 0">✏️ 인사말·비대면 링크 문구 고치기 <small style="font-size:13px;color:#777;font-weight:400">— 모든 기기 공통</small></summary>
       <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님!" 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{금액}</code> 입금 금액(매입 인사말)</div>
       <label class="txl">① 매입 인사말 (중고폰·미해지·가개통·자급제) <i id="txBuyL"></i><textarea id="txBuy" rows="10"></textarea></label>
       <label class="txl">② 판매 인사말 (영수증 보낼 때) <i id="txSaleL"></i><textarea id="txSale" rows="10"></textarea></label>
@@ -3753,32 +3753,62 @@ function copyText(t){
   return Promise.resolve(legacy());}
 /* 카톡·MMS 인사말 (v2.2) */
 var INTRO_TEXT='Since2011 중고폰 거래소 세모폰\n📞 010-4837-5447\n\n📍 인천 부평구 체육관로 18, 대경프라자 403호\n\n🕘 평일 09:00~21:00\n/ 주말·공휴일 12:00~21:00\n\n📱 중고폰 사고·팔고·\n데이터 복원·알뜰폰·선불폰 개통\n\n정확한 위치·리뷰·사진 보기\n🔗 https://naver.me/FRLk6x6Y';
-/* v5.17: 인사말·비대면 링크 문구 — 직원이 직접 고침 (이 기기에만 저장, 손님 정보 없음) */
-var TX=(function(){var LS='semophone_tx_v1';
+/* v5.17: 인사말·비대면 링크 문구 — 직원이 직접 고침 (손님 정보 없음)
+   v5.24: 모든 기기 공통 — Firebase pending/…_tx = {buy,sale,open,link,intro, ts} (직원만 쓰기, 직원·태블릿 읽기).
+   받은 값은 이 기기에 캐시(semophone_tx_v2). 서버에 못 올리면(규칙 미게시·오프라인) 이 기기에만 두고 다음에 다시 올려요.
+   예전 기기별 문구(semophone_tx_v1)는 버려요 — 새 기본 문구를 덮지 않게. */
+var TX=(function(){var LS='semophone_tx_v2';try{localStorage.removeItem('semophone_tx_v1');}catch(e){}
   var DEF={
     intro:INTRO_TEXT,
     buy:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드리며,\n판매하신 금액 {금액}원을 입금완료 했습니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     sale:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번 구매 영수증 보내드립니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     open:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드립니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     link:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후\n최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n※ 링크는 한 번만 작성할 수 있고 {시간}시간 뒤 닫혀요.\n\n{소개}'};
-  function all(){var o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){o={};}return o;}
-  function get(k){var o=all();return typeof o[k]==='string'&&o[k].trim()?o[k]:DEF[k];}
-  function set(k,v){var o=all();if(v==null||v===DEF[k]||!String(v).trim())delete o[k];else o[k]=String(v).slice(0,2000);try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+  var K=['buy','sale','open','link','intro'],subs=[],lastLoad=0;
+  var base=(FIREBASE_DB_URL||'').replace(/\/+$/,''),url=base?base+'/'+FIREBASE_PATH+'_tx.json':'';
+  function norm(o){var r={};K.forEach(function(k){var v=o&&o[k];if(typeof v==='string'&&v.trim()&&v!==DEF[k])r[k]=v.slice(0,2000);});return r;}
+  function cget(){try{var c=JSON.parse(localStorage.getItem(LS)||'null');return c&&typeof c==='object'&&c.o&&typeof c.o==='object'?{o:norm(c.o),ts:+c.ts||0,loc:c.loc?1:0}:null;}catch(e){return null;}}
+  var cache=cget();
+  function cput(c){var was=JSON.stringify(cache);cache=c;try{if(c)localStorage.setItem(LS,JSON.stringify(c));else localStorage.removeItem(LS);}catch(e){}
+    if(JSON.stringify(c)!==was)subs.forEach(function(f){try{f();}catch(e){}});}
+  function get(k){var o=cache&&cache.o;return o&&typeof o[k]==='string'&&o[k].trim()?o[k]:DEF[k];}
+  function canRead(){return !!url&&(!FA.on||!!FA.user());}
+  /* 서버에 올리기 — 고친 문구가 없으면 노드 삭제(=기본값). 실패(401·403·오프라인)는 false */
+  function push(o,ts){if(!url||!isStaffAcct())return Promise.resolve(false);
+    var has=Object.keys(o).length,pr=has?FA.afetch(url,{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},o,{ts:ts}))}):FA.afetch(url,{method:'DELETE',cache:'no-store'});
+    return pr.then(function(r){return !!r.ok;},function(){return false;});}
+  /* 서버에서 받기 — 직원·태블릿 로그인 뒤, 화면 다시 볼 때(30초 간격), 저장 직후. 실패하면 캐시 그대로 */
+  function load(force){if(!canRead())return Promise.resolve(false);var now=Date.now();if(!force&&now-lastLoad<30000)return Promise.resolve(false);lastLoad=now;
+    return FA.afetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(v){
+      var ts=v&&typeof v==='object'?+v.ts||0:0;
+      if(cache&&cache.loc&&cache.ts>ts){ /* 이 기기에만 저장된 게 더 새로우면 다시 올려 봄 */
+        return push(cache.o,cache.ts).then(function(ok){if(ok)cput({o:cache.o,ts:cache.ts,loc:0});return ok;});}
+      cput(v&&typeof v==='object'?{o:norm(v),ts:ts,loc:0}:null);return true;}).catch(function(){return false;});}
+  function save(vals){var o=norm(vals),ts=Date.now();cput({o:o,ts:ts,loc:1});
+    return push(o,ts).then(function(ok){if(ok){cput({o:o,ts:ts,loc:0});load(true);}return ok;});}
   function fill(k,d){d=d||{};var name=cleanName(d.name||''),t=get(k);
     if(!name)t=t.replace(/\{이름\}\s*고객님\s*[,!]?\s*/g,'').replace(/\{이름\}\s*/g,'');
     t=d.paid?t.replace(/\{입금\}/g,d.paid):t.replace(/[ \t]*\{입금\}[ \t]*\n?/g,'');
     t=t.replace(/\{서류안내\}/g,d.paid?'이번에 작성하신 서류 보내드리며,\n'+d.paid:'이번에 작성하신 서류 보내드려요 😊');
     return t.replace(/\{이름\}/g,name).replace(/\{서류\}/g,d.doc||'계약서').replace(/\{링크\}/g,d.link||'').replace(/\{일\}/g,String(typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)).replace(/\{시간\}/g,String((typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)*24)).replace(/\{금액\}/g,d.amt||'').replace(/\{소개\}/g,k==='intro'?'':get('intro'));}
   function custom(k){return get(k)!==DEF[k];}
-  function init(){var box=$('txBox');if(!box)return;
-    var F={buy:'txBuy',sale:'txSale',open:'txOpen',link:'txLink',intro:'txIntro'};
-    Object.keys(F).forEach(function(k){var el=$(F[k]);el.value=get(k);});
+  function init(){
+    if(FA.on)FA.sub(function(){lastLoad=0;load(true);});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});window.addEventListener('focus',function(){load();});
+    load(true);
+    var box=$('txBox');if(!box)return;
+    var F={buy:'txBuy',sale:'txSale',open:'txOpen',link:'txLink',intro:'txIntro'},shown={};
+    function fillBox(all){Object.keys(F).forEach(function(k){var el=$(F[k]);if(all||el.value===shown[k]){el.value=get(k);}shown[k]=get(k);});}
     function mark(){Object.keys(F).forEach(function(k){var l=$(F[k]+'L');if(l)l.textContent=custom(k)?'(고친 문구)':'(기본 문구)';});}
-    mark();
-    $('txSave').onclick=function(){Object.keys(F).forEach(function(k){set(k,$(F[k]).value);});mark();toast('문구를 저장했어요 (이 기기)',2500);try{rRender();}catch(e){}};
-    $('txReset').onclick=function(){confirmBox('문구 5개를 모두 기본값으로 되돌릴까요?',function(){try{localStorage.removeItem(LS);}catch(e){}Object.keys(F).forEach(function(k){$(F[k]).value=DEF[k];});mark();toast('기본 문구로 되돌렸어요',2500);});};
+    fillBox(true);mark();
+    subs.push(function(){fillBox(false);mark();try{rRender();}catch(e){}});
+    var dt=box.querySelector('details');if(dt)dt.addEventListener('toggle',function(){if(dt.open)load();});
+    $('txSave').onclick=function(){var v={};Object.keys(F).forEach(function(k){v[k]=$(F[k]).value;});
+      save(v).then(function(ok){fillBox(true);mark();toast(ok?'모든 기기에 저장했어요':'공통 저장 실패 — 이 기기에만 저장됨',ok?2500:5000);try{rRender();}catch(e){}});};
+    $('txReset').onclick=function(){confirmBox('문구 5개를 모두 기본값으로 되돌릴까요? (모든 기기에 적용)',function(){
+      save({}).then(function(ok){fillBox(true);mark();toast(ok?'모든 기기를 기본 문구로 되돌렸어요':'공통 저장 실패 — 이 기기에만 저장됨',ok?2500:5000);try{rRender();}catch(e){}});});};
     $('txPrev').onclick=function(){$('txOut').textContent=fill('buy',{name:'홍길동',amt:'350,000'}).replace(get('intro'),'(소개글)')+'\n\n— — —\n'+fill('link',{link:'https://semophone.github.io/form/#r=…'});$('txOut').classList.remove('hide');};}
-  return {fill:fill,get:get,set:set,init:init,DEF:DEF};
+  return {fill:fill,get:get,save:save,load:load,init:init,DEF:DEF};
 })();
 function greetText(){return greetFor(C&&C.name,KIND,D?total(D.p):0);}
 function greetFor(name,k,amt){var c=k?kCat(k):'buy';return TX.fill(c,{name:name,amt:won(+amt||0)});} /* v5.23.16: 매입·판매·개통 인사말 따로 */

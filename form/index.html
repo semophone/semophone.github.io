@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.11</title>
+<title>세모폰 전자서류 v5.23.12</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -3750,19 +3750,14 @@ function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true;},function(){return legacy();});
   return Promise.resolve(legacy());}
 /* 카톡·MMS 인사말 (v2.2) */
-var INTRO_TEXT='2011년부터 부평에서 중고폰 매입·판매를 해 온 세모폰입니다.\n폰 바꾸실 때나 주변에 폰 파실 분 계시면 편하게 연락 주세요!\n\n'+
- '📞 010-4837-5447\n'+
- '📍 인천 부평구 체육관로 18, 대경프라자 403호\n'+
- '🕘 평일 09:00~21:00 / 주말·공휴일 12:00~21:00\n'+
- '📱 중고폰 매입·판매 · 데이터 복원 · 알뜰폰·선불폰 개통\n'+
- '🔗 https://naver.me/FRLk6x6Y';
+var INTRO_TEXT='📞 010-4837-5447\n\n📍 인천 부평구 체육관로 18,\n대경프라자 403호\n\n🕘 평일 09:00~21:00\n/ 주말·공휴일 12:00~21:00\n\n📱 중고폰 사고·팔고·\n데이터 복원·알뜰폰·선불폰 개통\n\n정확한 위치·리뷰·사진 보기\n🔗 https://naver.me/FRLk6x6Y';
 /* v5.17: 인사말·비대면 링크 문구 — 직원이 직접 고침 (이 기기에만 저장, 손님 정보 없음) */
 var TX=(function(){var LS='semophone_tx_v1';
   var DEF={
     intro:INTRO_TEXT,
-    face:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n{이름} 고객님, 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드려요 😊\n\n{소개}',
+    face:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n{이름} 고객님, 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드려요 😊\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     rem:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n{이름} 고객님, 작성해 주신 매매계약서 보내드려요.\n확인 후 송금해 드릴게요. 감사합니다 😊\n\n{소개}',
-    link:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후 최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n※ 링크는 한 번만 작성할 수 있고 {일}일 뒤 닫혀요.\n📞 문의 010-4837-5447'};
+    link:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후\n최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n{소개}'};
   function all(){var o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){o={};}return o;}
   function get(k){var o=all();return typeof o[k]==='string'&&o[k].trim()?o[k]:DEF[k];}
   function set(k,v){var o=all();if(v==null||v===DEF[k]||!String(v).trim())delete o[k];else o[k]=String(v).slice(0,2000);try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}

@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.7</title>
+<title>세모폰 전자서류 v5.24.8</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2131,7 +2131,7 @@ var FIELDS=[0,1,2,3,4,5,6,7,8];
 var FLAB=['재고번호','펫네임','일련번호','IMEI','IMEI2','색상','실매입가','차감항목','특이사항'];
 function renderStaff(){
   var tb=$('ptbl').tBodies[0];
-  tb.innerHTML=P.map(function(p,i){return '<tr><td style="text-align:center">'+(i+1)+'</td>'+FIELDS.map(function(f){return '<td data-l="'+FLAB[f]+'"'+(f===6?' class="n"':'')+'><input data-i="'+i+'" data-f="'+f+'" value="'+esc(f===6&&p[f]!==''?won(p[f]):p[f])+'"'+(f===6?' inputmode="numeric"':'')+'></td>';}).join('')+'<td><button class="x" data-del="'+i+'" title="삭제">×</button></td></tr>';}).join('');
+  tb.innerHTML=P.map(function(p,i){return '<tr><td style="text-align:center">'+(i+1)+'</td>'+FIELDS.map(function(f){return '<td data-l="'+FLAB[f]+'"'+(f===6?' class="n"':'')+'><input data-i="'+i+'" data-f="'+f+'" value="'+esc(f===6&&p[f]!==''?won(p[f]):p[f])+'"'+(f===6?' inputmode="numeric"':'')+(f===3||f===4?' inputmode="numeric" maxlength="15"':'')+'></td>';}).join('')+'<td><button class="x" data-del="'+i+'" title="삭제">×</button></td></tr>';}).join('');
   updTot();
 }
 function updTot(){var t=total(P);$('sTot').textContent=won(t)+'원';$('sCnt').textContent=P.length?'('+P.length+'대'+(idAlways(SK)?' · 이 서류는 금액과 상관없이 실물 신분증 확인·촬영 필요':(t>=BIG?' · 50만원 이상 → 실물 신분증 확인·촬영 필요':''))+')':'';}
@@ -2250,7 +2250,8 @@ function staffInit(){
   $('bParse').onclick=parsePaste;
   $('bAdd').onclick=function(){P.push(['','','','','','','','','']);renderStaff();};
   $('bClr').onclick=function(){confirmBox('제품 목록을 모두 비울까요?',function(){P=[];renderStaff();$('pmsg').textContent='';});};
-  $('ptbl').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;var f=+t.dataset.f;P[+t.dataset.i][f]=f===6?num(t.value):t.value;updTot();});
+  $('ptbl').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;var f=+t.dataset.f;if(f===3||f===4){var dv=digits(t.value).slice(0,15);if(t.value!==dv)t.value=dv;} /* v5.24.8: IMEI 숫자 15자리까지만 */
+    P[+t.dataset.i][f]=f===6?num(t.value):t.value;updTot();});
   $('ptbl').addEventListener('change',function(e){var t=e.target;if(+t.dataset.f===6&&P[+t.dataset.i][6]!=='')t.value=won(P[+t.dataset.i][6]);});
   $('ptbl').addEventListener('click',function(e){var i=e.target.getAttribute('data-del');if(i!=null){P.splice(+i,1);renderStaff();}});
   ['pPh','pUp','pGp'].forEach(function(id){$(id).addEventListener('input',function(){this.value=fmtPhone(this.value);});});

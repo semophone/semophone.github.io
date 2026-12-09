@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.4</title>
+<title>세모폰 전자서류 v5.24.5</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2526,7 +2526,8 @@ function rDevTxt(o,html){var i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.
     return html?esc(nm)+(ps.length>1?' 외 '+(ps.length-1)+'대':'')+' <span class="nw" style="margin-left:.35em"><b>'+won(total(ps))+'원</b></span>':nm;}
   if(s.mv&&s.mv.mc)return html?esc(s.mv.mc)+(s.mv.mp?' · '+esc(s.mv.mp):''):s.mv.mc;
   return '-';}
-function rFilterRows(rows,usePhone){return rows.filter(function(o){
+function rFilterRows(rows,usePhone){var qOn=!!String(rQ||'').trim();return rows.filter(function(o){
+  if(qOn)return true; /* v5.24.5: 검색 중에는 처리할 서류·처리 완료 모두에서 찾음 */
   if(usePhone){if(pTab==='todo'&&!(o.r.st==='done'&&!rProcOk(o)))return false;if(pTab==='done'&&!(o.r.st==='done'&&rProcOk(o)))return false;}
   else{if(rProc==='todo'&&!(o.r.st==='done'&&!rProcOk(o)))return false;if(rProc==='done'&&!(o.r.st==='done'&&rProcOk(o)))return false;}
   return true;});}
@@ -2675,9 +2676,11 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
 function pRender(all,shown){var H='';
   if(pTab==='send'){$('pList').innerHTML='';return;}
   var gs=rGroups(shown.filter(function(o){return o.r.st==='done';}));
-  gs.forEach(function(g){H+='<div class="pgh">'+(g.face?'워크인':'비대면')+' · '+esc(gName(g.kind))+' ('+g.rows.length+')</div>'+g.rows.map(function(o){return pCardHTML(o,pTab==='done');}).join('');});
+  var qOn=!!String(rQ||'').trim();if(qOn)H+='<div class="pgh">🔍 검색 결과 — 처리할 서류·처리 완료 모두</div>';
+  gs.forEach(function(g){H+='<div class="pgh">'+(g.face?'워크인':'비대면')+' · '+esc(gName(g.kind))+' ('+g.rows.length+')</div>'+g.rows.map(function(o){return pCardHTML(o,qOn?rProcOk(o):pTab==='done');}).join('');});
+  if(qOn&&!gs.length)H+='<div class="pempty">찾는 서류가 없어요</div>';
   if(!H)H='<div class="pempty">'+(pTab==='todo'?'처리할 서류가 없어요 👍<br><small>손님이 서류를 다 쓰면 여기에 떠요</small>':'처리 완료된 서류가 아직 없어요')+'</div>';
-  if(pTab==='todo'){var op=all.filter(function(o){return o.r.st==='open'&&o.r.f!=='face';});
+  if(pTab==='todo'&&!qOn){var op=all.filter(function(o){return o.r.st==='open'&&o.r.f!=='face';});
     if(op.length){H+='<div class="pgh">작성 기다리는 비대면 링크 ('+op.length+')</div>'+op.map(function(o){var s=(o.i&&o.i.x&&o.i.x.pre)||{},exp=Date.now()>o.r.ex;
       return '<div class="popen"><span style="flex:1 1 auto;min-width:0">'+esc(s.n||'손님')+' · '+esc(KN[o.r.k]||'')+' <small style="color:#999">'+(exp?'만료':'~'+esc(hm(new Date(o.r.ex)).slice(5)))+'</small></span>'+(exp||o.err?'':'<button type="button" class="btn sub" data-ra="link" data-t="'+esc(o.t)+'">링크 복사</button>')+'<button type="button" class="btn gray" data-ra="del" data-t="'+esc(o.t)+'">삭제</button></div>';}).join('');}}
   $('pList').innerHTML=H;}

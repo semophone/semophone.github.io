@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.2</title>
+<title>세모폰 전자서류 v5.24.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1402,7 +1402,7 @@ body.remote #idHd{color:var(--o)}
   <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>뒷자리 첫 숫자(성별)는 보이게 두세요.<br>오른쪽 아래 동그라미를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 와요.<br>운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
   <div class="idstage" id="idStage"><div class="idlay" id="idLay"><canvas id="idCv"></canvas><div id="idBoxes"></div></div></div>
   <div class="idtools"><button class="btn gray" type="button" id="idZout">－</button><button class="btn gray" type="button" id="idZin">＋</button><button class="btn gray" type="button" id="idFit">전체 보기</button></div>
-  <div class="idtools"><button class="btn sub" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
+  <div class="idtools"><button class="btn sub hide" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
   <div class="err" id="idErr"></div>
   <div class="idacts"><button class="btn gray" type="button" id="idCancel">취소</button><button class="btn sub" type="button" id="idRetake">다시 찍기</button><button class="btn" type="button" id="idSave">미리보기 ▶</button></div>
   </div>
@@ -3555,7 +3555,7 @@ var IdEd=(function(){
   function zoomAt(f,fx,fy){var z=clamp(Z.z*f,1,5),r=z/Z.z;Z.px=fx-(fx-Z.px)*r;Z.py=fy-(fy-Z.py)*r;Z.z=z;applyZ();}
   function boxStyle(el,b){el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%';el.style.width=(b.w*100)+'%';el.style.height=(b.h*100)+'%';}
   function renderBoxes(){if(!bxEl)return;
-    bxEl.innerHTML=boxes.map(function(b,i){return '<div class="idbx'+(i===sel?' on':'')+'" data-b="'+i+'"><i data-h="br"></i>'+(boxes.length>1?'<b data-del="'+i+'">×</b>':'')+'</div>';}).join('');
+    bxEl.innerHTML=boxes.map(function(b,i){return '<div class="idbx'+(i===sel?' on':'')+'" data-b="'+i+'"><i data-h="br"></i>'+'</div>';}).join('');
     [].forEach.call(bxEl.children,function(el,i){boxStyle(el,boxes[i]);});
     var u=$('idUndo');if(u)u.disabled=!hist.length;}
   function snap(){hist.push(JSON.stringify(boxes));if(hist.length>40)hist.shift();}
@@ -3633,7 +3633,7 @@ var IdEd=(function(){
     return oc;}
   function preview(){
     if(!img){$('idErr').textContent='사진이 없어요. 다시 찍어 주세요';return;}
-    if(!boxes.length){$('idErr').textContent='검은 상자가 없어요. [＋ 가리기 추가]를 눌러 주세요';return;}
+    if(!boxes.length){$('idErr').textContent='검은 상자가 없어요. [처음부터]를 눌러 주세요';return;}
     $('idErr').textContent='';var oc=build(),b=$('idSave');b.disabled=true;
     oc.toBlob(function(blob){b.disabled=false;oc.width=oc.height=1;
       if(!blob){$('idErr').textContent='만들기 실패 — 다시 시도해 주세요';return;}

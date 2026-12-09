@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.13</title>
+<title>세모폰 전자서류 v5.23.14</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1116,10 +1116,9 @@ body.remote #idHd{color:var(--o)}
     </div>
     <div class="card" id="txBox">
       <details><summary style="cursor:pointer;font-size:18px;font-weight:800;padding:4px 0">✏️ 인사말·비대면 링크 문구 고치기 <small style="font-size:13px;color:#777;font-weight:400">— 이 기기에만 저장돼요</small></summary>
-      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님," 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{금액}</code> 입금 금액(입금 완료 문자)</div>
+      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님," 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{입금}</code> 입금 줄 — 매입이면 "판매금액 ○○원 입금 완료했습니다.", 개통(알뜰폰·선불폰)이면 줄째 빠져요</div>
       <label class="txl">인사말 (계약서 보낼 때 · 워크인·비대면 공통) <i id="txFaceL"></i><textarea id="txFace" rows="6"></textarea></label>
       <label class="txl">비대면 링크 문구 (링크 만들 때) <i id="txLinkL"></i><textarea id="txLink" rows="8"></textarea></label>
-      <label class="txl">입금 완료 문자 (손님이 '입금되면 문자 주세요'를 골랐을 때) <i id="txPaidL"></i><textarea id="txPaid" rows="7"></textarea></label>
       <label class="txl">공통 소개글 {소개} <i id="txIntroL"></i><textarea id="txIntro" rows="8"></textarea></label>
       <div class="row" style="margin-top:8px"><button class="btn" id="txSave" type="button">저장</button><button class="btn sub" id="txPrev" type="button">미리 보기</button><button class="btn gray" id="txReset" type="button">기본값으로</button></div>
       <pre class="txout hide" id="txOut"></pre>
@@ -2710,8 +2709,8 @@ function rImgBlob(t,s){if(rImgCache[t])return Promise.resolve(rImgCache[t]);if(r
 var rPreQ=false;
 function rPrefetch(list){if(rPreQ||!CAN_SHARE_FILES)return;var L=(list||[]).filter(function(o){return o.r.st==='done'&&o.r.img!==0&&!o.err&&!rImgCache[o.t];}).slice(0,6);if(!L.length)return;rPreQ=true;
   (function nx(){var o=L.shift();if(!o){rPreQ=false;return;}var s=(remoteInfo[o.t]||{}).s||{};rImgBlob(o.t,s).then(nx,nx);})();}
-function rGreetFor(t,s){var fc=(remoteRec[t]||{}).f==='face';return fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name);}
-function rPaidText(s){return TX.fill('paid',{name:s.name||'',amt:won(s.total||0)});}
+function rGreetFor(t,s){return greetFor(s.name,s.kind||(remoteRec[t]||{}).k,s.total||0);}
+function rPaidText(s){return greetFor(s.name,s.kind,s.total||0);}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
 function rVcf(s){var n=new Date(),nm=cleanName(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))),tel=s.phone||'';
   var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:;'+nm+';;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
@@ -2883,14 +2882,14 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
   if(a==='vcffile'){rVcf(s);toast('저장한 뒤 카톡 → 친구 관리 → 친구 목록 새로고침(↻)을 누르고 카톡으로 보내세요',6000);return;}
   if(a==='paid'){if(CAN_SHARE_FILES){rOpenSms(s.phone,rPaidText(s));rMark(t,a,b);}else copyText(rPaidText(s)).then(function(ok){toast(ok?'입금 완료 문구를 복사했어요':'복사 실패');if(ok)rMark(t,a,b);});return;}
   if(a==='tel'){copyText(String(s.phone||'').replace(/\D/g,'')).then(function(ok){toast(ok?'번호 '+(s.phone||'')+' 복사했어요':'복사 실패');});return;}
-  if(a==='sms'){rMark(t,a,b);var body=fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name),href='sms:'+String(s.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);
+  if(a==='sms'){rMark(t,a,b);var body=rGreetFor(t,s),href='sms:'+String(s.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);
     var an=document.createElement('a');an.href=href;document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);
     toast('문자 앱이 열리면 계약서 이미지는 직접 첨부해 주세요 (PC는 휴대폰과 연결 앱이 있을 때만 열려요)',6000);return;}
   if(a==='del'){confirmBox(fc?'이 대면 서류를 목록에서 삭제할까요?':'이 비대면 서류를 삭제할까요? (손님 링크도 닫혀요)',function(){RT.del(t).then(function(){delete remoteInfo[t];toast('삭제했어요');rRefresh();},function(e){toast('삭제 실패: '+(e&&e.message||e));});});return;}
   if(a==='link'){var K=remoteKeys[t];if(!K)return;var link='https://semophone.github.io/form/#r='+t+'.'+KC.u2url(K);if(!/semophone\.github\.io$/.test(location.hostname))link=location.href.split('#')[0]+'#r='+t+'.'+KC.u2url(K);
     copyText(link).then(function(ok){toast(ok?'링크를 복사했어요':'복사 실패');});return;}
   if(a==='cmp'){rCompare(t);return;}
-  if(a==='greet'){copyText(fc?greetFor(s.name,s.kind||(remoteRec[t]||{}).k):remoteGreet(s.name)).then(function(ok){toast(ok?'인사말을 복사했어요. 카톡 채팅방에 Ctrl+V':'복사 실패');});return;}
+  if(a==='greet'){copyText(rGreetFor(t,s)).then(function(ok){toast(ok?'인사말을 복사했어요. 카톡 채팅방에 Ctrl+V':'복사 실패');});return;}
   /* v5.19.2: PC 카톡 — 1번째: 계약서 이미지 복사, 30초 안 2번째: 인사말 복사 */
   if(a==='pckakao'){var nimg=(remoteRec[t]||{}).img===0;
     if(nimg||b.getAttribute('data-step')==='2'){copyText(rGreetFor(t,s)).then(function(ok){toast(ok?'인사말을 복사했어요. 카톡 대화방에 Ctrl+V 하세요':'복사 실패',4000);});
@@ -2921,7 +2920,7 @@ function rView(t,s,a){var M=$('vwM'),L=$('vwImg');$('vwT').textContent=(a==='img
   .catch(function(e){L.innerHTML='<div class="cmpNo">못 불러왔어요<br><small>'+esc(e&&e.message||e)+'</small></div>';});}
 function rFile(t,a){if(!isStaffAcct())return Promise.reject(new Error('직원 계정만 볼 수 있어요'));var K=remoteKeys[t];if(!K)return Promise.reject(new Error('열쇠 없음'));
   return RT.getFile(t,a).then(function(str){if(!str)throw new Error('파일이 없어요');return KC.decB(K,str,t+'/'+a);});}
-function remoteGreet(name){return greetFor(name);} /* v5.23.11: 워크인·비대면 인사말 하나로 */
+function remoteGreet(name,k,amt){return greetFor(name,k,amt);} /* v5.23.11: 워크인·비대면 인사말 하나로 */
 /* v4.5: 이미지 클립보드 복사 (PC 카톡 붙여넣기용) — png로 바꿔서 */
 function copyImage(blob){
   if(!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write))return Promise.resolve(false);
@@ -3756,31 +3755,31 @@ var INTRO_TEXT='📞 010-4837-5447\n\n📍 인천 부평구 체육관로 18,\n�
 var TX=(function(){var LS='semophone_tx_v1';
   var DEF={
     intro:INTRO_TEXT,
-    face:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n{이름} 고객님, 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드려요 😊\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
+    face:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n{이름} 고객님, 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드려요 😊\n{입금}\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     rem:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n{이름} 고객님, 작성해 주신 매매계약서 보내드려요.\n확인 후 송금해 드릴게요. 감사합니다 😊\n\n{소개}',
-    link:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후\n최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n※ 링크는 한 번만 작성할 수 있고 {시간}시간 뒤 닫혀요.\n\n{소개}',
-    paid:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n{이름} 고객님, 판매금액 {금액}원 입금 완료했습니다.\n이용해 주셔서 감사합니다.\n건강하시고 또 뵙겠습니다.\n\n{소개}'};
+    link:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후\n최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n※ 링크는 한 번만 작성할 수 있고 {시간}시간 뒤 닫혀요.\n\n{소개}'};
   function all(){var o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){o={};}return o;}
   function get(k){var o=all();return typeof o[k]==='string'&&o[k].trim()?o[k]:DEF[k];}
   function set(k,v){var o=all();if(v==null||v===DEF[k]||!String(v).trim())delete o[k];else o[k]=String(v).slice(0,2000);try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
   function fill(k,d){d=d||{};var name=cleanName(d.name||''),t=get(k);
     if(!name)t=t.replace(/\{이름\}\s*고객님\s*,?\s*/g,'').replace(/\{이름\}\s*/g,'');
+    t=d.paid?t.replace(/\{입금\}/g,d.paid):t.replace(/[ \t]*\{입금\}[ \t]*\n?/g,'');
     return t.replace(/\{이름\}/g,name).replace(/\{서류\}/g,d.doc||'계약서').replace(/\{링크\}/g,d.link||'').replace(/\{일\}/g,String(typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)).replace(/\{시간\}/g,String((typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)*24)).replace(/\{금액\}/g,d.amt||'').replace(/\{소개\}/g,k==='intro'?'':get('intro'));}
   function custom(k){return get(k)!==DEF[k];}
   function init(){var box=$('txBox');if(!box)return;
-    var F={intro:'txIntro',face:'txFace',link:'txLink',paid:'txPaid'};
+    var F={intro:'txIntro',face:'txFace',link:'txLink'};
     Object.keys(F).forEach(function(k){var el=$(F[k]);el.value=get(k);});
     function mark(){Object.keys(F).forEach(function(k){var l=$(F[k]+'L');if(l)l.textContent=custom(k)?'(고친 문구)':'(기본 문구)';});}
     mark();
     $('txSave').onclick=function(){Object.keys(F).forEach(function(k){set(k,$(F[k]).value);});mark();toast('문구를 저장했어요 (이 기기)',2500);try{rRender();}catch(e){}};
-    $('txReset').onclick=function(){confirmBox('문구 4개를 모두 기본값으로 되돌릴까요?',function(){try{localStorage.removeItem(LS);}catch(e){}Object.keys(F).forEach(function(k){$(F[k]).value=DEF[k];});mark();toast('기본 문구로 되돌렸어요',2500);});};
-    $('txPrev').onclick=function(){$('txOut').textContent=fill('face',{name:'홍길동',doc:'이번에 작성하신 서류'}).replace(get('intro'),'(소개글)')+'\n\n— — —\n'+fill('link',{link:'https://semophone.github.io/form/#r=…'});$('txOut').classList.remove('hide');};}
+    $('txReset').onclick=function(){confirmBox('문구 3개를 모두 기본값으로 되돌릴까요?',function(){try{localStorage.removeItem(LS);}catch(e){}Object.keys(F).forEach(function(k){$(F[k]).value=DEF[k];});mark();toast('기본 문구로 되돌렸어요',2500);});};
+    $('txPrev').onclick=function(){$('txOut').textContent=fill('face',{name:'홍길동',doc:'이번에 작성하신 서류',paid:'판매금액 350,000원 입금 완료했습니다.'}).replace(get('intro'),'(소개글)')+'\n\n— — —\n'+fill('link',{link:'https://semophone.github.io/form/#r=…'});$('txOut').classList.remove('hide');};}
   return {fill:fill,get:get,set:set,init:init,DEF:DEF};
 })();
-function greetText(){return greetFor(C&&C.name,KIND);}
-function greetFor(name,k){return TX.fill('face',{name:name,doc:'이번에 작성하신 서류'});}
+function greetText(){return greetFor(C&&C.name,KIND,D?total(D.p):0);}
+function greetFor(name,k,amt){var buy=k&&!isMv(k)&&+amt>0;return TX.fill('face',{name:name,doc:'이번에 작성하신 서류',paid:buy?'판매금액 '+won(+amt)+'원 입금 완료했습니다.':''});} /* v5.23.14: 매입이면 입금 줄, 개통이면 빠짐 */
 /* v4.3: 입금 완료 문자 (손님이 '아니요, 문자 주세요'를 고른 경우) */
-function paidText(){var t=D?total(D.p):0;return TX.fill('paid',{name:C&&C.name?C.name:'',amt:won(t)});}
+function paidText(){return greetText();}
 function paidHref(){return 'sms:'+String(C&&C.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(paidText());}
 function paidRefresh(){var on=!isRemote&&!isMv(KIND)&&C&&C.dep==='sms';$('paidBox').classList.toggle('hide',!on);if(on)$('bPaid').setAttribute('href',paidHref());}
 function shareGreet(){

@@ -6,7 +6,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.23.15</title>
+<title>세모폰 전자서류 v5.23.16</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1116,10 +1116,12 @@ body.remote #idHd{color:var(--o)}
     </div>
     <div class="card" id="txBox">
       <details><summary style="cursor:pointer;font-size:18px;font-weight:800;padding:4px 0">✏️ 인사말·비대면 링크 문구 고치기 <small style="font-size:13px;color:#777;font-weight:400">— 이 기기에만 저장돼요</small></summary>
-      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님," 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{서류안내}</code> 매입이면 "이번에 작성하신 서류 보내드리며, / 판매하신 금액 ○○원 입금 완료했습니다.", 개통(알뜰폰·선불폰)이면 "이번에 작성하신 서류 보내드려요 😊"</div>
-      <label class="txl">인사말 (계약서 보낼 때 · 워크인·비대면 공통) <i id="txFaceL"></i><textarea id="txFace" rows="6"></textarea></label>
-      <label class="txl">비대면 링크 문구 (링크 만들 때) <i id="txLinkL"></i><textarea id="txLink" rows="8"></textarea></label>
-      <label class="txl">공통 소개글 {소개} <i id="txIntroL"></i><textarea id="txIntro" rows="8"></textarea></label>
+      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님!" 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{금액}</code> 입금 금액(매입 인사말)</div>
+      <label class="txl">① 매입 인사말 (중고폰·미해지·가개통·자급제) <i id="txBuyL"></i><textarea id="txBuy" rows="10"></textarea></label>
+      <label class="txl">② 판매 인사말 (영수증 보낼 때) <i id="txSaleL"></i><textarea id="txSale" rows="10"></textarea></label>
+      <label class="txl">③ 개통 인사말 (알뜰폰·선불폰) <i id="txOpenL"></i><textarea id="txOpen" rows="10"></textarea></label>
+      <label class="txl">④ 비대면 링크 문구 (링크 만들 때) <i id="txLinkL"></i><textarea id="txLink" rows="8"></textarea></label>
+      <label class="txl">⑤ 공통 소개글 {소개} <i id="txIntroL"></i><textarea id="txIntro" rows="8"></textarea></label>
       <div class="row" style="margin-top:8px"><button class="btn" id="txSave" type="button">저장</button><button class="btn sub" id="txPrev" type="button">미리 보기</button><button class="btn gray" id="txReset" type="button">기본값으로</button></div>
       <pre class="txout hide" id="txOut"></pre>
       </details>
@@ -3755,30 +3757,31 @@ var INTRO_TEXT='📞 010-4837-5447\n\n📍 인천 부평구 체육관로 18,\n�
 var TX=(function(){var LS='semophone_tx_v1';
   var DEF={
     intro:INTRO_TEXT,
-    face:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n{이름} 고객님, 이용해 주셔서 감사합니다.\n{서류안내}\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
-    rem:'안녕하세요. 스마트폰 거래소 세모폰 입니다.\n{이름} 고객님, 작성해 주신 매매계약서 보내드려요.\n확인 후 송금해 드릴게요. 감사합니다 😊\n\n{소개}',
+    buy:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드리며,\n판매하신 금액 {금액}원을 입금완료 했습니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
+    sale:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번에 구입하신 영수증 보내드립니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
+    open:'안녕하세요.\nSince2011 중고폰 거래소\n세모폰 입니다.\n\n{이름} 고객님! 이용해 주셔서 감사합니다.\n이번에 작성하신 서류 보내드립니다.\n\n2011년부터 정직하게 장사해 온 업체 입니다.\n스마트폰 관련된 모든 업무를 하고있으니\n궁금하신 부분 편하게 연락주시고\n많은 소개 부탁드려요.\n\n건강하시고 행복하세요.\n\n{소개}',
     link:'안녕하세요.\nSince2011 중고폰 거래소 세모폰 입니다.\n\n보내주신 단말기 매매계약서 작성을 부탁 드립니다.\n아래 링크에서 작성 및 서명 해 주시면 확인 후\n최대한 빠르게 송금 드리겠습니다.\n\n{링크}\n\n※ 링크는 한 번만 작성할 수 있고 {시간}시간 뒤 닫혀요.\n\n{소개}'};
   function all(){var o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){o={};}return o;}
   function get(k){var o=all();return typeof o[k]==='string'&&o[k].trim()?o[k]:DEF[k];}
   function set(k,v){var o=all();if(v==null||v===DEF[k]||!String(v).trim())delete o[k];else o[k]=String(v).slice(0,2000);try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
   function fill(k,d){d=d||{};var name=cleanName(d.name||''),t=get(k);
-    if(!name)t=t.replace(/\{이름\}\s*고객님\s*,?\s*/g,'').replace(/\{이름\}\s*/g,'');
+    if(!name)t=t.replace(/\{이름\}\s*고객님\s*[,!]?\s*/g,'').replace(/\{이름\}\s*/g,'');
     t=d.paid?t.replace(/\{입금\}/g,d.paid):t.replace(/[ \t]*\{입금\}[ \t]*\n?/g,'');
     t=t.replace(/\{서류안내\}/g,d.paid?'이번에 작성하신 서류 보내드리며,\n'+d.paid:'이번에 작성하신 서류 보내드려요 😊');
     return t.replace(/\{이름\}/g,name).replace(/\{서류\}/g,d.doc||'계약서').replace(/\{링크\}/g,d.link||'').replace(/\{일\}/g,String(typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)).replace(/\{시간\}/g,String((typeof REMOTE_DAYS!=='undefined'?REMOTE_DAYS:2)*24)).replace(/\{금액\}/g,d.amt||'').replace(/\{소개\}/g,k==='intro'?'':get('intro'));}
   function custom(k){return get(k)!==DEF[k];}
   function init(){var box=$('txBox');if(!box)return;
-    var F={intro:'txIntro',face:'txFace',link:'txLink'};
+    var F={buy:'txBuy',sale:'txSale',open:'txOpen',link:'txLink',intro:'txIntro'};
     Object.keys(F).forEach(function(k){var el=$(F[k]);el.value=get(k);});
     function mark(){Object.keys(F).forEach(function(k){var l=$(F[k]+'L');if(l)l.textContent=custom(k)?'(고친 문구)':'(기본 문구)';});}
     mark();
     $('txSave').onclick=function(){Object.keys(F).forEach(function(k){set(k,$(F[k]).value);});mark();toast('문구를 저장했어요 (이 기기)',2500);try{rRender();}catch(e){}};
-    $('txReset').onclick=function(){confirmBox('문구 3개를 모두 기본값으로 되돌릴까요?',function(){try{localStorage.removeItem(LS);}catch(e){}Object.keys(F).forEach(function(k){$(F[k]).value=DEF[k];});mark();toast('기본 문구로 되돌렸어요',2500);});};
-    $('txPrev').onclick=function(){$('txOut').textContent=fill('face',{name:'홍길동',doc:'이번에 작성하신 서류',paid:'판매하신 금액 350,000원 입금 완료했습니다.'}).replace(get('intro'),'(소개글)')+'\n\n— — —\n'+fill('link',{link:'https://semophone.github.io/form/#r=…'});$('txOut').classList.remove('hide');};}
+    $('txReset').onclick=function(){confirmBox('문구 5개를 모두 기본값으로 되돌릴까요?',function(){try{localStorage.removeItem(LS);}catch(e){}Object.keys(F).forEach(function(k){$(F[k]).value=DEF[k];});mark();toast('기본 문구로 되돌렸어요',2500);});};
+    $('txPrev').onclick=function(){$('txOut').textContent=fill('buy',{name:'홍길동',amt:'350,000'}).replace(get('intro'),'(소개글)')+'\n\n— — —\n'+fill('link',{link:'https://semophone.github.io/form/#r=…'});$('txOut').classList.remove('hide');};}
   return {fill:fill,get:get,set:set,init:init,DEF:DEF};
 })();
 function greetText(){return greetFor(C&&C.name,KIND,D?total(D.p):0);}
-function greetFor(name,k,amt){var buy=k&&!isMv(k)&&+amt>0;return TX.fill('face',{name:name,doc:'이번에 작성하신 서류',paid:buy?'판매하신 금액 '+won(+amt)+'원 입금 완료했습니다.':''});} /* v5.23.14: 매입이면 입금 줄, 개통이면 빠짐 */
+function greetFor(name,k,amt){var c=k?kCat(k):'buy';return TX.fill(c,{name:name,amt:won(+amt||0)});} /* v5.23.16: 매입·판매·개통 인사말 따로 */
 /* v4.3: 입금 완료 문자 (손님이 '아니요, 문자 주세요'를 고른 경우) */
 function paidText(){return greetText();}
 function paidHref(){return 'sms:'+String(C&&C.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(paidText());}

@@ -6,15 +6,11 @@
 /* v5.24.13: 화면에 버전 표시 */
 .verTag{font-weight:600;font-size:11px;opacity:.75;letter-spacing:0;white-space:nowrap}.wfoot .verTag{color:#8a7f76;margin-right:8px}
 
-/* v5.24.15: 신분증 촬영 초점 */
-.camst{position:relative}.camfoc{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid #ffd54f;border-radius:50%;pointer-events:none;animation:camfoc .7s ease-out}
-@keyframes camfoc{from{transform:scale(1.6);opacity:.2}to{transform:scale(1);opacity:1}}
-.camtip{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;word-break:keep-all;padding:0 10px}
 </style>
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.15</title>
+<title>세모폰 전자서류 v5.25.0</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -813,15 +809,25 @@ body.remote #staffChk>.q{color:#333!important;font-size:19px;margin-top:26px}
 body.remote .agr.staff{border-color:#e6d9cf;background:#fffaf6}
 body.remote .idph.dn{border-color:#1b7a36;background:#f2faf4}
 body.remote #bIdCam{background:var(--o)}
-/* v4.5 신분증 촬영 틀 */
-.camst{position:relative;width:100%;aspect-ratio:4/3;max-height:58vh;background:#111;border-radius:12px;overflow:hidden;margin-top:6px}
-.camst video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.camfr{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1.586;max-height:86%;transform:translate(-50%,-50%);border:3px solid #F26B21;border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.45);pointer-events:none}
-.camwait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px}
-.camwait.hide{display:none}
+/* v5.25.0: 신분증 촬영 = 기본 카메라 앱 · 사진첩 → 테두리 자르기 → 가리기 */
+.camill{display:flex;justify-content:center;margin:12px 0 4px}
+.camill i{display:block;width:150px;aspect-ratio:1.586;border:3px solid var(--o);border-radius:12px;background:repeating-linear-gradient(0deg,#fff 0 13px,#f1ece7 13px 16px);position:relative}
+.camill i::before{content:"";position:absolute;left:10%;top:22%;width:24%;height:52%;background:#e3d9d0;border-radius:4px}
+.camacts{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:12px}
+.camacts .btn{min-height:62px;font-size:19px;padding:6px 10px;word-break:keep-all}
+.camacts #camShot{grid-column:1 / -1;min-height:72px;font-size:22px}
+.crstage{position:relative;margin:10px auto 0;background:#555;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:6px}
+.crstage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.crfr{position:absolute;border:3px solid var(--o);border-radius:8px;box-shadow:0 0 0 3000px rgba(0,0,0,.5);cursor:move;touch-action:none;box-sizing:border-box}
+.crfr::after{content:"";position:absolute;inset:0;border:1px dashed rgba(255,255,255,.8);border-radius:6px;pointer-events:none}
+.crfr i{position:absolute;left:100%;top:100%;width:34px;height:34px;margin:-14px 0 0 -14px;touch-action:none;cursor:nwse-resize;z-index:2}
+.crfr i::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--o);box-sizing:border-box}
+#cropm .idg{text-wrap:pretty}
+@media (max-width:520px){#cropm .box,#camm .box{padding:12px 10px}.camacts{gap:8px}.camacts .btn{min-height:56px;font-size:16px}.camacts #camShot{min-height:64px;font-size:19px}}
+@media (max-height:860px) and (min-width:600px){#cropm .idg{margin:4px 0}#cropm .box{padding-top:12px;padding-bottom:12px}}
 #camHd{color:var(--o)}
 #idphTxt{white-space:pre-line}
-body.remote #idHd{color:var(--o)}
+body.remote #idHd,body.remote #crHd{color:var(--o)}
 @media (max-width:520px){body.remote .idph .tx2 b{font-size:17px}body.remote #idphTxt{font-size:15px;color:#444}body.remote .idph .btn{min-height:54px;font-size:18px}}
 
 /* ===== v5.2 반응형 점검 (직원: 폰·태블릿·PC / 손님: 폰·태블릿 세로·가로) ===== */
@@ -1257,7 +1263,7 @@ body.remote #idHd{color:var(--o)}
         <div class="fld hide" id="f_idok"><label class="agr staff"><input type="checkbox" id="idok"><span><b>[직원] 실물 신분증 확인함</b><br>이 거래는 실물 신분증 확인이 필요해요. <br class="m">직원이 확인 후 체크해 주세요.</span></label><div class="err"></div></div>
         <div class="fld hide" id="f_idph"><div class="agr staff idph" id="idphBox"><span class="tx2"><b>[직원] 신분증 촬영 (가림 처리)</b><br><span id="idphTxt">신분증을 찍고 주민번호 뒷자리를 가려 주세요.
 가린 사본만 암호화해서 직원 PC로 보내요.</span></span><button class="btn blue" id="bIdCam" type="button">신분증 촬영</button><button class="btn tidb" id="bIdTest" type="button">🧪 신분증 테스트용 예시 이미지</button></div><div class="err"></div></div>
-        <input type="file" id="idFile" accept="image/*" capture="environment" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
+        <input type="file" id="idFile" accept="image/*" capture="environment" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" id="idFileG" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
       </div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
@@ -1425,14 +1431,22 @@ body.remote #idHd{color:var(--o)}
     <div class="idacts"><button class="btn gray" type="button" id="idBackEd">다시 고치기</button><button class="btn" type="button" id="idOk">이대로 저장</button></div>
   </div>
 </div></div>
-<div class="modal hide" id="camm"><div class="box" style="max-width:720px">
+<div class="modal hide" id="camm"><div class="box" style="max-width:640px">
   <div class="idh" id="camHd">신분증 촬영</div>
   <div class="q" style="margin-top:4px">신분증 종류</div>
   <div class="chips c2" id="camKind"></div>
-  <p class="hint idg">신분증을 주황색 틀에 꽉 차게 맞춘 뒤<br>[촬영]을 눌러 주세요.<br><small>평평한 곳에 놓고 빛 반사가 없게 찍으면 잘 나와요.</small></p>
-  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리면 신분증 글자 부분을 톡 눌러 초점을 맞춰 주세요</div></div>
+  <div class="camill" aria-hidden="true"><i></i></div>
+  <p class="hint idg" id="camTxt">신분증을 평평한 곳에 놓고 찍어 주세요.<br><small>빛 반사가 없게, 글자가 또렷하게 찍어 주세요.<br>찍은 뒤에 신분증 테두리에 맞춰 잘라요.</small></p>
   <div class="err" id="camErr"></div>
-  <div class="idacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick">사진첩에서 고르기</button><button class="btn" type="button" id="camShot" disabled>촬영</button></div>
+  <div class="camacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick">사진첩에서 고르기</button><button class="btn" type="button" id="camShot">📷 카메라로 찍기</button></div>
+</div></div>
+<div class="modal hide" id="cropm"><div class="box">
+  <div class="idh" id="crHd">신분증 테두리에 맞추기</div>
+  <p class="hint idg" id="crTip">주황색 틀을 신분증 테두리에 맞춰 주세요.<br>틀을 끌면 옮겨지고, <br class="m">동그라미를 끌면 크기가 바뀌어요.<br><small>세로로 찍혔으면 [↻&nbsp;돌리기]를 눌러 주세요.</small></p>
+  <div class="crstage" id="crStage"><canvas id="crCv"></canvas><div class="crfr" id="crFr"><i data-h="1"></i></div></div>
+  <div class="idtools"><button class="btn gray" type="button" id="crRot">↻ 돌리기</button></div>
+  <div class="err" id="crErr"></div>
+  <div class="idacts"><button class="btn gray" type="button" id="crCancel">취소</button><button class="btn sub" type="button" id="crRetake">다시 찍기</button><button class="btn" type="button" id="crOk">다음 ▶</button></div>
 </div></div>
 <div class="capture" id="cap"></div>
 
@@ -3530,47 +3544,104 @@ function sigInit(){WHYP=Pad($('whyc'),$('whyc').nextElementSibling,function(){on
    사진은 이 기기 안에서만 다뤄요: 원본은 편집 중에만 메모리에 두고, 저장(가림 합성 JPG 다운로드)·취소 즉시 해제.
    업로드·localStorage·Firebase 저장 없음. 가림은 불투명 검정 채우기. */
 /* v4.5 신분증 촬영: 종류 선택 → 후면 카메라 + 신분증 비율 틀 → 틀 안만 잘라 저장 → 표준 위치 자동 가림 → 편집기 */
-var Cam=(function(){
-  var stream=null,kind='',ready=false;
-  function stop(){if(stream){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});stream=null;}var v=$('camV');if(v){try{v.srcObject=null;}catch(e){}}}
-  function close(){stop();$('camm').classList.add('hide');}
+var Cam=(function(){ /* v5.25.0: 라이브 카메라(웹 초점 제어가 안 되는 기기 많음) 대신 기기 기본 카메라 앱 · 진짜 사진첩 두 가지 */
+  var kind='',ready=false;
+  function close(){$('camm').classList.add('hide');}
   function setK(k){kind=k;[].forEach.call($('camKind').children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===k);});}
+  function go(id){IdEd.preKind(kind);close();var f=$(id);try{f.value='';}catch(e){}f.click();}
   function init(){if(ready)return;ready=true;
     $('camKind').innerHTML=IdEd.kinds.map(function(k){return '<button type="button" class="chip" data-v="'+k+'">'+k+'</button>';}).join('');
     $('camKind').onclick=function(e){var b=e.target.closest('.chip');if(b)setK(b.getAttribute('data-v'));};
     $('camCancel').onclick=close;
-    $('camPick').onclick=function(){IdEd.preKind(kind);close();$('idFile').click();};
-    $('camShot').onclick=shot;}
-  function open(){init();setK(kind||IdEd.kinds[0]);$('camErr').textContent='';$('camShot').disabled=true;$('camWait').classList.remove('hide');$('camWait').textContent='카메라를 켜는 중…';
-    $('camHd').textContent=isRemote?'신분증 촬영':'[직원] 신분증 촬영';$('camm').classList.remove('hide');
-    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fail('이 기기에서는 카메라를 바로 쓸 수 없어요. [사진첩에서 고르기]로 올려 주세요.');return;}
-    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:{ideal:'continuous'}},audio:false})
-    .then(function(st){if($('camm').classList.contains('hide')){st.getTracks().forEach(function(t){t.stop();});return;}
-      stream=st;focusInit();var v=$('camV');v.srcObject=st;var go=function(){$('camWait').classList.add('hide');$('camShot').disabled=false;};
-      if(v.readyState>=2)go();else v.onloadeddata=go;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}})
-    .catch(function(e){fail((e&&e.name==='NotAllowedError')?'카메라 사용이 허용되지 않았어요. [사진첩에서 고르기]로 올려 주세요.':'카메라를 켤 수 없어요. [사진첩에서 고르기]로 올려 주세요.');});}
-  /* v5.24.15: 초점 — 자동 초점(연속) 켜고, 화면을 누르면 그 자리로 초점 맞춤(지원하는 기기만) */
-  var fcap=null,ftm=0;
-  function vtrack(){return stream&&stream.getVideoTracks?stream.getVideoTracks()[0]:null;}
-  function focusInit(){var t=vtrack();fcap=null;try{fcap=t&&t.getCapabilities?t.getCapabilities():null;}catch(e){}
-    try{if(fcap&&fcap.focusMode&&fcap.focusMode.indexOf('continuous')>=0)t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}
-    $('camSt').onclick=function(e){if(e.target.closest('button'))return;tapFocus(e);};}
-  function tapFocus(e){var t=vtrack(),st=$('camSt'),r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    var f=$('camFoc');f.style.left=(x*100)+'%';f.style.top=(y*100)+'%';f.classList.remove('hide');f.style.animation='none';void f.offsetWidth;f.style.animation='';
-    clearTimeout(ftm);ftm=setTimeout(function(){f.classList.add('hide');},1500);
-    if(!t||!fcap)return;var adv={};
-    if(fcap.focusMode&&fcap.focusMode.indexOf('single-shot')>=0)adv.focusMode='single-shot';else if(fcap.focusMode&&fcap.focusMode.indexOf('continuous')>=0)adv.focusMode='continuous';
-    if('pointsOfInterest' in fcap||(navigator.mediaDevices.getSupportedConstraints&&navigator.mediaDevices.getSupportedConstraints().pointsOfInterest))adv.pointsOfInterest=[{x:x,y:y}];
-    try{t.applyConstraints({advanced:[adv]}).then(function(){if(adv.focusMode==='single-shot')setTimeout(function(){try{t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}},2500);}).catch(function(){});}catch(e){}}
-  function fail(m){stop();$('camWait').textContent='카메라 없음';$('camErr').textContent=m;$('camShot').disabled=true;}
-  function shot(){var v=$('camV'),vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh){$('camErr').textContent='화면이 아직 준비되지 않았어요. 잠시 후 다시 눌러 주세요.';return;}
-    var sr=$('camSt').getBoundingClientRect(),fr=$('camFr').getBoundingClientRect(),sc=Math.max(sr.width/vw,sr.height/vh),ox=(sr.width-vw*sc)/2,oy=(sr.height-vh*sc)/2;
-    var sx=Math.max(0,(fr.left-sr.left-ox)/sc),sy=Math.max(0,(fr.top-sr.top-oy)/sc),sw=Math.min(vw-sx,fr.width/sc),sh=Math.min(vh-sy,fr.height/sc);
-    var L=1600,k=Math.min(1,L/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),c=document.createElement('canvas');c.width=W;c.height=H;
-    c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,W,H);var kk=kind;$('camShot').disabled=true;
-    c.toBlob(function(b){c.width=c.height=1;close();if(!b){toast('촬영 실패 — 다시 찍어 주세요');return;}
-      IdEd.preKind(kk);IdEd.open(b);toast('틀에 맞춘 위치로 주민번호 뒷자리를 가렸어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
+    $('camPick').onclick=function(){go('idFileG');}; /* capture 없는 입력 → 앨범 */
+    $('camShot').onclick=function(){go('idFile');};} /* capture="environment" → 기본 카메라 앱(초점 잘 맞음) */
+  function open(){init();setK(kind||IdEd.kinds[0]);$('camErr').textContent='';
+    $('camHd').textContent=isRemote?'신분증 사진 올리기':'[직원] 신분증 촬영';$('camm').classList.remove('hide');}
   return {open:open,close:close,test:{kind:function(){return kind;}}};
+})();
+var Crop=(function(){ /* v5.25.0: 사진에서 신분증 테두리만 잘라냄(신분증 비율 고정) → IdEd 기본 가림 위치가 맞게 */
+  var R=85.6/54,img=null,url=null,rot=0,wk=null,WW=0,WH=0,fr=null,s=1,ready=false,ptrs={},drag=null,pinch=null,auto=false;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function build(){var r=rot%180!==0,nw=img.naturalWidth,nh=img.naturalHeight,k=Math.min(1,2400/Math.max(nw,nh)),w=Math.round(nw*k),h=Math.round(nh*k);
+    WW=r?h:w;WH=r?w:h;if(!wk)wk=document.createElement('canvas');wk.width=WW;wk.height=WH;var c=wk.getContext('2d');
+    c.save();c.translate(WW/2,WH/2);c.rotate(rot*Math.PI/180);c.imageSmoothingEnabled=true;try{c.imageSmoothingQuality='high';}catch(e){}
+    c.drawImage(img,-w/2,-h/2,w,h);c.restore();}
+  function maxW(){return Math.min(WW,WH*R);}
+  function minW(){return Math.max(40,maxW()*.15);}
+  function fit(f){var w=clamp(f.w,minW(),maxW());return {x:clamp(f.x,0,WW-w),y:clamp(f.y,0,WH-w/R),w:w};}
+  function around(cx,cy,w){w=clamp(w,minW(),maxW());return fit({x:cx-w/2,y:cy-w/R/2,w:w});}
+  function center(){return around(WW/2,WH/2,maxW()*.9);}
+  /* 자동 찾기: 사진 가장자리 색(배경)과 다른 덩어리 중 신분증 비율에 가까운 것 → 실패하면 가운데 크게 */
+  function detect(){try{
+    var k=180/Math.max(WW,WH),w=Math.max(8,Math.round(WW*k)),h=Math.max(8,Math.round(WH*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d');x.drawImage(wk,0,0,w,h);var D=x.getImageData(0,0,w,h).data,n=w*h,i,o;c.width=c.height=1;
+    var rs=[],gs=[],bs=[],B=Math.max(2,Math.round(Math.min(w,h)*.03));
+    for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){if(xx>=B&&xx<w-B&&yy>=B&&yy<h-B)continue;o=(yy*w+xx)*4;rs.push(D[o]);gs.push(D[o+1]);bs.push(D[o+2]);}
+    var med=function(a){a.sort(function(p,q){return p-q;});return a[a.length>>1];},br=med(rs),bg=med(gs),bb=med(bs),d=new Uint8Array(n),hist=[];
+    for(i=0;i<256;i++)hist[i]=0;
+    for(i=0;i<n;i++){o=i*4;var v=Math.max(Math.abs(D[o]-br),Math.abs(D[o+1]-bg),Math.abs(D[o+2]-bb));d[i]=v;hist[v]++;}
+    var sum=0;for(i=0;i<256;i++)sum+=i*hist[i];var sB=0,wB=0,best=0,T=40;
+    for(i=0;i<256;i++){wB+=hist[i];if(!wB)continue;var wF=n-wB;if(!wF)break;sB+=i*hist[i];var mB=sB/wB,mF=(sum-sB)/wF,bt=wB*wF*(mB-mF)*(mB-mF);if(bt>best){best=bt;T=i;}}
+    T=Math.max(T,28);var lab=new Int32Array(n),q=new Int32Array(n),id=0,bestS=0,res=null;
+    for(i=0;i<n;i++){if(d[i]<=T||lab[i])continue;id++;var qh=0,qt=0,a=0,x0=w,y0=h,x1=0,y1=0;q[qt++]=i;lab[i]=id;
+      while(qh<qt){var p=q[qh++],px=p%w,py=(p/w)|0;a++;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;
+        if(px>0&&!lab[p-1]&&d[p-1]>T){lab[p-1]=id;q[qt++]=p-1;}if(px<w-1&&!lab[p+1]&&d[p+1]>T){lab[p+1]=id;q[qt++]=p+1;}
+        if(py>0&&!lab[p-w]&&d[p-w]>T){lab[p-w]=id;q[qt++]=p-w;}if(py<h-1&&!lab[p+w]&&d[p+w]>T){lab[p+w]=id;q[qt++]=p+w;}}
+      var bw=x1-x0+1,bh=y1-y0+1,ar=bw/bh,fill=a/(bw*bh),ba=bw*bh/n;
+      if(ba<.06||ba>.95||ar<1.2||ar>2.05||fill<.4)continue;
+      if((x0===0&&x1===w-1)||(y0===0&&y1===h-1))continue;
+      var sc=a*fill*Math.max(.05,1-Math.abs(ar-R)/1.2);if(sc>bestS){bestS=sc;res=[x0,y0,x1+1,y1+1];}}
+    if(!res)return null;
+    return around((res[0]+res[2])/2/k,(res[1]+res[3])/2/k,Math.max((res[2]-res[0])/k,(res[3]-res[1])/k*R)*1.02);}catch(e){return null;}}
+  function draw(){var e=$('crFr');e.style.left=(fr.x*s)+'px';e.style.top=(fr.y*s)+'px';e.style.width=(fr.w*s)+'px';e.style.height=(fr.w/R*s)+'px';}
+  function layout(){if(!wk||!fr)return;var bx=$('cropm').querySelector('.box'),nar=window.innerWidth<520;
+    var BW=Math.max(220,Math.min(bx.clientWidth-(nar?20:40),760)),MH=Math.max(220,Math.round(window.innerHeight*(window.innerWidth<600?.5:(window.innerHeight<860?.45:.55))));
+    s=Math.min(BW/WW,MH/WH);var SW=Math.round(WW*s),SH=Math.round(WH*s),st=$('crStage'),cv=$('crCv'),dp=Math.min(2,window.devicePixelRatio||1);
+    st.style.width=SW+'px';st.style.height=SH+'px';cv.width=Math.round(SW*dp);cv.height=Math.round(SH*dp);
+    var c=cv.getContext('2d');c.imageSmoothingEnabled=true;try{c.imageSmoothingQuality='high';}catch(e){}c.drawImage(wk,0,0,cv.width,cv.height);draw();}
+  function rel(e){var r=$('crStage').getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  function down(e){if(!wk)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();
+    try{$('crStage').setPointerCapture(e.pointerId);}catch(x){}var p=rel(e);ptrs[e.pointerId]=p;var ids=Object.keys(ptrs);
+    if(ids.length>=2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),f0:{x:fr.x,y:fr.y,w:fr.w}};drag=null;return;}
+    var h=e.target.getAttribute&&e.target.getAttribute('data-h');
+    drag={mode:h?'rs':'mv',p0:p,f0:{x:fr.x,y:fr.y,w:fr.w}};} /* 손잡이만 크기, 그 밖은 어디를 끌어도 옮기기 */
+  function move(e){if(!ptrs[e.pointerId])return;e.preventDefault();var p=rel(e);ptrs[e.pointerId]=p;
+    if(pinch){var ids=Object.keys(ptrs);if(ids.length<2)return;var a=ptrs[ids[0]],b=ptrs[ids[1]],f0=pinch.f0;
+      fr=around(f0.x+f0.w/2,f0.y+f0.w/R/2,f0.w*Math.max(10,Math.hypot(a.x-b.x,a.y-b.y))/pinch.d0);draw();return;}
+    if(!drag)return;var dx=(p.x-drag.p0.x)/s,dy=(p.y-drag.p0.y)/s,f=drag.f0;
+    if(drag.mode==='mv')fr=fit({x:f.x+dx,y:f.y+dy,w:f.w});
+    else fr={x:f.x,y:f.y,w:clamp(f.w+(dx*R+dy)*R/(R*R+1),minW(),Math.min(WW-f.x,(WH-f.y)*R))}; /* 대각선 방향으로 끈 만큼, 왼쪽 위는 고정 */
+    draw();}
+  function up(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)drag=null;else if(!pinch)drag=null;}
+  function release(){if(url){try{URL.revokeObjectURL(url);}catch(e){}url=null;}
+    if(img){img.onload=img.onerror=null;try{img.removeAttribute('src');}catch(e){}img=null;}
+    if(wk){wk.width=wk.height=1;}var cv=$('crCv');if(cv){cv.width=cv.height=1;}
+    ptrs={};drag=null;pinch=null;['idFile','idFileG'].forEach(function(id){var f=$(id);if(f)f.value='';});}
+  function close(){release();$('cropm').classList.add('hide');}
+  function setFr(){var d=detect();auto=!!d;fr=d||center();}
+  function rotate(){if(!img)return;rot=(rot+90)%360;build();setFr();layout();}
+  function ok(){if(!wk||!fr)return;var sh=Math.min(fr.w/R,WH-fr.y),W=Math.round(clamp(fr.w,400,1600)),H=Math.round(W/R),c=document.createElement('canvas');
+    c.width=W;c.height=H;var x=c.getContext('2d');x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(e){}
+    x.drawImage(wk,fr.x,fr.y,fr.w,sh,0,0,W,H);$('crOk').disabled=true;
+    c.toBlob(function(b){$('crOk').disabled=false;c.width=c.height=1;if(!b){$('crErr').textContent='자르기에 실패했어요. 다시 눌러 주세요';return;}
+      close();IdEd.open(b);toast('주민번호 뒷자리 자리에 검은 상자를 놓았어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
+  function init(){if(ready)return;ready=true;var st=$('crStage');
+    st.addEventListener('pointerdown',down);st.addEventListener('pointermove',move);st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+    st.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
+    st.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
+    st.addEventListener('wheel',function(e){if(!fr)return;e.preventDefault();fr=around(fr.x+fr.w/2,fr.y+fr.w/R/2,fr.w*(e.deltaY<0?1.08:1/1.08));draw();},{passive:false});
+    $('crRot').onclick=rotate;$('crOk').onclick=ok;$('crCancel').onclick=function(){close();toast('사진을 버렸어요');};
+    $('crRetake').onclick=function(){close();Cam.open();};
+    window.addEventListener('resize',function(){if(wk&&!$('cropm').classList.contains('hide'))layout();});}
+  function open(file){init();release();if(!file)return;
+    if(file.type&&!/^image\//.test(file.type)){toast('사진 파일이 아니에요');return;}
+    url=URL.createObjectURL(file);var im=new Image();
+    im.onload=function(){if(url){URL.revokeObjectURL(url);url=null;}img=im;rot=0;build();setFr();
+      $('crHd').textContent=isRemote?'신분증 테두리에 맞추기':'[직원] 신분증 테두리 맞추기';$('crErr').textContent='';$('crOk').disabled=false;
+      $('cropm').classList.remove('hide');layout();};
+    im.onerror=function(){release();toast('사진을 열 수 없어요. 다시 찍어 주세요');};
+    im.src=url;}
+  return {open:open,close:close,test:{state:function(){return {fr:fr,WW:WW,WH:WH,rot:rot,auto:auto,s:s};},set:function(f){fr=fit(f);draw();}}};
 })();
 var IdEd=(function(){
   /* v4.1: 사진은 고정(전체가 보이게), 검은 상자만 옮김. 저장은 항상 사진 전체 + 가림 — 확대는 보기용 */
@@ -3578,7 +3649,7 @@ var IdEd=(function(){
   /* 기본 가림 위치: 사진(=신분증) 기준 비율 x,y,w,h — 한국 주민등록증·운전면허증 표준 배치 */
   /* v4.5 근거: 주민등록증 — 이름 아래 줄에 주민번호(앞 6 − 뒤 7), 사진은 오른쪽 → 뒷자리는 가로 약 30~58%, 세로 약 36~52%.
      운전면허증 — 도로교통법 시행규칙 별지 제55호의2서식: 위 (면허종별)(면허번호), 왼쪽 사진, 오른쪽에 성명·주민등록번호·주소 순.
-     v5.5: 촬영 틀(신분증 비율)에 맞춰 찍으면 위치가 거의 고정이라, 상자를 숫자 한 줄 높이로 줄임(매장 피드백: 너무 두껍고 길다).
+     v5.5: 촬영 틀(v5.25.0부터는 자르기 틀, 신분증 비율)에 맞추면 위치가 거의 고정이라, 상자를 숫자 한 줄 높이로 줄임(매장 피드백: 너무 두껍고 길다).
      주민등록증 뒷자리 가로 31~57%·세로 37~48%, 운전면허증 주민번호 뒷자리 가로 55~85%·세로 38~49%, 면허번호 뒷부분 가로 60~88%·세로 14~24%.
      태블릿(대면)은 직원이 옮겨 저장한 위치를 종류별로 기억해 다음 기본값으로 씀(회전 0일 때만). 비대면은 항상 이 기본값. */
   /* v5.8.3: 뒷자리 첫 숫자(성별)는 보이게 — 7자리 중 첫 칸만큼 오른쪽으로 */
@@ -3660,7 +3731,7 @@ var IdEd=(function(){
     if(srcUrl){try{URL.revokeObjectURL(srcUrl);}catch(e){}srcUrl=null;}
     if(img){img.onload=img.onerror=null;try{img.removeAttribute('src');}catch(e){}img=null;}
     if(cv){cv.width=1;cv.height=1;}clearOut();
-    ptrs={};drag=null;pinch=null;hist=[];Z={z:1,px:0,py:0};var f=$('idFile');if(f)f.value='';}
+    ptrs={};drag=null;pinch=null;hist=[];Z={z:1,px:0,py:0};['idFile','idFileG'].forEach(function(id){var f=$(id);if(f)f.value='';});}
   function close(){release();$('idm').classList.add('hide');}
   function open(file){
     release();if(!file)return;
@@ -3673,7 +3744,7 @@ var IdEd=(function(){
       $('idOk').textContent=isRemote?'이대로 올리기':'이대로 저장';
       $('idm').classList.remove('hide');showEd(true);boxes=[];setKind(kind||KINDS[0]);hist=[];layout();focusBoxes();};
     im.onerror=function(){release();toast('사진을 열 수 없어요. 다시 찍어 주세요');};
-    im.src=srcUrl;$('idFile').value='';}
+    im.src=srcUrl;$('idFile').value='';$('idFileG').value='';}
   function stampF(){var n=new Date();return pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes());}
   function build(){ /* 사진 전체(회전 반영) + 검은 상자 — 화면 확대와 무관 */
     var d=dims(),L=isRemote?1600:1200,s=Math.min(1,L/Math.max(d.w,d.h));if(Math.max(d.w,d.h)<L)s=1;
@@ -3714,7 +3785,7 @@ var IdEd=(function(){
     $('idBackEd').onclick=function(){clearOut();showEd(true);layout();};
     $('idCancel').onclick=function(){close();toast('사진을 버렸어요');};
     $('idRetake').onclick=function(){close();Cam.open();};
-    $('idFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)open(f);});
+    ['idFile','idFileG'].forEach(function(id){$(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(f)Crop.open(f);});}); /* v5.25.0: 카메라·사진첩 사진은 먼저 테두리 자르기 */
     $('bIdCam').onclick=function(){
       if(!C.agID){setBad('agID',isRemote?'먼저 위의 신분증 사본 수집·이용 동의에 체크해 주세요':'먼저 손님이 신분증 사본 수집·이용에 동의(체크)해야 촬영할 수 있어요');fw('agID').scrollIntoView({block:'center',behavior:'smooth'});toast('손님 동의 체크 후 촬영해 주세요');return;}
       Cam.open();};
@@ -4010,7 +4081,6 @@ function routeRemote(){
   isRemote=true;document.body.classList.add('remote');
   var m=/^#r=([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(location.hash);remoteTok=m[1];try{remoteKey=KC.url2u(m[2]);}catch(e){remoteKey=null;}
   if(!custReady){custInit();custReady=true;}
-  try{$('idFile').removeAttribute('capture');}catch(e){}
   $('custTitle').textContent='세모폰 전자서류';$('cust').classList.remove('hide');$('staff').classList.add('hide');
   rWait('<div style="font-size:22px;padding:40px 0;color:#555">서류를 불러오는 중이에요…</div>');showStep(0);
   var CLOSED='이미 작성이 끝났거나 만료된 링크예요. 세모폰 010-4837-5447로 연락 주세요.';
@@ -4076,7 +4146,7 @@ staffInit();route();authInit();
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
 window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(location.hash))route();});
-if(/[?&]debug=1\b/.test(location.search))window.__eform={RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,remoteInfo:remoteInfo,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
+if(/[?&]debug=1\b/.test(location.search))window.__eform={RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,remoteInfo:remoteInfo,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,Crop:Crop,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
 })();
 </script>
 <div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div></div><div class="scmsg" id="scMsg">QR이나 바코드를 네모 안에 비춰 주세요</div></div></div>

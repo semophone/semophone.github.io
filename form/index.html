@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.25.5</title>
+<title>세모폰 전자서류 v5.25.6</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -825,6 +825,15 @@ body.remote #bIdCam{background:var(--o)}
 .camacts #camShot{grid-column:1 / -1;min-height:72px;font-size:24px}
 .camrot{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:14px;white-space:nowrap;pointer-events:none}
 /* 가로 화면: 미리보기를 화면 가득, 버튼은 오른쪽 세로 줄 */
+/* v5.25.6 수평계: 책상 위 신분증을 위에서 찍을 때 폰이 바닥과 평행한지 — 오른쪽 위 작은 원 + 기포 */
+.camlv{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.35);pointer-events:none;transition:border-color .15s}
+.camlv:before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-9px 0 0 -9px;border:2px solid rgba(255,255,255,.6);border-radius:50%}
+.camlv i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--o);box-shadow:0 0 0 2px #fff}
+.camlv b{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:11.5px;font-weight:700;color:#fff;background:#16a34a;border-radius:9px;padding:1px 6px;white-space:nowrap;display:none}
+.camlv.ok{border-color:#22c55e}.camlv.ok i{background:#22c55e}.camlv.ok b{display:block}
+.camlv.hide{display:none}
+.camfr.lvok{border-color:#22c55e}
+.camacts #camShot.lvgo{box-shadow:0 0 0 4px rgba(34,197,94,.55)}
 #camm.land{padding:0}
 #camm.land .box{max-width:none!important;width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,19vw,250px);grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:10px;overflow:hidden}
 #camm.land .camst{grid-column:1;grid-row:1 / 6;margin:0;width:100%!important;height:100%!important;border-radius:8px}
@@ -1459,7 +1468,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div class="idh" id="camHd">신분증 촬영</div>
   <div class="chips c2" id="camKind" aria-label="신분증 종류"></div>
   <p class="hint idg" id="camTxt">신분증을 <span style="white-space:nowrap">주황 틀에 맞춰 주세요.</span><br><small><span style="white-space:nowrap">한 뼘 정도</span> <span style="white-space:nowrap">떨어뜨리면 선명해요.</span></small></p>
-  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리면 글자 부분을 톡 눌러 주세요</div><div class="camrot" id="camRot">↻ 가로로 돌려 주세요</div></div>
+  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리면 글자 부분을 톡 눌러 주세요</div><div class="camrot" id="camRot">↻ 가로로 돌려 주세요</div><div class="camlv hide" id="camLv" aria-hidden="true"><i></i><b>수평 OK</b></div></div>
   <div class="err" id="camErr"></div>
   <div class="camacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick">사진첩에서 고르기</button><button class="btn sub" type="button" id="camNat">기본 카메라로 찍기</button><button class="btn" type="button" id="camShot" disabled>촬영</button></div>
 </div></div>
@@ -3571,7 +3580,29 @@ var Cam=(function(){ /* v5.25.1: 기본은 주황 틀 라이브 카메라(찍는
    사진첩(#idFileG)·기본 카메라 앱(#idFile capture)은 v5.25.0처럼 테두리 자르기(Crop)를 거침 */
   var R=85.6/54,FW=.6,stream=null,kind='',ready=false,MINW=900;
   function stop(){if(stream){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});stream=null;}var v=$('camV');if(v){try{v.srcObject=null;}catch(e){}}}
-  function close(){stop();unlock();$('camm').classList.add('hide');$('camm').classList.remove('land');}
+  function close(){stop();unlock();Lv.off();$('camm').classList.add('hide');$('camm').classList.remove('land');}
+  /* v5.25.6 수평계: deviceorientation(beta 앞뒤·gamma 좌우, 화면 위로 눕히면 0·0). 기포는 실제 수평계처럼 높은 쪽으로 감.
+     ±3° 안이면 초록(틀·기포), 1초 유지되면 [촬영] 강조. 세워 든 자세(기울기 40° 넘음)·미지원·거부면 숨김. 촬영은 언제나 가능 */
+  var Lv=(function(){var on=false,raf=0,ev=null,okT=0,OK=3,MAX=15,HIDE=40;
+    function el(){return $('camLv');}
+    function ang(){var a=0;try{a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(+window.orientation||0);}catch(e){}return ((a%360)+360)%360;}
+    function clear(){var l=el();if(l){l.classList.add('hide');l.classList.remove('ok');}$('camFr').classList.remove('lvok');$('camShot').classList.remove('lvgo');okT=0;}
+    function draw(){raf=0;var e=ev;if(!on||!e||e.beta==null||e.gamma==null){clear();return;}
+      var b=+e.beta,g=+e.gamma,r=Math.PI/180,t=Math.acos(Math.max(-1,Math.min(1,Math.cos(b*r)*Math.cos(g*r))))/r;
+      if(t>HIDE||$('camShot').disabled){clear();return;}
+      /* 기기 기준(세로 원래 방향, y 아래): 위쪽이 들리면(beta+) 기포 위로, 오른쪽이 내려가면(gamma+) 기포 왼쪽으로 → 화면 각도만큼 반대로 돌림 */
+      var nx=-g,ny=-b,a=-ang()*r,sx=nx*Math.cos(a)-ny*Math.sin(a),sy=nx*Math.sin(a)+ny*Math.cos(a),m=Math.sqrt(sx*sx+sy*sy),k=m>MAX?MAX/m:1,R=17;
+      var l=el();l.classList.remove('hide');var ok=t<=OK;l.classList.toggle('ok',ok);$('camFr').classList.toggle('lvok',ok);
+      l.firstChild.style.transform='translate('+(sx*k/MAX*R).toFixed(1)+'px,'+(sy*k/MAX*R).toFixed(1)+'px)';
+      var now=Date.now();if(ok){if(!okT)okT=now;}else okT=0;$('camShot').classList.toggle('lvgo',!!okT&&now-okT>=1000);
+      if(okT&&now-okT<1000)setTimeout(function(){if(on&&!raf)raf=requestAnimationFrame(draw);},1000-(now-okT)+20);}
+    function h(e){ev=e;if(!raf)raf=requestAnimationFrame(draw);}
+    function start(){if(on)return;on=true;ev=null;window.addEventListener('deviceorientation',h);}
+    return {ask:function(){/* 아이폰(iOS 13+)은 탭 안에서 허락을 받아야 함 — 거부·오류면 조용히 수평계 없이 */
+        if(!('DeviceOrientationEvent' in window))return;var D=window.DeviceOrientationEvent;start();
+        if(typeof D.requestPermission==='function'){try{D.requestPermission().then(function(s){if(s==='granted'&&on){window.removeEventListener('deviceorientation',h);window.addEventListener('deviceorientation',h);}},function(){});}catch(e){}}},
+      off:function(){on=false;window.removeEventListener('deviceorientation',h);if(raf){cancelAnimationFrame(raf);raf=0;}ev=null;clear();},
+      redraw:function(){if(on&&!raf)raf=requestAnimationFrame(draw);},isOn:function(){return on;}};})();
   function setK(k){kind=k;[].forEach.call($('camKind').children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===k);});}
   function go(id){IdEd.preKind(kind);close();var f=$(id);try{f.value='';}catch(e){}f.click();}
   /* 화면 크기: 미리보기 4:3(가로), 틀은 그 너비의 60%·신분증 비율 */
@@ -3601,11 +3632,11 @@ var Cam=(function(){ /* v5.25.1: 기본은 주황 틀 라이브 카메라(찍는
   function unlock(){if(locked){locked=false;try{screen.orientation.unlock();}catch(e){}}
     if(fsOn){fsOn=false;try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});}catch(e){}}}
   function open(){init();setK(kind||IdEd.kinds[0]);$('camErr').textContent='';$('camShot').disabled=true;$('camWait').classList.remove('hide');$('camWait').textContent='카메라를 켜는 중…';$('camTip').classList.add('hide');
-    $('camHd').textContent=isRemote?'신분증 촬영':'[직원] 신분증 촬영';$('camm').classList.remove('hide');lockLand();layout();
+    $('camHd').textContent=isRemote?'신분증 촬영':'[직원] 신분증 촬영';Lv.ask();$('camm').classList.remove('hide');lockLand();layout();
     if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fail('이 기기에서는 카메라 화면을 바로 쓸 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.');return;}
     navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160},focusMode:{ideal:'continuous'}},audio:false})
     .then(function(st){if($('camm').classList.contains('hide')){st.getTracks().forEach(function(t){t.stop();});return;}
-      stream=st;focusInit();var v=$('camV');v.srcObject=st;var ok=function(){$('camWait').classList.add('hide');$('camTip').classList.remove('hide');$('camShot').disabled=false;};
+      stream=st;focusInit();var v=$('camV');v.srcObject=st;var ok=function(){$('camWait').classList.add('hide');$('camTip').classList.remove('hide');$('camShot').disabled=false;Lv.redraw();};
       if(v.readyState>=2)ok();else v.onloadeddata=ok;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}})
     .catch(function(e){var n=e&&e.name;fail(n==='NotAllowedError'||n==='SecurityError'?'카메라 사용이 허용되지 않았어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.':'카메라를 켤 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.');});}
   /* v5.24.15: 초점 — 자동 초점(연속) 켜고, 화면을 누르면 그 자리로 초점 맞춤(지원하는 기기만) */
@@ -3633,7 +3664,7 @@ var Cam=(function(){ /* v5.25.1: 기본은 주황 틀 라이브 카메라(찍는
       if(W<MINW)toast('사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본\u00a0카메라로\u00a0찍기]를 써 주세요',5000);
       else toast('주민번호 뒷자리 자리에 검은 상자를 놓았어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
   var last=null;
-  return {open:open,close:close,test:{kind:function(){return kind;},last:function(){return last;},
+  return {open:open,close:close,test:{lvOn:function(){return Lv.isOn();},kind:function(){return kind;},last:function(){return last;},
     geo:function(){var s=$('camSt').getBoundingClientRect(),f=$('camFr').getBoundingClientRect(),v=$('camV');return {sw:s.width,sh:s.height,fw:f.width,fh:f.height,vw:v.videoWidth,vh:v.videoHeight};}}};
 })();
 var Crop=(function(){ /* v5.25.0: 사진에서 신분증 테두리만 잘라냄(신분증 비율 고정) → IdEd 기본 가림 위치가 맞게 */

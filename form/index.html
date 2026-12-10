@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.25.1</title>
+<title>세모폰 전자서류 v5.25.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -826,16 +826,16 @@ body.remote #bIdCam{background:var(--o)}
 .camrot{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:14px;white-space:nowrap;pointer-events:none}
 /* 가로 화면: 미리보기를 화면 가득, 버튼은 오른쪽 세로 줄 */
 #camm.land{padding:0}
-#camm.land .box{max-width:none!important;width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,22vw,250px);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:10px;overflow:hidden}
+#camm.land .box{max-width:none!important;width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,30vw,400px);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:12px;overflow:hidden}
 #camm.land .camst{grid-column:1;grid-row:1 / 6;margin:0;width:100%!important;height:100%!important;border-radius:8px}
-#camm.land #camHd{grid-column:2;grid-row:1;font-size:19px;margin:2px 0 6px}
-#camm.land #camKind{grid-column:2;grid-row:2;gap:6px}
-#camm.land #camKind .chip{min-height:44px;font-size:15px;padding:4px}
-#camm.land #camTxt{grid-column:2;grid-row:3;font-size:14px;margin:8px 0 0}
+#camm.land #camHd{grid-column:2;grid-row:1;font-size:clamp(19px,2.4vw,26px);margin:2px 0 8px}
+#camm.land #camKind{grid-column:2;grid-row:2;gap:8px}
+#camm.land #camKind .chip{min-height:clamp(46px,8vh,68px);font-size:clamp(15px,2vw,21px);padding:4px;font-weight:700}
+#camm.land #camTxt{grid-column:2;grid-row:3;font-size:clamp(14px,1.7vw,18px);margin:10px 0 0}
 #camm.land #camErr{grid-column:2;grid-row:4;align-self:start;font-size:14px;overflow:auto}
-#camm.land .camacts{grid-column:2;grid-row:5;grid-template-columns:1fr;gap:6px;margin-top:6px}
-#camm.land .camacts .btn{min-height:46px;font-size:15px}
-#camm.land .camacts #camShot{min-height:84px;font-size:24px}
+#camm.land .camacts{grid-column:2;grid-row:5;grid-template-columns:1fr;gap:8px;margin-top:8px}
+#camm.land .camacts .btn{min-height:clamp(46px,8vh,66px);font-size:clamp(15px,2vw,21px)}
+#camm.land .camacts #camShot{min-height:clamp(64px,13vh,100px);font-size:clamp(22px,3vw,32px)}
 #camm.land .camrot{display:none}
 @media (max-height:520px){#camm.land #camHd{font-size:16px;margin:0 0 4px}#camm.land #camKind .chip{min-height:36px;font-size:13px}#camm.land #camTxt{font-size:12.5px;margin-top:4px;padding:4px 6px;line-height:1.35}#camm.land #camTxt br{display:none}#camm.land #camTxt small{font-size:12px}#camm.land .camacts .btn{min-height:38px;font-size:13.5px;padding:2px 4px}#camm.land .camacts #camShot{min-height:62px;font-size:21px}}
 .crstage{position:relative;margin:10px auto 0;background:#555;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:6px}

@@ -5,11 +5,16 @@
 <style id="antiClickjack">html{display:none!important}
 /* v5.24.13: 화면에 버전 표시 */
 .verTag{font-weight:600;font-size:11px;opacity:.75;letter-spacing:0;white-space:nowrap}.wfoot .verTag{color:#8a7f76;margin-right:8px}
+
+/* v5.24.15: 신분증 촬영 초점 */
+.camst{position:relative}.camfoc{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid #ffd54f;border-radius:50%;pointer-events:none;animation:camfoc .7s ease-out}
+@keyframes camfoc{from{transform:scale(1.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.camtip{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;word-break:keep-all;padding:0 10px}
 </style>
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.14</title>
+<title>세모폰 전자서류 v5.24.15</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1425,7 +1430,7 @@ body.remote #idHd{color:var(--o)}
   <div class="q" style="margin-top:4px">신분증 종류</div>
   <div class="chips c2" id="camKind"></div>
   <p class="hint idg">신분증을 주황색 틀에 꽉 차게 맞춘 뒤<br>[촬영]을 눌러 주세요.<br><small>평평한 곳에 놓고 빛 반사가 없게 찍으면 잘 나와요.</small></p>
-  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div></div>
+  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리면 신분증 글자 부분을 톡 눌러 초점을 맞춰 주세요</div></div>
   <div class="err" id="camErr"></div>
   <div class="idacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick">사진첩에서 고르기</button><button class="btn" type="button" id="camShot" disabled>촬영</button></div>
 </div></div>
@@ -3539,11 +3544,24 @@ var Cam=(function(){
   function open(){init();setK(kind||IdEd.kinds[0]);$('camErr').textContent='';$('camShot').disabled=true;$('camWait').classList.remove('hide');$('camWait').textContent='카메라를 켜는 중…';
     $('camHd').textContent=isRemote?'신분증 촬영':'[직원] 신분증 촬영';$('camm').classList.remove('hide');
     if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fail('이 기기에서는 카메라를 바로 쓸 수 없어요. [사진첩에서 고르기]로 올려 주세요.');return;}
-    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:{ideal:'continuous'}},audio:false})
     .then(function(st){if($('camm').classList.contains('hide')){st.getTracks().forEach(function(t){t.stop();});return;}
-      stream=st;var v=$('camV');v.srcObject=st;var go=function(){$('camWait').classList.add('hide');$('camShot').disabled=false;};
+      stream=st;focusInit();var v=$('camV');v.srcObject=st;var go=function(){$('camWait').classList.add('hide');$('camShot').disabled=false;};
       if(v.readyState>=2)go();else v.onloadeddata=go;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}})
     .catch(function(e){fail((e&&e.name==='NotAllowedError')?'카메라 사용이 허용되지 않았어요. [사진첩에서 고르기]로 올려 주세요.':'카메라를 켤 수 없어요. [사진첩에서 고르기]로 올려 주세요.');});}
+  /* v5.24.15: 초점 — 자동 초점(연속) 켜고, 화면을 누르면 그 자리로 초점 맞춤(지원하는 기기만) */
+  var fcap=null,ftm=0;
+  function vtrack(){return stream&&stream.getVideoTracks?stream.getVideoTracks()[0]:null;}
+  function focusInit(){var t=vtrack();fcap=null;try{fcap=t&&t.getCapabilities?t.getCapabilities():null;}catch(e){}
+    try{if(fcap&&fcap.focusMode&&fcap.focusMode.indexOf('continuous')>=0)t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}
+    $('camSt').onclick=function(e){if(e.target.closest('button'))return;tapFocus(e);};}
+  function tapFocus(e){var t=vtrack(),st=$('camSt'),r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    var f=$('camFoc');f.style.left=(x*100)+'%';f.style.top=(y*100)+'%';f.classList.remove('hide');f.style.animation='none';void f.offsetWidth;f.style.animation='';
+    clearTimeout(ftm);ftm=setTimeout(function(){f.classList.add('hide');},1500);
+    if(!t||!fcap)return;var adv={};
+    if(fcap.focusMode&&fcap.focusMode.indexOf('single-shot')>=0)adv.focusMode='single-shot';else if(fcap.focusMode&&fcap.focusMode.indexOf('continuous')>=0)adv.focusMode='continuous';
+    if('pointsOfInterest' in fcap||(navigator.mediaDevices.getSupportedConstraints&&navigator.mediaDevices.getSupportedConstraints().pointsOfInterest))adv.pointsOfInterest=[{x:x,y:y}];
+    try{t.applyConstraints({advanced:[adv]}).then(function(){if(adv.focusMode==='single-shot')setTimeout(function(){try{t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}},2500);}).catch(function(){});}catch(e){}}
   function fail(m){stop();$('camWait').textContent='카메라 없음';$('camErr').textContent=m;$('camShot').disabled=true;}
   function shot(){var v=$('camV'),vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh){$('camErr').textContent='화면이 아직 준비되지 않았어요. 잠시 후 다시 눌러 주세요.';return;}
     var sr=$('camSt').getBoundingClientRect(),fr=$('camFr').getBoundingClientRect(),sc=Math.max(sr.width/vw,sr.height/vh),ox=(sr.width-vw*sc)/2,oy=(sr.height-vh*sc)/2;

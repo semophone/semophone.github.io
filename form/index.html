@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.31.1</title>
+<title>세모폰 전자서류 v5.31.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -793,6 +793,11 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .rcag .agb>span{display:block}.rcag .agd2{display:block}
 .rcag .agb b:not(.agh){color:var(--o)}
 .rcag .ckall{margin-top:12px}
+.rcag .sgc .sgk{display:block;margin-top:3px}.rcag .sgc .sgk .sgn{font-weight:700;color:#333;margin-right:.2em} /* v5.31.2 안내·동의 카드 */
+.rcag .sgc .sgd{display:block;position:relative;padding-left:.85em;margin-top:5px;color:#555;font-size:.94em;line-height:1.5}
+.rcag .sgc .sgd:before{content:'';position:absolute;left:.1em;top:.68em;width:.3em;height:.3em;border-radius:50%;background:#c9b8ac}
+.rcag .sgc .sgk+.sgd{margin-top:9px;padding-top:0}.rcag .sgc .sgk+.sgk{margin-top:6px}
+.rcag .sgc .sgd b{color:#333}
 /* v5.26 구매 내역서 — 이미지(.pg) */
 .slp .kv .v small.nm2{font-size:12px;font-weight:400;color:#555}
 .pt.slt th{font-size:12px}
@@ -1683,20 +1688,21 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- v5.26 구매 내역서 (판매 — 서명·동의 없이 보여 주기만) -->
     <section class="stp hide" data-sec="receipt"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">구매 내역</span></h2>
-      <p class="lead rclead">구매하신 제품과 금액, 교환·환불·A/S 날짜를 확인해 주세요.</p>
+      <p class="lead rclead">구매하신 제품과 금액을 확인해 주세요.</p>
       <div id="rcBox"></div>
       <div class="rcshop" id="rcShop"></div>
       <div class="esum"></div>
       <div class="rcact"><button class="btn" data-next id="bRcOk" type="button">다음 ▶</button></div>
     </div></section>
-    <!-- v5.31 판매 ② 동의사항 — 매입 동의와 같은 체크 모양, 셋 다 체크해야 완료 -->
+    <!-- v5.31.2 판매 ② 안내·동의 — 구입 안내를 묶음별 체크 카드로 (안내 글이 카드 안에), 넷 다 체크해야 완료 -->
     <section class="stp hide" data-sec="sagree"><div class="f">
-      <h2 class="sh"><span class="no"></span> <span class="tl">동의사항</span></h2>
-      <p class="lead">아래 내용을 확인하고 체크해 주세요.</p>
+      <h2 class="sh"><span class="no"></span> <span class="tl">안내·동의</span></h2>
+      <p class="lead">안내를 읽어 보시고 칸마다 체크해 주세요.</p>
       <div class="rcag" id="rcAg">
-        <div class="fld" id="f_agS1"><label class="agr"><input type="checkbox" id="agS1"><span class="agb"><b class="agh" id="agS1H">① 교환·환불 기한을 확인했어요</b><span id="agS1T"></span></span></label><div class="err"></div></div>
-        <div class="fld" id="f_agS2"><label class="agr"><input type="checkbox" id="agS2"><span class="agb"><b class="agh" id="agS2H">② A/S 기한을 확인했어요</b><span id="agS2T"></span></span></label><div class="err"></div></div>
-        <div class="fld" id="f_agS3"><label class="agr"><input type="checkbox" id="agS3"><span class="agb"><b class="agh">③ 구입 안내를 확인했어요</b><span id="agS3T"></span></span></label><div class="err"></div></div>
+        <div class="fld" id="f_agS1"><label class="agr"><input type="checkbox" id="agS1"><span class="agb"><b class="agh" id="agS1H"></b><span class="sgc" id="agS1T"></span></span></label><div class="err"></div></div>
+        <div class="fld" id="f_agS2"><label class="agr"><input type="checkbox" id="agS2"><span class="agb"><b class="agh" id="agS2H"></b><span class="sgc" id="agS2T"></span></span></label><div class="err"></div></div>
+        <div class="fld" id="f_agS3"><label class="agr"><input type="checkbox" id="agS3"><span class="agb"><b class="agh" id="agS3H"></b><span class="sgc" id="agS3T"></span></span></label><div class="err"></div></div>
+        <div class="fld" id="f_agS4"><label class="agr"><input type="checkbox" id="agS4"><span class="agb"><b class="agh" id="agS4H"></b><span class="sgc" id="agS4T"></span></span></label><div class="err"></div></div>
         <div class="ckall" id="agSAll" role="checkbox" aria-checked="false" tabindex="0"><span class="ckm"></span><span class="cka">모두 동의합니다</span></div>
       </div>
       <div class="esum"></div>
@@ -1936,7 +1942,7 @@ var FEAT={used:{S:0,own:0,usim:0,diff:0,grade:1},unopened:{S:1,own:0,usim:0,diff
 function FT(k){return FEAT[k]||FEAT.used;}
 function isBuy(k){return !!FEAT[k];}
 var KSTEPS={used:['notice','info','preview','agree','sign'],unopened:['notice','info','preview','agree','sign'],preact:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign'],prepaid:['notice','hand','preview','sign'],sale_used:['receipt','sagree'],sale_new:['receipt','sagree'],restore:['notice','rinfo','lock','preview','ragree','sign']};
-var SECNAME={notice:'고객 필수 안내사항',info:'정보 입력',preview:'판매 내용 확인',agree:'개인정보 필수 동의',sign:'서명',hand:'자필 기재',receipt:'구매 내역',sagree:'동의사항',rinfo:'정보 입력',lock:'잠금 정보',ragree:'필수 동의'};
+var SECNAME={notice:'고객 필수 안내사항',info:'정보 입력',preview:'판매 내용 확인',agree:'개인정보 필수 동의',sign:'서명',hand:'자필 기재',receipt:'구매 내역',sagree:'안내·동의',rinfo:'정보 입력',lock:'잠금 정보',ragree:'필수 동의'};
 var SECNAME_M={notice:'참고사항 확인',preview:'서류 확인'},SECNAME_R={notice:'필수 안내사항',preview:'신청 내용 확인'};
 function secName(k,sec){return (isMv(k)&&SECNAME_M[sec])||(isRestore(k)&&SECNAME_R[sec])||SECNAME[sec]||'';}
 var CIRC=['','①','②','③','④','⑤','⑥'];
@@ -2587,7 +2593,8 @@ function contractSale(D,c,stamp){
   H+='<div class="ft"><span>폰바이폰(세모폰) &nbsp;|&nbsp; 인천 부평구 체육관로 18, 대경프라자 403호 &nbsp;|&nbsp; T. 010-4837-5447 &nbsp;|&nbsp; 사업자 499-51-00124</span><span><b>판매 담당 '+esc(D.m||'______')+'</b></span></div></div>';
   return H;}
 /* v5.31 구매 내역서 이미지 — 기한 안내(교환·환불·기기별 A/S·소모품) + 손님 확인(태블릿 체크 시각) / 전화 주문은 '안내 발송' (확인 표시 없음) */
-var SAG=[['agS1','교환·환불 기한'],['agS2','A/S 기한'],['agS3','구입 안내']];
+var SAG=[['agS1','교환·환불'],['agS2','A/S·보증'],['agS3','유심'],['agS4','기타 안내']]; /* v5.31.2 카드 4장 */
+var SAG_OLD=[['agS1','교환·환불 기한'],['agS2','A/S 기한'],['agS3','구입 안내']]; /* v5.31.0~1에 만든 서류 다시 그릴 때 */
 /* v5.31 판매 완료 서류 이름 — 매입 계약서('중고폰 매매계약서')와 헷갈리지 않게 '(판매)' */
 var SALE_TITLE={sale_used:'중고폰 매매계약서(판매)',sale_new:'새 휴대폰 매매계약서(판매)'};
 function sck(on){return '<span class="sck'+(on?' on':'')+'">'+(on?'✓':'')+'</span>';}
@@ -2598,9 +2605,9 @@ function saleDueHTML(D,c,it){var k=D.k,many=it.length>1,bat=saleBatD(D,it),tel=!
     '<tr><td class="k">'+(k==='sale_new'?'보증 수리':'무상 A/S')+'</td><td class="v3">'+as+'</td></tr>'+
     (bat?'<tr><td class="k">소모품</td><td class="v3"><span class="sdv">'+sgTx('«배터리·S펜 등 1개월» → «*'+dateKoW(bat)+'까지*»')+'</span></td></tr>':'');
   if(tel)H+='<tr><td class="k">손님 동의</td><td class="v3"><span class="sdv"><span class="nw"><b>전화 주문 — 안내 발송</b></span> <span class="nw">(동의 미수령)</span> <span class="sdx nw">· 태블릿 동의 없이 이 계약서로 기한·안내를 보내 드림</span></span></td></tr>';
-  else{var all=SAG.every(function(a){return c&&c[a[0]];});
-    var lb=k==='sale_new'?{agS1:'교환·환불 불가',agS2:it.some(function(x){return x.as>0;})?'A/S 기한':'보증 안내'}:{};
-    H+='<tr><td class="k">손님 동의</td><td class="v3 sdok">'+SAG.map(function(a){return '<span class="nw">'+sck(c&&c[a[0]])+' '+(lb[a[0]]||a[1])+'</span>';}).join(' ')+
+  else{var SG=c&&c.agSAt&&c.agS4==null&&c.agS3?SAG_OLD:SAG,all=SG.every(function(a){return c&&c[a[0]];});
+    var lb=k==='sale_new'?{agS1:'교환·환불 불가'}:{};
+    H+='<tr><td class="k">손님 동의</td><td class="v3 sdok">'+SG.map(function(a){return '<span class="nw">'+sck(c&&c[a[0]])+' '+(lb[a[0]]||a[1])+'</span>';}).join(' ')+
       (all?' <span class="nw sdt">· '+esc((c&&c.agSAt)||'')+' 태블릿에서 동의</span>':' <span class="nw sdt">· 동의 안 됨</span>')+'</td></tr>';}
   return H+'</table></div></div>';}
 function renderReceipt(){var el=$('rcBox');if(!el)return;
@@ -2617,19 +2624,27 @@ function renderReceipt(){var el=$('rcBox');if(!el)return;
     H+='</div>';});
   H+='<div class="pt"><span>'+(many?'합계 '+it.length+'대':'판매 금액')+'</span><em>'+won(tot)+'원</em></div></div>';
   H+='<div class="rcpay"><b>결제 방법</b><span>'+esc(payTxt(D.pay)||'-')+'</span></div>';
-  var rf=saleRfD(D),bat=saleBatD(D,it); /* v5.31 교환·환불·소모품 기한 (날짜) */
-  H+='<div class="rcdue"><div class="rcdr"><b>교환·환불</b><span>'+(rf?sgTx('«구매일 포함 2주»')+'<em>'+sgTx('«'+dateKoW(rf)+'까지»')+'</em>':'<em>'+sgTx('«교환·환불 불가»')+'</em>'+sgTx('«(가개통·미개봉)»'))+'</span></div>'+
-    (bat?'<div class="rcdr"><b>소모품</b><span>'+sgTx('«배터리·S펜 등 1개월»')+'<em>'+sgTx('«'+dateKoW(bat)+'까지»')+'</em></span></div>':'')+'</div>';
-  H+='<div class="rcg"><div class="rcgh">구입 안내</div>'+saleGuideHTML(D.k)+'</div>'; /* v5.29 */
+  if(D.so&&D.so.tel)H+='<div class="rcpay"><b>주문 방식</b><span>'+soHTML(D.so)+'</span></div>'; /* v5.31.2 교환·환불·소모품 날짜와 구입 안내는 ② 안내·동의 카드로 */
   el.innerHTML=H+'</div>';
   saleAgreeUi(D,it);
   if($('rcShop'))$('rcShop').innerHTML='<b>세모폰</b> · <span class="nw">📞 010-4837-5447</span><br><span class="nw">인천 부평구 체육관로 18,</span> <span class="nw">대경프라자 403호</span>';}
-/* v5.31 손님 확인 체크 3개 (매입 동의와 같은 모양) — 글은 이 서류의 날짜로 */
-function saleAgreeUi(D,it){if(!$('agS1T'))return;var k=D.k,rf=saleRfD(D),many=it.length>1,anyAs=it.some(function(x){return x.as>0;});
-  $('agS1H').textContent=rf?'① 교환·환불 기한을 확인했어요':'① 교환·환불 불가를 확인했어요';$('agS2H').textContent=(k==='sale_new'&&!anyAs)?'② 보증 안내를 확인했어요':'② A/S 기한을 확인했어요';
-  $('agS1T').innerHTML=rf?sgTx('«구매일 포함 2주,» «*'+dateKoW(rf)+'까지*»')+' '+sgTx('«교환·환불할 수 있어요.»'):sgTx('«가개통·미개봉 제품은» «*교환·환불이 안 돼요.*»');
-  $('agS2T').innerHTML=it.map(function(x){return '<span class="agd2">'+(many?'<span class="nw">'+esc(x.name)+'</span> ':'')+sgTx(x.as?'«'+asName(x.as)+' —» «*'+dateKoW(x.asEnd)+'까지*»':(k==='sale_new'?'«*제조사 서비스센터* 보증»':'«*A/S 없음*»'))+'</span>';}).join('');
-  $('agS3T').innerHTML=sgTx(k==='sale_new'?'«보증은 최초개통일부터,» «유심은 〈유심 이동 안내〉를 봐 주세요.»':'«파손·침수는 제외,» «유심은 〈유심 이동 안내〉를 봐 주세요.»');
+/* v5.31.2 ② 안내·동의 카드 4장 — 구입 안내(SALE_GUIDE) 글을 묶음별로 나눠 카드 안에, 이 서류의 날짜와 함께
+   k=핵심 줄(날짜 등, 굵게) · d=설명 줄 · 글은 SALE_GUIDE 그대로 («…»=한 덩어리) */
+function saleCards(D,it){var k=D.k,G=SALE_GUIDE[k]||SALE_GUIDE.sale_used,rf=saleRfD(D),bat=saleBatD(D,it),many=it.length>1,anyAs=it.some(function(x){return x.as>0;});
+  var asL=it.map(function(x){return (many?'<span class="nw sgn">'+esc(x.name)+'</span> ':'')+sgTx(x.as?'«'+(many?'':'무상 A/S ')+asName(x.as)+'» → «*'+dateKoW(x.asEnd)+'까지*»':(k==='sale_new'?'«*제조사 보증*» «(최초개통일부터)»':'«*A/S 없음*»'));});
+  if(k==='sale_new')return [
+    {h:'① 교환·환불 불가',k:[sgTx(G[0].h)],d:G[0].d},
+    {h:'② A/S·보증',k:[sgTx(G[1].h)].concat(anyAs?asL:[]),d:G[1].d},
+    {h:'③ 유심 옮기기',k:[sgTx(SG_USIM.h)],d:[]},
+    {h:'④ 그 밖의 안내',k:[sgTx(SG_TAX.h)],d:SG_TAX.d}];
+  return [
+    {h:'① 교환·환불',k:[sgTx('«구매일 포함 2주 이내» → «*'+dateKoW(rf)+'까지*»')],d:G[2].d},
+    {h:'② 무상 A/S·보증',k:asL.concat(bat?[sgTx('«소모품(배터리·S펜 등) 1개월» → «*'+dateKoW(bat)+'까지*»')]:[]),d:G[1].d},
+    {h:'③ 유심 옮기기',k:[sgTx(SG_USIM.h)],d:[]},
+    {h:'④ 그 밖의 안내',k:[sgTx(G[0].h),sgTx(SG_TAX.h)],d:SG_TAX.d}];}
+function saleAgreeUi(D,it){if(!$('agS1T'))return;
+  saleCards(D,it).forEach(function(c,i){var n=i+1;$('agS'+n+'H').textContent=c.h;
+    $('agS'+n+'T').innerHTML=c.k.map(function(x){return '<span class="sgk">'+x+'</span>';}).join('')+(c.d||[]).map(function(x){return '<span class="sgd">'+sgTx(x)+'</span>';}).join('');});
   saleAgreeSync();}
 function saleAgreeSync(){if(!$('agSAll')||!C)return;var all=SAG.every(function(a){return !!C[a[0]];});$('agSAll').classList.toggle('on',all);$('agSAll').setAttribute('aria-checked',all);
   if(all&&!C.agSAt)C.agSAt=hm(new Date());if(!all)C.agSAt='';}
@@ -4218,7 +4233,8 @@ var FLD={
   /* v5.31 구매 내역서 손님 확인 */
   agS1:{s:'sagree',chk:function(){return C.agS1?'':'확인했으면 체크해 주세요';}},
   agS2:{s:'sagree',chk:function(){return C.agS2?'':'확인했으면 체크해 주세요';}},
-  agS3:{s:'sagree',chk:function(){return C.agS3?'':'확인했으면 체크해 주세요';}}
+  agS3:{s:'sagree',chk:function(){return C.agS3?'':'확인했으면 체크해 주세요';}},
+  agS4:{s:'sagree',chk:function(){return C.agS4?'':'확인했으면 체크해 주세요';}} /* v5.31.2 */
 };
 /* v5.28 잠금 정보 — C(서류·완료 기록에 쓰는 값)와 따로 둬요. 이미지·요약·상태 어디에도 안 들어가고, 완료 때 매장 비밀번호로 암호화해 _lock에만 */
 var LOCK={k:'',pat:'',pin:'',id:'',pw:''},LK_KIND=[['pat','패턴'],['pin','비밀번호'],['none','잠금 없음']];
@@ -4522,7 +4538,7 @@ function custInit(){
     confirmBox('입력한 내용을 지우고 서류 고르는 화면으로 갈까요?',showWait);};
   $('hd').addEventListener('change',function(){C.hd=this.checked;$('hdTog').classList.toggle('agr',false);onAny(['hname','hrel','hwhy']);});
   $('bGuard').onclick=function(){C.g.on=true;if(isRemote){C.g.how='유선 확인';C.g.time='';C.g.staff=ETC2;C.g.staffEtc='비대면 — 직원 확인 전';}onAny(['birth']);setTimeout(function(){$('guardBox').scrollIntoView({block:'start',behavior:'smooth'});},50);};
-  ['ag2','agID','agU','agH','hok','idok','agT','agR1','agR2','agS1','agS2','agS3'].forEach(function(id){$(id).addEventListener('change',function(){C[id]=this.checked;var l=this.closest('.agr');if(l&&!l.classList.contains('staff'))l.classList.toggle('on',this.checked);onAny([id]);});});
+  ['ag2','agID','agU','agH','hok','idok','agT','agR1','agR2','agS1','agS2','agS3','agS4'].forEach(function(id){$(id).addEventListener('change',function(){C[id]=this.checked;var l=this.closest('.agr');if(l&&!l.classList.contains('staff'))l.classList.toggle('on',this.checked);onAny([id]);});});
   [].forEach.call(document.querySelectorAll('[data-next]'),function(b){b.addEventListener('click',next);});
   [].forEach.call(document.querySelectorAll('[data-prev]'),function(b){b.addEventListener('click',prev);});
   sigInit();
@@ -4607,7 +4623,7 @@ function tEnsureD(amt){if(D||!TEST.cust())return;amt=amt||500000;var now=Date.no
     p:isMv(KIND)?[]:[amt===499000?['TEST1','갤럭시 S25 256GB','','351730123456789','','네이비','499000','','']:['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']]};
   if(isMv(KIND)){var pl=MV_PLAN.filter(function(x){return (/선불/.test(x[0]))===(KIND==='prepaid');})[0];if(pl){v.mc=pl[0];v.mp=pl[1];}if(KIND==='mvno'){v.fj=(MV_FEE[v.mc]||{}).j;v.fu='eSIM';v.fua=2750;}}
   D=mkD(v);D.t=1;if(!isMv(KIND))D._ex=amt;curId=null;if(C&&!C.rsT){delete C.rs;try{rsChipsSync();}catch(e){}}refreshDyn();renderPreview();if(isMv(KIND))renderMvInfo();TEST.ui();if(step>=1&&step<=NSTEP)showStep(step);if(!arguments.length)toast('🧪 예시 기기 정보로 채웠어요');}
-function tAgree(){['agT','ag2','agID','agU','agH','hok','idok','agR1','agR2','agS1','agS2','agS3'].forEach(function(id){var e=$(id),f=$('f_'+id);if(e&&f&&!f.classList.contains('hide')&&!e.checked)e.click();});}
+function tAgree(){['agT','ag2','agID','agU','agH','hok','idok','agR1','agR2','agS1','agS2','agS3','agS4'].forEach(function(id){var e=$(id),f=$('f_'+id);if(e&&f&&!f.classList.contains('hide')&&!e.checked)e.click();});}
 /* ② 화면에서 ①·②·④ 필수를 채움 (신분증·서명은 직접) */
 /* v5.22.6: 태블릿 매장 테스트는 손님 정보만 채우고 기기 정보는 PC에서 오길 기다려요 (③ 대기 화면도 시험 가능) */
 function tFill(){if(isRemote)tEnsureD();var a=$('ckAll');if(a&&!a.classList.contains('on'))a.click();
@@ -5306,7 +5322,7 @@ function syncUI(){
   $('hd').checked=!!C.hd;
   try{rsChipsSync();}catch(e){}
   try{var lkl=(LK_KIND.filter(function(x){return x[0]===LOCK.k;})[0]||[])[1];setChip($('lKind'),lkl||'');LP.set(LOCK.pat);}catch(e){}
-  ['ag2','agID','agU','agH','hok','idok','agT','agR1','agR2','agS1','agS2','agS3'].forEach(function(id){$(id).checked=!!C[id];var l=$(id).closest('.agr');if(l)l.classList.toggle('on',!!C[id]&&!l.classList.contains('staff'));});
+  ['ag2','agID','agU','agH','hok','idok','agT','agR1','agR2','agS1','agS2','agS3','agS4'].forEach(function(id){$(id).checked=!!C[id];var l=$(id).closest('.agr');if(l)l.classList.toggle('on',!!C[id]&&!l.classList.contains('staff'));});
   refreshDyn();}
 function applyPre(pre,onlyEmpty){
   if(!pre)return;

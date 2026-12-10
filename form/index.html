@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.25.2</title>
+<title>세모폰 전자서류 v5.25.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -3755,7 +3755,7 @@ var IdEd=(function(){
     [].forEach.call(bxEl.children,function(el,i){boxStyle(el,boxes[i]);});
     var u=$('idUndo');if(u)u.disabled=!hist.length;}
   function snap(){hist.push(JSON.stringify(boxes));if(hist.length>40)hist.shift();}
-  function preset(){var k=DEF[kind]?kind:KINDS[0],m=(!isRemote&&rot===0)?memGet()[k]:null;
+  function preset(){var k=DEF[kind]?kind:KINDS[0],m=(!isRemote&&rot===0)?memGet()[k]:null;if(m&&m.length!==DEF[k].length)m=null; /* v5.25.3: 예전에 ×로 지워 개수가 모자란 기억 위치는 버림(운전면허증은 항상 2개) */
     return ((m&&m.length)?m:DEF[k]).map(function(b){return {x:b.x,y:b.y,w:b.w,h:b.h};});}
   function layout(){if(!stage||!img)return;var bx=$('idm').querySelector('.box'),d=dims(),A=d.w/d.h;
     var BW=Math.max(220,Math.min(bx.clientWidth-32,760)),MH=Math.max(220,Math.round(window.innerHeight*(window.innerWidth<600?.48:(window.innerHeight<860?.4:.55))));

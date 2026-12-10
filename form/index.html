@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.25.10</title>
+<title>세모폰 전자서류 v5.25.11</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -678,8 +678,10 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .scbox{background:#111;border-radius:14px;width:min(560px,94vw);overflow:hidden;color:#fff}
 .sch{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.sch button{border:0;background:#fff;color:#111;border-radius:999px;padding:6px 14px;font-weight:700}
 .scv{position:relative;background:#000;aspect-ratio:4/3}.scv video{width:100%;height:100%;object-fit:cover;display:block}
-.scfr{position:absolute;left:12%;right:12%;top:18%;bottom:18%;border:3px solid var(--o);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
-.scmsg{padding:12px 14px;font-size:15px;line-height:1.5}
+.scfr{position:absolute;left:14%;right:14%;top:10%;bottom:10%;border:2px solid rgba(255,255,255,.55);border-radius:12px}
+.scband{position:absolute;left:3%;right:3%;top:31%;height:38%;border:2px solid var(--o);border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.22)}
+.scband::after{content:'';position:absolute;left:8px;right:8px;top:50%;border-top:1px solid rgba(255,90,60,.85)}
+.scmsg{padding:12px 14px;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.scmsg small{display:block;font-size:13px;opacity:.8;margin-top:2px}.scmsg .nw{white-space:nowrap}
 @media (max-width:520px){
   #staff .top{padding:8px 10px;gap:6px}#staff .top b{font-size:16px}#staff .top #sTopSub{display:none}
   #staff .tabstat{margin-left:0;font-size:12px!important}
@@ -2127,33 +2129,107 @@ function parseScan(texts){texts=[].concat(texts||[]).map(String);var all=texts.j
   var cap=/\b(64|128|256|512)\s?GB\b|\b1\s?TB\b/i.exec(kv.capacity||kv.storage||kv['용량']||all);if(cap)r.cap=cap[0].replace(/\s/g,'').toUpperCase();
   if(kv.color||kv['색상'])r.color=(kv.color||kv['색상']).trim();
   return r;}
-var Scan=(function(){var stream=null,timer=0,detect=null,cb=null,busy=false,cv=document.createElement('canvas');
+/* v5.25.11: 갤럭시 *#06# 화면 바코드(Code128, 가늘고 김)도 읽게 — 1920x1080·연속 초점, 가운데 띠 확대·대비 강화(세로 흐림으로 모아레 줄임)·90° 회전,
+   BarcodeDetector가 있어도 ZXing을 번갈아 같이 돌리고, 한 화면의 여러 바코드(IMEI1·IMEI2·S/N)를 잠깐 모아서 IMEI를 위→아래 순서로 먼저 넘겨요 */
+var Scan=(function(){var stream=null,timer=0,cb=null,busy=false,opt={},tick=0,ks=0,bd=null,zx=null,hits={},t0=0,firstAt=0,imeiAt=0,hinted=false,
+    cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
   var ZX_URL='vendor/zxing-library-0.21.3.min.js'; /* v5.16: 같은 출처에서 (npm 원본, sha384-BzBxP10Z…) */
   function loadZX(){if(window.ZXing)return Promise.resolve();return new Promise(function(res,rej){var s=document.createElement('script');s.src=ZX_URL;s.onload=function(){res();};s.onerror=function(){rej(new Error('zxing'));};document.head.appendChild(s);});}
-  function frame(src){var w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;if(!w||!h)return null;
-    var sc=Math.min(1,1280/Math.max(w,h));cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);return cv;}
-  function zxDetector(){return loadZX().then(function(){var hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.QR_CODE,ZXing.BarcodeFormat.CODE_128,ZXing.BarcodeFormat.CODE_39,ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.DATA_MATRIX,ZXing.BarcodeFormat.PDF_417]);
-      var rd=new ZXing.MultiFormatReader();rd.setHints(hints);
-      return function(src){var c=frame(src);if(!c)return Promise.resolve(null);
-        try{var res=rd.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c))));return Promise.resolve([res.getText()]);}catch(e){return Promise.resolve(null);}};});}
-  function getDetector(){if(detect)return Promise.resolve(detect);
-    var p=('BarcodeDetector' in window)?BarcodeDetector.getSupportedFormats().then(function(f){var want=['qr_code','code_128','code_39','ean_13','data_matrix','pdf417'].filter(function(x){return f.indexOf(x)>=0;});
-        if(want.indexOf('qr_code')<0||want.indexOf('code_128')<0)throw new Error('formats');var d=new BarcodeDetector({formats:want});
-        return function(src){return d.detect(src).then(function(r){return r&&r.length?r.map(function(x){return x.rawValue;}):null;},function(){return null;});};}).catch(zxDetector):zxDetector();
-    return p.then(function(fn){detect=fn;return fn;});}
-  function msg(t){$('scMsg').textContent=t;}
+  /* ZXing 0.21.3 Code128 시작 표시 찾기 버그 고침 — 원본은 첫 6칸에서 못 찾으면 배열이 4칸으로 줄어 그 뒤를 못 찾아요
+     (바코드 왼쪽에 폰 테두리·글자 같은 검은 부분이 조금만 있어도 실패 → 사진 속 갤럭시 IMEI가 안 읽히던 큰 원인) */
+  function zxFix(Z){var R=Z.Code128Reader,O=Z.OneDReader;if(!R||!O||R.__fix||typeof R.findStartPattern!=='function')return;R.__fix=1;
+    R.findStartPattern=function(row){var w=row.getSize(),off=row.getNextSet(0),cp=0,c=new Int32Array(6),ps=off,white=false,i,sc,v,bv,bm;
+      for(i=off;i<w;i++){if(row.get(i)!==white){c[cp]++;continue;}
+        if(cp===5){bv=R.MAX_AVG_VARIANCE;bm=-1;for(sc=R.CODE_START_A;sc<=R.CODE_START_C;sc++){v=O.patternMatchVariance(c,R.CODE_PATTERNS[sc],R.MAX_INDIVIDUAL_VARIANCE);if(v<bv){bv=v;bm=sc;}}
+          if(bm>=0&&row.isRange(Math.max(0,Math.floor(ps-(i-ps)/2)),ps,false))return Int32Array.from([ps,i,bm]);
+          ps+=c[0]+c[1];c.copyWithin(0,2,6);c[4]=0;c[5]=0;cp--;}else cp++;
+        c[cp]=1;white=!white;}
+      throw new Z.NotFoundException();};}
+  function zxInit(){if(zx)return Promise.resolve(zx);return loadZX().then(function(){var Z=ZXing,F=Z.BarcodeFormat;zxFix(Z);
+      function mk(fs){var h=new Map();h.set(Z.DecodeHintType.TRY_HARDER,true);h.set(Z.DecodeHintType.POSSIBLE_FORMATS,fs);var r=new Z.MultiFormatReader();r.setHints(h);return r;}
+      zx={all:mk([F.QR_CODE,F.CODE_128,F.CODE_39,F.EAN_13,F.DATA_MATRIX,F.PDF_417]),one:mk([F.CODE_128,F.CODE_39,F.EAN_13]),d2:[F.QR_CODE,F.DATA_MATRIX,F.PDF_417]};return zx;});}
+  function bdInit(){if(bd!==null)return Promise.resolve(bd);if(!('BarcodeDetector' in window)){bd=false;return Promise.resolve(false);}
+    return BarcodeDetector.getSupportedFormats().then(function(f){var want=['qr_code','code_128','code_39','ean_13','data_matrix','pdf417'].filter(function(x){return f.indexOf(x)>=0;});
+      bd=want.length?new BarcodeDetector({formats:want}):false;return bd;},function(){bd=false;return false;});}
+  /* 한 번에 하나씩 도는 검사 순서 — b: BarcodeDetector, z: ZXing / full: 전체, band: 가운데 띠(38%), strip: 위~아래 띠 5곳 돌아가며 / enh: 대비 강화, rot: 90° 회전 / g·h: 이진화 방식 */
+  var PZ=[{e:'z',r:'full',b:'h'},{e:'z',r:'band',b:'g'},{e:'z',r:'strip',b:'g'},{e:'z',r:'band',b:'h',enh:1},{e:'z',r:'full',b:'g',enh:1},{e:'z',r:'strip',b:'h',enh:1},{e:'z',r:'band',b:'g',enh:1},{e:'z',r:'full',b:'g',rot:1}],
+      PB=[{e:'b',r:'full'},{e:'z',r:'band',b:'g'},{e:'b',r:'band',enh:1},{e:'z',r:'strip',b:'g'},{e:'b',r:'full'},{e:'z',r:'full',b:'h'},{e:'b',r:'band'},{e:'z',r:'band',b:'h',enh:1},{e:'b',r:'full',rot:1},{e:'z',r:'strip',b:'h',enh:1},{e:'b',r:'strip'},{e:'z',r:'full',b:'g',rot:1}];
+  function dims(s){return [s.videoWidth||s.naturalWidth||s.width,s.videoHeight||s.naturalHeight||s.height];}
+  /* 화면에 보이는 부분(object-fit:cover) — 가운데 띠 안내선과 같은 곳을 잘라요 */
+  function view(s,w,h){var bw=s.clientWidth,bh=s.clientHeight,A=(s.tagName==='VIDEO'&&bw&&bh)?bw/bh:w/h,vw=w,vh=h;if(w/h>A)vw=h*A;else vh=w/A;return {x:(w-vw)/2,y:(h-vh)/2,w:vw,h:vh};}
+  function grab(s,ps,k){var d=dims(s),w=d[0],h=d[1];if(!w||!h)return null;var v=view(s,w,h),r,sc,top=0,fh=1,cw,ch;
+    if(ps.r==='full'){r=v;sc=Math.min(1,(ps.e==='b'||ps.rot?1920:1280)/Math.max(v.w,v.h));}
+    else{fh=ps.r==='band'?.38:.3;top=ps.r==='band'?.31:[.35,0,.175,.525,.7][k%5];r={x:v.x,y:v.y+v.h*top,w:v.w,h:v.h*fh};sc=Math.min(2,1800/r.w);}
+    cw=Math.max(1,Math.round(r.w*sc));ch=Math.max(1,Math.round(r.h*sc));
+    if(ps.rot){cv.width=ch;cv.height=cw;cx.save();cx.translate(ch,0);cx.rotate(Math.PI/2);cx.drawImage(s,r.x,r.y,r.w,r.h,0,0,cw,ch);cx.restore();var t=cw;cw=ch;ch=t;}
+    else{cv.width=cw;cv.height=ch;cx.drawImage(s,r.x,r.y,r.w,r.h,0,0,cw,ch);}
+    return {w:cw,h:ch,y0:ps.rot?0:top,yh:ps.rot?1:fh};}
+  /* 회색조 (+대비 늘이기, 세로 5줄 평균 — 화면 촬영 모아레·가로 줄무늬를 줄이고 세로 막대는 그대로) */
+  function lum(g0,enh,vb,put){var w=g0.w,h=g0.h,id=cx.getImageData(0,0,w,h),p=id.data,n=w*h,g=new Uint8ClampedArray(n),i,j;
+    for(i=0,j=0;i<n;i++,j+=4)g[i]=(p[j]*77+p[j+1]*150+p[j+2]*29)>>8;
+    if(enh){var hs=new Uint32Array(256),lo=0,hi=255,a=0,cut=n*.01;for(i=0;i<n;i++)hs[g[i]]++;while(lo<254&&(a+=hs[lo])<cut)lo++;a=0;while(hi>lo+1&&(a+=hs[hi])<cut)hi--;
+      if(hi-lo>8){var kk=255/(hi-lo);for(i=0;i<n;i++)g[i]=(g[i]-lo)*kk;}
+      if(vb&&h>6){var cs=new Uint32Array(w),o=new Uint8ClampedArray(n),cnt=0,y,x,ry;
+        for(y=0;y<h+2;y++){if(y<h){for(x=0,ry=y*w;x<w;x++)cs[x]+=g[ry+x];cnt++;}if(y>=5){for(x=0,ry=(y-5)*w;x<w;x++)cs[x]-=g[ry+x];cnt--;}
+          if(y>=2&&y-2<h){for(x=0,ry=(y-2)*w;x<w;x++)o[ry+x]=cs[x]/cnt;}}g=o;}}
+    if(put){for(i=0,j=0;i<n;i++,j+=4){p[j]=p[j+1]=p[j+2]=g[i];}cx.putImageData(id,0,0);}
+    return g;}
+  function zxRun(g,c,ps){var rd=ps.r==='full'?zx.all:zx.one,out=[],tries=(ps.r==='full'&&!ps.rot)?1:4,mk=c.yh>=1?.03:.12,seen={};
+    for(var t=0;t<tries;t++){var res=null;try{var src=new ZXing.RGBLuminanceSource(g,c.w,c.h);res=rd.decodeWithState(new ZXing.BinaryBitmap(ps.b==='g'?new ZXing.GlobalHistogramBinarizer(src):new ZXing.HybridBinarizer(src)));}catch(e){}
+      if(!res)break;var tx=res.getText(),pts=res.getResultPoints()||[],py=c.h/2;if(pts.length){py=0;pts.forEach(function(q){py+=q.getY();});py/=pts.length;}
+      if(!seen[tx]){seen[tx]=1;out.push({t:tx,d2:zx.d2.indexOf(res.getBarcodeFormat())>=0,y:c.y0+py/c.h*c.yh});}
+      /* 한 띠에 바코드가 여럿이면 찾은 줄을 하얗게 지우고 한 번 더 */
+      var r0=Math.max(0,Math.round(py-c.h*mk)),r1=Math.min(c.h,Math.round(py+c.h*mk));if(!g.fill)break;g.fill(255,r0*c.w,r1*c.w);}
+    return out;}
+  function run(s,ps){var k=ps.r==='strip'?ks++:0,c=grab(s,ps,k);if(!c)return Promise.resolve(null);
+    var vb=ps.r!=='full'||ps.rot;
+    if(ps.e==='b'){if(ps.enh)lum(c,1,vb,1);return bd.detect(cv).then(function(r){return (r||[]).map(function(x){var bb=x.boundingBox||{y:0,height:c.h};
+        return {t:x.rawValue,d2:/qr|matrix|pdf|aztec/.test(x.format||''),y:c.y0+(bb.y+bb.height/2)/c.h*c.yh};});},function(){return null;});}
+    return Promise.resolve(zxRun(lum(c,ps.enh,vb,0),c,ps));}
+  function isIm(t){return parseScan([t]).imeis.length>0;}
+  function add(list,now){(list||[]).forEach(function(x){if(!x||!x.t)return;var h=hits[x.t];if(h){h.n++;return;}hits[x.t]={t:x.t,y:x.y,d2:x.d2,n:1};
+    if(!firstAt)firstAt=now;if(!imeiAt&&isIm(x.t))imeiAt=now;});}
+  /* IMEI 먼저(화면 위→아래 = IMEI1, IMEI2), 그다음 나머지 */
+  function out(){var a=Object.keys(hits).map(function(k){return hits[k];});a.sort(function(p,q){return (isIm(q.t)-isIm(p.t))||(p.y-q.y);});return a.map(function(x){return x.t;});}
+  function ready(now){var a=Object.keys(hits);if(!a.length)return false;var im=a.filter(isIm).length,wantIm=/^mImei/.test(opt.target||'');
+    if(im>=2||a.some(function(k){return hits[k].d2;}))return true;
+    if(im)return now-imeiAt>=(opt.target==='mImei2'?1500:800);
+    return now-firstAt>=(wantIm?3000:800);}
+  function seg(a){return typeof a==='string'?esc(a):a.map(function(x){return '<span class="nw">'+esc(x)+'</span>';}).join(' ');} /* 배열이면 조각마다 줄바꿈 안 함 */
+  function msg(t,sub){$('scMsg').innerHTML=seg(t)+(sub?'<small>'+seg(sub)+'</small>':'');}
   function close(){clearTimeout(timer);timer=0;if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}$('scVid').srcObject=null;$('scM').classList.add('hide');cb=null;}
-  function loop(){if(!stream)return;if(busy){timer=setTimeout(loop,150);return;}busy=true;
-    detect($('scVid')).then(function(r){busy=false;if(r&&r.length&&cb){var f=cb;close();try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}f(r);return;}timer=setTimeout(loop,180);},function(){busy=false;timer=setTimeout(loop,300);});}
-  function open(title,onResult){cb=onResult;$('scTitle').textContent=title||'QR·바코드 스캔';$('scM').classList.remove('hide');msg('카메라를 켜는 중…');
+  function finish(){var f=cb,r=out();close();try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}if(f)f(r);}
+  function loop(){if(!stream)return;if(busy){timer=setTimeout(loop,150);return;}
+    var v=$('scVid');if(!v.videoWidth){timer=setTimeout(loop,200);return;}
+    var L=bd?PB:PZ,ps=L[tick++%L.length];if((ps.e==='z'&&!zx)||(ps.e==='b'&&!bd)){timer=setTimeout(loop,30);return;}
+    busy=true;var t1=performance.now();
+    run(v,ps).then(function(r){busy=false;if(!stream)return;var now=performance.now();add(r,now);
+      if(ready(now)){finish();return;}
+      var n=Object.keys(hits).length;
+      if(n)msg(Object.keys(hits).some(isIm)?'읽었어요 — 다른 바코드도 확인 중…':(/^mImei/.test(opt.target||'')?'IMEI 바코드를 가운데 띠에 맞춰 주세요':'읽는 중…'));
+      else if(!hinted&&now-t0>8000){hinted=true;msg(['잘 안 되면 조금 떼거나','가까이 대 보세요'],['폰을 가로로 돌려도 돼요 ·','화면 밝기 최대로']);}
+      timer=setTimeout(loop,Math.max(150,Math.min(250,now-t1)));},function(){busy=false;timer=setTimeout(loop,250);});}
+  function focus(st){try{var tr=st.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};
+    if(cp.focusMode&&cp.focusMode.indexOf('continuous')>=0)tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}}
+  function reset(o){opt=o||{};hits={};tick=0;ks=0;firstAt=0;imeiAt=0;hinted=false;t0=performance.now();}
+  function engines(){return bdInit().then(function(b){var zp=zxInit();if(b){zp.catch(function(){});return b;}return zp;});}
+  /* open(title,onResult(texts[]),{target:'mImei'|'mImei2'|''}) — 세 번째 값은 없어도 돼요 */
+  function open(title,onResult,o){cb=onResult;reset(o);$('scTitle').textContent=title||'QR·바코드 스캔';$('scM').classList.remove('hide');msg('카메라를 켜는 중…');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('이 기기에서는 카메라를 쓸 수 없어요. 직접 입력해 주세요.');return;}
-    Promise.all([navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false}),getDetector()])
-      .then(function(a){if(!cb){a[0].getTracks().forEach(function(t){t.stop();});return;}stream=a[0];var v=$('scVid');v.srcObject=stream;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
-        msg('QR이나 바코드를 네모 안에 비춰 주세요. 잘 안 읽히면 조금 멀리 떼어 보세요.');loop();},
+    Promise.all([navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}),engines()])
+      .then(function(a){if(!cb){a[0].getTracks().forEach(function(t){t.stop();});return;}stream=a[0];focus(stream);var v=$('scVid');v.srcObject=stream;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+        t0=performance.now();
+        if(/^mImei/.test(opt.target||''))msg(['바코드는 가로로 길게,','가운데 띠에 맞춰 주세요'],['상대 폰 화면 밝기 최대로 ·','너무 가까우면 초점이 안 맞아요']);
+        else msg(['QR은 네모 안에,','바코드는 가운데 띠에 가로로'],['화면 밝기 최대로 ·','너무 가까우면 초점이 안 맞아요']);
+        loop();},
       function(e){var n=e&&e.name;msg(n==='NotAllowedError'?'카메라 권한이 막혀 있어요. 주소창 옆 자물쇠에서 카메라를 허용하거나, 직접 입력해 주세요.':(e&&e.message==='zxing'?'스캔 기능을 불러오지 못했어요 (인터넷 확인). 직접 입력해 주세요.':'카메라를 켤 수 없어요. 직접 입력해 주세요.'));});}
   document.addEventListener('DOMContentLoaded',function(){var x=$('scX');if(x)x.onclick=close;var m=$('scM');if(m)m.addEventListener('click',function(e){if(e.target===m)close();});});
-  return {open:open,close:close,decodeImage:function(img){return getDetector().then(function(fn){return fn(img);});}};})();
+  /* 사진 한 장 검사(테스트용) — 모든 순서를 한 번씩, 띠 5곳 모두 */
+  function decodeImage(img,o){reset(o);return engines().then(function(){var L=(bd?PB:PZ).concat([{e:'z',r:'strip',b:'g'},{e:'z',r:'strip',b:'g'},{e:'z',r:'strip',b:'g'},{e:'z',r:'strip',b:'g'},{e:'z',r:'strip',b:'h',enh:1},{e:'z',r:'strip',b:'h',enh:1},{e:'z',r:'strip',b:'h',enh:1},{e:'z',r:'strip',b:'h',enh:1}]),i=0;
+    function next(){if(i>=L.length){var r=out();return r.length?r:null;}var ps=L[i++];if((ps.e==='z'&&!zx)||(ps.e==='b'&&!bd))return next();
+      return run(img,ps).then(function(r){add(r,performance.now());return next();});}
+    return next();});}
+  return {open:open,close:close,decodeImage:decodeImage};})();
 var P=[];
 var HMAP={'순번':'no','p/gno':'pg','pgno':'pg','재고번호':'pg','모델명':'model','펫네임':'pet','일련번호':'serial','imei':'imei','imei1':'imei','imei2':'imei2','색상':'color','매입원가':'cost','차감금액':'damt','차감항목':'deduct','실매입가':'price','특이사항':'note','폰종류':'kind','보증기간':'warr'};
 var DEFAULT_ORDER=['no','pg','model','pet','serial','imei','imei2','color','cost','damt','deduct','price','note','kind','warr'];
@@ -2481,7 +2557,7 @@ function staffInit(){
     $('mmsg').textContent=got.length?'스캔으로 채웠어요: '+got.join(', ')+' — 나머지 칸을 채워 주세요':'알아볼 수 있는 값이 없어요. 아래 "읽은 내용"을 복사해서 보내 주시면 맞춰 드릴게요.';
     var nx=['mModel','mImei','mCap','mColor','mPrice'].filter(function(id){return !$(id).value;})[0];
     if(nx)setTimeout(function(){$(nx).focus();},50);}
-  function startScan(target){Scan.open(target==='mImei2'?'IMEI2 바코드 스캔':(target==='mImei'?'IMEI 바코드 스캔':'QR·바코드 스캔'),function(texts){applyScan(texts,target);});}
+  function startScan(target){Scan.open(target==='mImei2'?'IMEI2 바코드 스캔':(target==='mImei'?'IMEI 바코드 스캔':'QR·바코드 스캔'),function(texts){applyScan(texts,target);},{target:target});}
   $('bScanQR').onclick=function(){startScan('');};
   [].forEach.call(document.querySelectorAll('#manF .scb'),function(b){b.onclick=function(){startScan(b.getAttribute('data-scan'));};});
   $('scCopy').onclick=function(){copyText($('scRawT').textContent).then(function(ok){toast(ok?'읽은 내용을 복사했어요':'복사에 실패했어요');});};
@@ -4287,6 +4363,6 @@ window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(lo
 if(/[?&]debug=1\b/.test(location.search))window.__eform={RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,remoteInfo:remoteInfo,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,Crop:Crop,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
 })();
 </script>
-<div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div></div><div class="scmsg" id="scMsg">QR이나 바코드를 네모 안에 비춰 주세요</div></div></div>
+<div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div><div class="scband"></div></div><div class="scmsg" id="scMsg"><span class="nw">QR은 네모 안에,</span> <span class="nw">바코드는 가운데 띠에 가로로</span></div></div></div>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.31.0</title>
+<title>세모폰 전자서류 v5.31.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1236,6 +1236,13 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 .pg .ht td{font-size:12px;line-height:1.5}
 .pg .ht td.tl{font-size:12.5px}.pg .ht td.hl{font-size:10.5px;color:#444}
 .pg .agline b{font-size:14px}
+/* v5.31.1 유심 이동 안내 (판매 서류 2쪽) — 구매 내역서와 같은 칸, 글자만 폰에서 읽기 좋게 크게 */
+.usg .sec .lb{font-size:15px}
+.usg .slg{padding:8px 14px 9px}
+.usg .slg .sgi{padding:6px 0 7px 21px;font-size:15.5px;line-height:1.55}
+.usg .slg .sgi+.sgi{border-top:1px dashed #f3c9ad}
+.usg .slg .sgi:before{top:13px;border-left-width:6px;border-right-width:6px;border-bottom-width:10px}
+.usg .slg .sgh{font-size:18px;margin-bottom:2px}
 /* 손님 화면: 예) 예시 줄 · 동의 문구 */
 #cust .ckc .tx .ex,#cust .ckgrp .ex{display:inline-block;font-weight:600}
 #cust .agb .agl li{text-wrap-style:pretty}
@@ -3778,7 +3785,8 @@ function rImgBlob(t,s){if(rImgCache[t])return Promise.resolve(rImgCache[t]);if(r
 /* v5.14: 폰 처리함 — 카톡 공유가 누르는 즉시 열리도록 보이는 카드의 계약서를 미리 받아 둠(최대 6건, 한 건씩) */
 var rPreQ=false;
 function rPrefetch(list){if(rPreQ||!CAN_SHARE_FILES)return;var L=(list||[]).filter(function(o){return o.r.st==='done'&&o.r.img!==0&&!o.err&&!rImgCache[o.t];}).slice(0,6);if(!L.length)return;rPreQ=true;
-  (function nx(){var o=L.shift();if(!o){rPreQ=false;return;}var s=(remoteInfo[o.t]||{}).s||{};rImgBlob(o.t,s).then(nx,nx);})();}
+  (function nx(){var o=L.shift();if(!o){rPreQ=false;return;}var s=(remoteInfo[o.t]||{}).s||{};if(isSale(s.kind||o.r.k))usimBlob(s.staff).catch(function(){}); /* v5.31.1 */
+    rImgBlob(o.t,s).then(nx,nx);})();}
 function rGreetFor(t,s){return greetFor(s.name,s.kind||(remoteRec[t]||{}).k,s.total||0);}
 function rPaidText(s){return greetFor(s.name,s.kind,s.total||0);}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
@@ -3911,10 +3919,13 @@ function openKakaoApp(){/* v5.16.1: 안드로이드 크롬·홈화면 앱은 kak
   try{window.location.href=url;}catch(e){clearTimeout(t);toast('카톡을 열지 못했어요. 직접 열어 주세요',4000);}}
 function kSkipKey(){var d=new Date();return 'semophone_kk_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
 function rKakaoGo(t,s,b){var bl=rImgCache[t];if(!bl){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(){});return;}
-  var txt=rGreetFor(t,s);copyText(txt);
+  /* v5.31.1 판매 서류는 유심 이동 안내를 두 번째 이미지로 (아직 그리는 중이면 잠깐 기다림, 못 그렸으면 계약서만) */
+  var sl=isSale(s.kind||(remoteRec[t]||{}).k),uf=sl?usimFile(s.staff):null;
+  if(sl&&!uf&&!usimErr[usimKey(s.staff)]){toast('유심 이동 안내 준비 중… 잠시 후 다시 눌러 주세요',3500);usimBlob(s.staff).catch(function(){});return;}
+  var txt=rGreetFor(t,s);if(uf)txt=usimGreet(txt);copyText(txt);
   var nm=(s.file||('매매계약서_'+(s.name||'손님')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
   var file=new File([bl],nm,{type:bl.type||'image/png'});
-  try{navigator.share({files:[file]}).then(function(){rMark(t,'kakao',b);toast('카톡 대화방에서 입력칸을 길게 눌러 [붙여넣기] → 인사말 전송\n(방금 저장한 손님이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
+  try{navigator.share({files:uf?[file,uf]:[file]}).then(function(){rMark(t,'kakao',b);toast('카톡 대화방에서 입력칸을 길게 눌러 [붙여넣기] → 인사말 전송\n(방금 저장한 손님이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
     function(e){if(e&&e.name==='AbortError')return;toast('공유창을 못 열었어요. 한 번 더 눌러 주세요 ('+(e&&e.name||e)+')',5000);});}
   catch(e){toast('공유창을 못 열었어요: '+(e&&e.message||e),5000);}}
 /* v5.17: 손님 계좌(은행·예금주·계좌번호) + UPM 서식 */
@@ -3925,7 +3936,7 @@ function rUpmText(t,s){var fc=(remoteRec[t]||{}).f==='face',d=s.det||{},b=d.birt
   /* v5.26 판매: 생년월일 없이 '이름/ 번호' 다음 줄 '매장방문/ 결제 방법' */
   if(isSale(s.kind||(remoteRec[t]||{}).k))return [cleanName(s.name||''),s.phone||''].join('/ ')+'\n'+(s.sale&&s.sale.tel?'전화주문':'매장방문')+'/ '+(payTxt(s.sale&&s.sale.pay).replace(/ · /g,'·')||''); /* v5.29 전화 주문 */
   return [cleanName(s.name||''),b,s.phone||''].join('/ ')+'\n'+(fc||(remoteInfo[t]&&rVis({i:remoteInfo[t]}))||s.vis?'매장방문':'택배')+'/ 계좌이체';}
-function rKakao(t,s,b){
+function rKakao(t,s,b){if(isSale(s.kind||(remoteRec[t]||{}).k))usimBlob(s.staff).catch(function(){}); /* v5.31.1 카톡 다녀오는 동안 유심 안내 준비 */
   if(!rImgCache[t]){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(e){toast('계약서를 못 불러왔어요: '+(e&&e.message||e),5000);});return;}
   /* v5.18.1: 누르자마자 카톡부터 열기(친구 목록 새로고침용) → 돌아오면 [보내기] */
   kkAsk(function(){rKakaoGo(t,s,b);});}
@@ -3949,11 +3960,12 @@ function rKakaoLink(t,b){var m=rLinkMsg(t);if(!m){toast('링크를 못 불러왔
       function(e){if(e&&e.name==='AbortError')return;toast('공유창을 못 열었어요. 한 번 더 눌러 주세요 ('+(e&&e.name||e)+')',5000,rCu(t));});}
     catch(e){toast('공유창을 못 열었어요: '+(e&&e.message||e),5000,rCu(t));}});}
 function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
-  var ready=!!rImgCache[t];b.disabled=true;
-  return rImgBlob(t,s).then(function(bl){b.disabled=false;
+  var sl=isSale(s.kind||(remoteRec[t]||{}).k),uk=usimKey(s.staff); /* v5.31.1 판매 서류 = 유심 이동 안내 같이 */
+  var ready=!!rImgCache[t]&&(!sl||!!usimBl[uk]);b.disabled=true;
+  return Promise.all([rImgBlob(t,s),sl?usimBlob(uk).catch(function(){return null;}):null]).then(function(rr){var bl=rr[0],uf=rr[1]?usimFile(uk):null;b.disabled=false;
     var nm=(s.file||('매매계약서_'+(s.name||'손님')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
-    var file=new File([bl],nm,{type:bl.type||'image/png'}),txt=rGreetFor(t,s),data={files:[file],title:'세모폰 서류',text:txt};
-    if(navigator.canShare&&!navigator.canShare(data))data={files:[file],title:'세모폰 서류'};
+    var file=new File([bl],nm,{type:bl.type||'image/png'}),fs=uf?[file,uf]:[file],txt=uf?usimGreet(rGreetFor(t,s)):rGreetFor(t,s),data={files:fs,title:'세모폰 서류',text:txt};
+    if(navigator.canShare&&!navigator.canShare(data))data={files:fs,title:'세모폰 서류'};
     return copyText(kind==='kakao'?txt:phone).then(function(ok){
       return navigator.share(data).then(function(){rMark(t,kind,b);
         toast(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요. 인사말이 빠졌으면 채팅창에 붙여넣기 하세요 (복사돼 있어요)':'메시지 앱에서 받는 사람에 번호를 붙여넣어 주세요 (번호 '+(s.phone||'')+' 복사됨)',6000);},
@@ -5064,6 +5076,34 @@ var IdEd=(function(){
     test:{state:function(){return {kind:kind,boxes:boxes,rot:rot,Z:Z,hasImg:!!img,SW:SW,SH:SH,out:!!outBlob};},
       out:function(){return outBlob;}}};
 })();
+/* v5.31.1 유심 이동 안내 — 판매 서류(sale_used·sale_new)를 폰 처리함에서 카톡·MMS로 보낼 때 두 번째 이미지로 같이 보내요.
+   문구 = 디자인 캔버스 '유심 이동 안내' 보드, 모양 = 구매 내역서와 같은 .pg(머리·주황 칸·명판·바닥줄). 앱 안에서 담당자별로 한 번 그려 메모리에 둠 */
+var USIM_G=[
+  {s:'옮기는<br>순서',it:[{h:'«유심은» «*기기의 전원이 완전히 꺼진 상태에서*» «옮겨 주세요»',d:['«① 두 폰 모두» «*전원이 완전히 꺼진 뒤*» «유심을 옮겨 주세요.» «꺼지는 도중에 빼면 안 됩니다.»','«② 새 폰을» «*껐다 켰다 2~3회*» «반복해 주세요.»','«순서가 바뀌면» «통신사에서 부정사용 단말로 판정해» «유심이 잠길 수 있습니다.»','«유심이 잠긴 경우» «*통신사 고객센터* 또는 *대리점*에서» «해제할 수 있습니다.»']}]},
+  {s:'안 될 때<br>확인',it:[
+    {h:'«*유심보호서비스*를» «해제해 주세요»',d:['«가입되어 있으면» «다른 폰에서 유심이 작동하지 않습니다.» «*SKT 고객은 대부분 가입*되어 있어요.»','«통신사 앱이나 고객센터에서» «*무료*로 해제할 수 있어요.» «새 폰에서 작동하면» «다시 가입하세요.»']},
+    {h:'«*듀얼심 단말 이용 등록*» «문자가 오면»',d:['«문자 속 링크에서» «*본인인증 후 동의*해 주세요.» «*동의하지 않으면 발신이 정지*됩니다.»','«오래된 회선을 듀얼심 폰에 옮길 때 오는» «정상 절차입니다.»']},
+    {h:'«*회선 정지*·충전 기간을» «확인해 주세요»',d:['«요금 미납·일시정지·분실신고 상태인 회선은» «폰을 바꿔도 사용할 수 없습니다.»','«선불폰은» «*충전 기간이 지났는지*» «확인해 주세요.»']},
+    {h:'«유심 비밀번호(PIN)를» «*물어보면*»',d:['«예전 폰에서 SIM 비밀번호를 걸어둔 경우입니다.» «설정한 번호를 입력해 주세요.»','«*3회 틀리면 잠기니*» «모르시면» «통신사 고객센터에 문의해 주세요.»']},
+    {h:'«통화는 되는데» «*데이터만 안 되면*»',d:['«*APN 설정*이 필요할 수 있습니다.» «통신사 홈페이지나 고객센터에서» «안내받으세요.»']}]},
+  {s:'eSIM',it:[{h:'«*eSIM*은» «옮길 수 없어요»',d:['«실물 유심이 아닌 eSIM은» «새 폰에서» «*통신사 앱이나 고객센터에서 재발급*받아야 합니다.»']}]}];
+function usimHTML(m){
+  var H='<div class="pg slp usg">'+headHTML('유심 이동 안내','x','유심이 안 될 때 확인해 주세요').replace(/<div class="ts">[^<]*<\/div>/,'<div class="ts"></div>');
+  USIM_G.forEach(function(g){H+='<div class="sec"><div class="lb">'+g.s+'</div><div class="bd slg">'+g.it.map(function(x){
+    return '<div class="sgi"><span class="sgh">'+sgTx(x.h)+'</span>'+x.d.map(function(y){return '<span class="sgd">'+sgTx(y)+'</span>';}).join('')+'</div>';}).join('')+'</div></div>';});
+  H+=buyerKV(m,'판매자<br>정보');
+  H+='<div class="ft"><span>폰바이폰(세모폰) &nbsp;|&nbsp; 인천 부평구 체육관로 18, 대경프라자 403호 &nbsp;|&nbsp; T. 010-4837-5447 &nbsp;|&nbsp; 사업자 499-51-00124</span><span><b>판매 담당 '+esc(m||'______')+'</b></span></div></div>';
+  return nwDot(H.replace(/403-1호/g,'403호'));}
+var usimBl={},usimP={},usimErr={},usimQ=Promise.resolve();
+function usimKey(m){return String(m||'').trim();}
+function usimBlob(m){var k=usimKey(m);if(usimBl[k])return Promise.resolve(usimBl[k]);if(usimP[k])return usimP[k];
+  usimP[k]=usimQ=usimQ.catch(function(){}).then(function(){var cap=document.createElement('div');cap.className='capture';cap.id='capUsim';cap.innerHTML=usimHTML(k);document.body.appendChild(cap);
+    return (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return waitImgs(cap);}).then(function(){var hh=cap.scrollHeight;return html2canvas(cap,{scale:2.5,backgroundColor:'#ffffff',logging:false,width:794,height:hh,windowWidth:1000,windowHeight:Math.max(hh,1200),scrollX:0,scrollY:0,x:0,y:0,onclone:function(doc){var c=doc.getElementById('capUsim');c.style.left='0';c.style.top='0';c.style.zIndex='999';doc.documentElement.scrollTop=0;}});})
+    .then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');}).then(function(bl){cv.width=cv.height=1;return bl;});})
+    .then(function(bl){cap.remove();delete usimP[k];if(!bl)throw new Error('유심 이동 안내 이미지를 못 만들었어요');delete usimErr[k];usimBl[k]=bl;return bl;},function(e){cap.remove();delete usimP[k];usimErr[k]=1;throw e;});});
+  return usimP[k];}
+function usimFile(m){var b=usimBl[usimKey(m)];return b?new File([b],'유심이동안내.png',{type:'image/png'}):null;}
+function usimGreet(t){t=String(t||'');return /유심 이동 안내/.test(t)?t:t.replace(/(보내드립니다\.?)\n/,'$1\n유심 이동 안내도 함께 보내드립니다.\n');}
 function stampNow(){var n=new Date();return {txt:hm(n),file:n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes())};}
 function waitImgs(el){return Promise.all([].map.call(el.querySelectorAll('img'),function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r;});}));}
 function finish(){

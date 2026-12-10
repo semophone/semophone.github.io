@@ -2255,7 +2255,7 @@ function staffInit(){
   $('bParse').onclick=parsePaste;
   $('bAdd').onclick=function(){P.push(['','','','','','','','','']);renderStaff();};
   var TDEV={499000:['TEST1','갤럭시 S25 256GB','','351730123456789','','네이비','499000','',''],500000:['TEST1','갤럭시 S26 울트라 512GB','','354948112345675','','티타늄블랙','500000','','']};
-  [].forEach.call(document.querySelectorAll('[data-tdev]'),function(b){b.onclick=function(){var a=b.getAttribute('data-tdev'),go=function(){P=[TDEV[a].slice()];renderStaff();$('pmsg').textContent='';toast('🧪 예시 기기 '+(a==='499000'?'49만원 (중고폰은 신분증 없음)':'50만원 (신분증 필요)')+'으로 채웠어요',3500);};
+  [].forEach.call(document.querySelectorAll('[data-tdev]'),function(b){b.onclick=function(){var a=b.getAttribute('data-tdev'),go=function(){P=[TDEV[a].slice()];renderStaff();$('pmsg').textContent='';toast('🧪 예시 기기 '+(a==='499000'?'49만9천원 (중고폰은 신분증 없음)':'50만원 (신분증 필요)')+'으로 채웠어요',3500);};
     if(P.some(function(p){return p.some(function(x){return String(x||'').trim();});}))confirmBox('지금 줄을 지우고 예시 기기로 바꿀까요?',go);else go();};});
   $('bClr').onclick=function(){confirmBox('제품 목록을 모두 비울까요?',function(){P=[];renderStaff();$('pmsg').textContent='';});};
   $('ptbl').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;var f=+t.dataset.f;if(f===3||f===4){var dv=digits(t.value).slice(0,15);if(t.value!==dv)t.value=dv;} /* v5.24.8: IMEI 숫자 15자리까지만 */
@@ -3296,7 +3296,7 @@ function custInit(){
     if(tf)n.parentNode.insertBefore(tf,n.nextSibling);});
   var tgLast=0;document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote&&!(D&&D.t))return;
     var now=Date.now();if(now-tgLast>1200){tgLast=now;return;}tgLast=0; /* v5.16: 두 번 연속 눌러야 */
-    if(secOf(step)==='preview'){if((!D||D._ex)&&!isRemote&&TEST.cust()){var a=(D&&D._ex===499000)?500000:499000;D=null;tEnsureD(a);toast(a===499000?'🧪 예시 기기 49만9천원 (신분증 없음 경우) — 다시 두 번 누르면 50만원':'🧪 예시 기기 50만원 (신분증 필요 경우) — 다시 두 번 누르면 49만원',4000);}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 · v5.24.11: 49만↔50만원 번갈아 */
+    if(secOf(step)==='preview'){if((!D||D._ex)&&!isRemote&&TEST.cust()){var a=(D&&D._ex===499000)?500000:499000;D=null;tEnsureD(a);toast(a===499000?'🧪 예시 기기 49만9천원 (신분증 없음 경우) — 다시 두 번 누르면 50만원':'🧪 예시 기기 50만원 (신분증 필요 경우) — 다시 두 번 누르면 49만9천원',4000);}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 · v5.24.11: 49만↔50만원 번갈아 */
     if(!TEST.cust()&&C&&(String(C.name||'').trim()||String(C.phone||'').trim())){toast('손님이 이미 입력 중이라 테스트로 바꾸지 않았어요',3000);return;}window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
   $('cForm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tfill],[data-tauto],[data-tsig]');if(!b)return;e.preventDefault();

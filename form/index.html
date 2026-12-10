@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.26.4</title>
+<title>세모폰 전자서류 v5.27.0</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -293,25 +293,39 @@ input,select,textarea{font:inherit;color:inherit}
 .idacts{display:flex;gap:10px;margin-top:12px}
 .idacts .btn{flex:1;min-height:66px;font-size:20px}
 /* ===== v3.0: 서류 종류 3가지 ===== */
-.ktabs{display:flex;gap:8px;max-width:1240px;margin:12px auto 0;padding:0 16px}
-.ktabs button{flex:1;border:2px solid var(--o);background:#fff;color:var(--o);border-radius:12px;min-height:56px;font-size:19px;font-weight:800}
-.ktabs button.on{background:var(--o);color:#fff;box-shadow:0 3px 0 #c2501a}
-/* v5.22.3: 폰은 서류 종류 탭 3칸×2줄 (스크롤 없음) */
-#staff.pmode .ktabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:0 10px}
-#staff.pmode .ktabs button{min-height:46px;font-size:16px;padding:0 4px;white-space:nowrap}
+/* v5.27: 서류 종류 = 큰 탭 3개 [매입][개통][판매] + 아래 작은 칩 (기본이 아닌 칩을 고르면 주황색으로 눈에 띄게) */
+.ktabs{display:block;max-width:1240px;margin:12px auto 0;padding:0 16px}
+.ktabs .kg{display:flex;gap:8px}
+.ktabs .kg button{flex:1;border:2px solid var(--o);background:#fff;color:var(--o);border-radius:12px;min-height:58px;font-size:22px;font-weight:800;white-space:nowrap}
+.ktabs .kg button.on{background:var(--o);color:#fff;box-shadow:0 3px 0 #c2501a}
+.ktabs .ksub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;background:#fff;border:1px solid #efe1d6;border-radius:12px}
+.ktabs .ksub.hide{display:none}
+.ktabs .ksub button{flex:0 0 auto;min-height:44px;border:2px solid #ddd0c6;background:#fff;color:#555;border-radius:999px;padding:0 18px;font-size:17px;font-weight:700;white-space:nowrap;line-height:1.15;cursor:pointer}
+.ktabs .ksub button small{font-size:14px;font-weight:600;margin-left:4px;opacity:.85}.ktabs .ksub button small i{font-style:normal}
+.ktabs .ksub button.on{background:#4a4a4a;border-color:#4a4a4a;color:#fff}
+.ktabs .ksub button.on.kx{background:#ff7a00;border-color:#ff7a00;color:#fff;box-shadow:0 0 0 3px #ffd9b3}
+.ktabs .ksub .kshint{font-size:13px;color:#999;margin-left:auto;white-space:nowrap}
+/* 폰(직원 화면): 큰 탭 3칸, 칩은 2칸씩 */
+#staff.pmode .ktabs{padding:0 10px}
+#staff.pmode .ktabs .kg{gap:6px}
+#staff.pmode .ktabs .kg button{min-height:50px;font-size:19px;padding:0 4px}
+#staff.pmode .ktabs .ksub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+#staff.pmode .ktabs .ksub.hide{display:none}
+#staff.pmode .ktabs .ksub button{min-height:46px;padding:2px 4px;font-size:16px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#staff.pmode .ktabs .ksub button small{display:block;margin:1px 0 0;font-size:12px}
+#staff.pmode .ktabs .ksub button small i{display:none}
+#staff.pmode .ktabs .ksub .kshint{display:none}
 .authbar{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;font-weight:700}.authbar button{border:0;background:#fff;color:var(--o);border-radius:999px;padding:3px 10px;margin-left:4px;font-weight:700;cursor:pointer}
 .authwarn{background:#fff1e6;border:1px solid var(--o);color:#a33f00;border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px;font-weight:700}
 .tabstat{margin-left:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:14px!important;font-weight:700}
 .tabstat.warn{background:#fff3cd;color:#7a4b00}
+.tabstat .nw{white-space:nowrap}
 #staff[data-k="mvno"] .kdev,#staff[data-k="prepaid"] .kdev{display:none}
 #staff:not([data-k="sealed"]) .ksealed{display:none}
 #staff:not([data-k="mvno"]):not([data-k="prepaid"]) .kmvno{display:none}
 /* v5.26 판매(구매 내역서) — 판매 탭은 매입·개통 탭과 살짝 떨어뜨림, 판매일 때 매입 전용 칸 숨김 */
 #staff:not([data-k^="sale"]) .ksale,#staff:not([data-k^="sale"]) .ksl2{display:none}
 #staff[data-k^="sale"] .card.pre,#staff[data-k^="sale"] .kbuy,#staff[data-k^="sale"] .tdevb{display:none!important}
-.ktabs button.ksl[data-k="sale_used"]{margin-left:10px}
-@media (max-width:1100px){.ktabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px}.ktabs button{grid-column:span 2;white-space:nowrap;font-size:17px;padding:0 4px}.ktabs button.ksl{grid-column:span 3}.ktabs button.ksl[data-k="sale_used"]{margin-left:0}}
-#staff.pmode .ktabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}#staff.pmode .ktabs button{grid-column:span 2}#staff.pmode .ktabs button.ksl{grid-column:span 3;margin-left:0}
 .ksale .pwline span{word-break:keep-all}.slpayw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-size:15px;color:#444}.slpayw small{color:#888;font-size:13px}.slpayw .chips{flex:0 0 auto}
 #ptbl td.sdisc{text-align:right;padding-right:8px;color:#a4161a;font-weight:700;white-space:nowrap}
 .mvprev{margin-top:10px;background:#fffaf6;border:1px dashed var(--o);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.7}
@@ -744,7 +758,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 @media (max-width:520px){
   #staff .top{padding:8px 10px;gap:6px}#staff .top b{font-size:16px}#staff .top #sTopSub{display:none}
   #staff .tabstat{margin-left:0;font-size:12px!important}
-  .ktabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px;gap:6px}.ktabs button{min-height:46px;font-size:16px;padding:0 4px;white-space:nowrap}
+  .ktabs{padding:0 10px}.ktabs .kg button{min-height:50px;font-size:19px}.ktabs .ksub button{padding:0 12px;font-size:16px}
   #staff .wrap{padding:10px}.card{padding:12px}
   .card h2{font-size:17px}
   .mgrid{grid-template-columns:1fr 1fr}.mgrid .w2{grid-column:span 2}
@@ -782,6 +796,24 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .wfoot{justify-content:center;margin-top:56px!important;font-size:12px!important;color:#aaa;opacity:.85}
 .wfoot .btn{min-height:28px!important;padding:2px 10px!important;font-size:12px!important}
 @media (max-width:420px){.bname span{font-size:16px}.bname b{font-size:32px}#cWait.wait{padding:36px 16px 20px}.wq{font-size:19px}}
+/* v5.27 첫 화면: 오늘 온 이유 / 대기 */
+#cWait .wst{max-width:560px;margin:0 auto}
+#cWait .wst.hide{display:none}
+#cWait .kpick.k3{grid-template-columns:1fr;max-width:560px}
+#cWait .kpick.k3 .btn{min-height:96px;font-size:28px}
+#cWait .wback{margin-top:18px;min-height:52px;font-size:17px;padding:6px 20px}
+#cWait .whold{padding:26px 12px 8px}
+#cWait .whold b{display:block;font-size:26px;color:#222;line-height:1.4}
+#cWait .whold p{font-size:18px;color:#666;line-height:1.6;margin:12px 0 0}
+#cWait .wdots{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+#cWait .wdots i{width:14px;height:14px;border-radius:50%;background:var(--o);opacity:.25;animation:wdot 1.2s infinite}
+#cWait .wdots i:nth-child(2){animation-delay:.2s}#cWait .wdots i:nth-child(3){animation-delay:.4s}
+@keyframes wdot{0%,60%,100%{opacity:.25;transform:scale(.85)}30%{opacity:1;transform:scale(1.1)}}
+@media (min-width:900px){#cWait .wst#wWhy{max-width:980px}#cWait .kpick.k3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}#cWait .kpick.k3 .btn{min-height:120px;font-size:26px}}
+@media (max-width:420px){#cWait .kpick.k3 .btn{font-size:23px!important;min-height:84px!important}#cWait .whold b{font-size:22px}#cWait .whold p{font-size:16px}}
+/* 팔러 왔어요 — 판매자 정보(직원이 서류 보내기 전): 통신사 칸은 서류 종류가 정해진 뒤에 */
+body.presell #f_car{display:none!important}
+#infoPre{background:#fff7ef;border:1px solid #ffd2ae;border-radius:12px;padding:10px 14px;font-size:17px;color:#7a3a00;font-weight:700;margin:0 0 12px;line-height:1.5}
 /* 전화 아이콘·번호는 절대 줄바꿈 안 되게 */
 a.tel,a.ttel,.rd3 a,.helpme a,a[href^="tel:"]{white-space:nowrap}
 /* 첫 화면 버튼이 넘치지 않게 */
@@ -1072,7 +1104,10 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div class="gcwarnp hide" id="gcWarnP" style="margin:8px 12px 0"></div>
   <div class="gcext hide" id="gcExt" style="margin:8px 12px 0"></div>
   <div class="aswarnp hide" id="asWarnP" style="margin:8px 12px"></div>
-  <div class="ktabs" id="kTabs"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제</button><button type="button" data-k="mvno">알뜰폰</button><button type="button" data-k="prepaid">선불폰</button><button type="button" data-k="sale_used" class="ksl">중고폰 판매</button><button type="button" data-k="sale_new" class="ksl">새 폰 판매</button></div>
+  <div class="ktabs" id="kTabs"><div class="kg"><button type="button" data-g="buy" class="on">매입</button><button type="button" data-g="open">개통</button><button type="button" data-g="sale">판매</button></div>
+    <div class="ksub" data-g="buy"><button type="button" data-k="used" class="on">중고폰</button><button type="button" data-k="sealed">미해지폰</button><button type="button" data-k="preact">가개통</button><button type="button" data-k="unopened">자급제 미개봉</button></div>
+    <div class="ksub hide" data-g="open"><button type="button" data-k="mvno">알뜰폰</button><button type="button" data-k="prepaid">선불폰</button></div>
+    <div class="ksub hide" data-g="sale"><button type="button" data-k="sale_used">중고폰</button><button type="button" data-k="sale_new">새 폰<small><i>(</i>미개봉·가개통·리퍼<i>)</i></small></button></div></div>
   <div class="wrap">
     <div class="card kdev kdev1">
       <div class="c1h"><h2>1. 기기 정보<span class="noph"> — UPM에서 복사해 붙여넣기</span></h2><button class="btn blue" id="bMan" type="button">＋ 기기 추가</button></div>
@@ -1278,6 +1313,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- ② 정보 입력 -->
     <section class="stp hide" data-sec="info"><div class="f">
       <h2 class="sh"><span class="no"></span> 판매자 정보 입력</h2>
+      <div class="hide" id="infoPre"><span class="nw">앞에서 적어 주신 내용은</span> <span class="nw">그대로 있어요.</span><br><span class="nw">빈 칸만 채워 주세요.</span></div>
       <div class="fld" id="f_name"><div class="q"><span class="req">*</span> 성함</div>
         <input class="big" id="cName" autocomplete="off" maxlength="20" placeholder="홍길동"><div class="err"></div></div>
       <div class="fld" id="f_birth"><div class="q"><span class="req">*</span> 법정 생년월일 <small>6자리(900101) 또는 8자리(19900101)</small></div>
@@ -1448,14 +1484,20 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <button class="btn sub" id="bBack" style="width:100%;margin-top:10px">고칠 게 있어요 (서명 화면으로)</button>
   </div>
   <div id="cWait" class="wait hide"><div class="brand2"><div class="b2since"><b>Since 2011</b></div><div class="b2market">스마트폰 거래소</div><div class="b2stack"><div class="b2name">세모폰</div><div class="b2eng"><span>S</span><span>E</span><span>M</span><span>O</span><span>P</span><span>H</span><span>O</span><span>N</span><span>E</span></div></div></div>
-    <div class="wq">어떤 서류를 작성하시나요?</div>
-    <div class="kpick">
-      <button class="btn" type="button" data-pick="used">중고폰<small>기기변경·해지된 공기계</small></button>
-      <button class="btn" type="button" data-pick="sealed">미해지폰<small>현재 개통 중인 기기</small></button>
-      <button class="btn" type="button" data-pick="preact">가개통<small>통신사 개통 후 미사용</small></button>
-      <button class="btn" type="button" data-pick="unopened">자급제 미개봉<small>제조사 구입 후 미개봉</small></button>
-      <button class="btn sub" type="button" data-pick="mvno">후불 알뜰폰</button>
-      <button class="btn sub" type="button" data-pick="prepaid">선불폰</button>
+    <!-- v5.27: 첫 화면 = 오늘 온 이유 → (팔러 왔어요: 판매자 정보) → 직원이 서류 보낼 때까지 대기 -->
+    <div class="wst" id="wWhy">
+      <div class="wq">오늘 어떤 일로 오셨어요?</div>
+      <div class="kpick k3">
+        <button class="btn" type="button" data-want="sell">휴대폰 팔러 왔어요<small>중고폰 매입</small></button>
+        <button class="btn" type="button" data-want="buy">휴대폰 사러 왔어요<small>중고폰·새 폰 구입</small></button>
+        <button class="btn" type="button" data-want="open">개통하러 왔어요<small>알뜰폰·선불폰</small></button>
+      </div>
+    </div>
+    <div class="wst hide" id="wHold">
+      <div class="whold"><div class="wdots"><i></i><i></i><i></i></div>
+        <b><span class="nw">직원이 서류를</span> <span class="nw">준비하고 있어요</span></b>
+        <p id="wHoldP"><span class="nw">잠시만 기다려 주세요.</span><br><span class="nw">준비되면 이 화면에 바로 떠요.</span></p></div>
+      <button class="btn gray wback" id="wBack2" type="button">◀ 이전으로</button>
     </div>
     <div class="mode hide" id="cMode" style="margin-top:8px"></div>
     <div class="authwarn hide" id="authWarnT">[직원] 이 태블릿이 로그인되어 있지 않아요. 아래 [직원] 로그인을 눌러 주세요.</div>
@@ -2435,12 +2477,15 @@ function salePays(){return [].filter.call($('slPay').children,function(b){return
 function payTxt(a){return (a||[]).filter(function(x){return PAYS.indexOf(x)>=0;}).join(' · ');}
 var STOPSUB={used:'중고폰 매매계약서 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'후불 알뜰폰 개통 서류 — 통신사·요금제 선택 → 태블릿으로 보내기',prepaid:'선불폰 개통 서류 — 선불 통신사·요금제 선택 → 태블릿으로 보내기',sale_used:'중고폰 판매 구매 내역서 — UPM 판매 출고 엑셀 붙여넣기 → 손님·결제 → 태블릿으로 보내기',sale_new:'새 폰(가개통·미개봉) 판매 구매 내역서 — UPM 판매 출고 엑셀 붙여넣기 → 손님·결제 → 태블릿으로 보내기'};
 var PASTE_PH0=null;
+/* v5.27: 큰 탭(매입·개통·판매)과 기본 칩 */
+var KGDEF={buy:'used',open:'mvno',sale:'sale_used'};function KGRP(k){return isSale(k)?'sale':(isMv(k)?'open':'buy');}
 function setStaffKind(k){var wasS=isSale(SK),nowS=isSale(k);
   /* v5.26: 매입 표와 판매 표는 칸 뜻이 달라요(차감항목 ↔ 판매가) — 오가면 기기 목록을 비움 */
   if(wasS!==nowS&&realP(P).length&&!setStaffKind._ok){confirmBox((nowS?'판매':'매입·개통')+' 서류로 바꾸면 지금 넣은 기기 '+realP(P).length+'대가 지워져요. 바꿀까요?',function(){P=[];setStaffKind._ok=1;try{setStaffKind(k);}finally{setStaffKind._ok=0;}});return;}
   if(wasS!==nowS){P=[];if($('pmsg'))$('pmsg').textContent='';}
   SK=k;$('staff').setAttribute('data-k',k);if(isMv(k)&&$('mvC'))mvCarOpts();
-  [].forEach.call($('kTabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
+  var kg=KGRP(k);[].forEach.call($('kTabs').querySelectorAll('[data-g]'),function(b){var g=b.getAttribute('data-g');if(b.classList.contains('ksub'))b.classList.toggle('hide',g!==kg);else b.classList.toggle('on',g===kg);});
+  [].forEach.call($('kTabs').querySelectorAll('[data-k]'),function(b){var bk=b.getAttribute('data-k'),on=bk===k;b.classList.toggle('on',on);b.classList.toggle('kx',on&&KGDEF[kg]!==bk);});
   $('sTopSub').textContent=($('staff')&&$('staff').classList.contains('pmode'))?String(STOPSUB[k]).replace(/UPM 출고 엑셀 붙여넣기|UPM 붙여넣기/g,'기기 추가'):STOPSUB[k];
   $('c4h').textContent=isMv(k)?'2. 개통 정보 · 보내기':'4. 계약 정보';
   $('sDateL').textContent=isMv(k)?'개통일자':'거래일자';
@@ -2496,9 +2541,11 @@ function tabStatShow(){var el=$('tabStat'),o=tabStatV,t,warn=false;
   else if(!o||!o.ts)t='태블릿: 신호 없음 (꺼져 있거나 아직 안 열림)';
   else{var age=Date.now()-o.ts;
     if(age>3*60000)t='태블릿: 마지막 신호 '+Math.round(age/60000)+'분 전';
-    else if(!o.s||!KN[o.k])t='태블릿: 서류 고르는 화면 (대기 중)';
-    else{t='태블릿: '+KN[o.k]+' '+stepLabel(o.k,+o.s);if(o.k!==SK&&o.s!==DONE){t+=' — 지금 고른 서류와 달라요';warn=true;}}}
-  el.textContent=t;el.classList.toggle('warn',warn);}
+    else if(/^pre_/.test(o.k)){var wt={sell:'팔러 왔어요',buy:'사러 왔어요',open:'개통하러 왔어요'}[String(o.k).slice(4)];
+      t=o.k==='pre_sellinfo'?'태블릿: «손님 판매자 정보 입력 중» «(팔러 왔어요)»':'태블릿: «손님 대기 중»'+(wt?' «('+wt+')»':'');}
+    else if(!o.s||!KN[o.k])t='태블릿: 첫 화면 (대기 중)';
+    else{t='태블릿: «'+KN[o.k]+'» «'+stepLabel(o.k,+o.s)+'»';if(o.k!==SK&&o.s!==DONE){t+=' «— 지금 고른 서류와 달라요»';warn=true;}}}
+  el.innerHTML=nwc(esc(t));el.classList.toggle('warn',warn);}
 function tabStatPoll(){Transport.getStatus().then(function(o){tabStatErr=false;tabStatV=o;tabStatShow();},function(){tabStatErr=true;tabStatShow();});}
 var PRE_IDS={n:'pN',b:'pB',ph:'pPh',c:'pC',bk:'pBk',ac:'pAc',dp:'pDp',us:'pUs',un:'pUn',ub:'pUb',up:'pUp',ur:'pUr',hn:'pHn',hr:'pHr',hw:'pHw',gr:'pGr',gn:'pGn',gp:'pGp',gh:'pGh',gs:'pGs'};
 function collectPre(){ // 대신 입력 → 짧은 키 객체 (비어 있으면 null)
@@ -2568,7 +2615,7 @@ function staffInit(){
   ['pB','pUb','pAc'].forEach(function(id){$(id).addEventListener('input',function(){this.value=digits(this.value);});});
   $('bPw').onclick=pwDialog;$('bPwM').onclick=pwDialog;
   /* v3.0: 서류 종류 탭 */
-  $('kTabs').onclick=function(e){var b=e.target.closest('[data-k]');if(b)setStaffKind(b.getAttribute('data-k'));};
+  $('kTabs').onclick=function(e){var b=e.target.closest('#kTabs [data-k]');if(b){setStaffKind(b.getAttribute('data-k'));return;}var g=e.target.closest('.kg [data-g]');if(g){var gg=g.getAttribute('data-g');if(KGRP(SK)!==gg)setStaffKind(KGDEF[gg]);}};
   mvCarOpts();
   $('mvC').onchange=function(){mvPlanOpts();mvFeeUi(true);mvPrevUpd();};
   $('mvUC').onclick=function(e){var b=e.target.closest('[data-u]');if(!b)return;mvUK=+b.getAttribute('data-u');$('mvUA').value=won(MV_USIM[mvUK][1]);mvFeeUi();mvPrevUpd();};
@@ -3427,6 +3474,9 @@ function isTabletUrl(){return /^#tablet/.test(location.hash)||/[?&]mode=tablet/.
 /* ---------- 손님 화면 ---------- */
 var D=null,C=null,previewOnly=false,outBlob=null,outUrl=null,outName='',step=0,curId=null,isTablet=false,custReady=false;
 var NSTEP=5;
+/* v5.27: 첫 화면 상태 — st: why(온 이유) · hold(서류 기다림), want: sell·buy·open
+   preSell: '팔러 왔어요' 판매자 정보 입력 중(직원 서류 오기 전) · preFill: 미리 적은 판매자 정보로 서류가 열림 */
+var W={st:'why',want:'',info:false},preSell=false,preFill=false;
 function secOf(n){return KSTEPS[KIND][n-1]||'';}
 function idxOf(sec){return KSTEPS[KIND].indexOf(sec)+1;}
 function blankC(){return {cf:[],cfr:false,us:'',u:{},hd:false,h:{},g:{},relAuto:false};}
@@ -3710,6 +3760,7 @@ function custInit(){
   bind('mvNameT',function(e){C.name=e.value.trim();},['mname']);
   bind('mvPhoneT',function(e){e.value=fmtPhone(e.value);C.phone=e.value;},['mphone']);
   [].forEach.call(document.querySelectorAll('[data-pick]'),function(b){b.onclick=function(){startBlank(b.getAttribute('data-pick'));};});
+  wInit();
   $('bKind').onclick=function(){
     if(previewOnly){toast('미리보기에서는 바꿀 수 없어요');return;}
     if(D){toast('직원이 보낸 서류예요. 다른 서류는 PC에서 다시 보내 주세요',4000);return;}
@@ -3760,7 +3811,9 @@ function showStep(n){
   $('prog').innerHTML=inF&&NSTEP>1?pr:'';
   $('stepTxt').textContent=inF?(NSTEP>1?n+'/'+NSTEP+' · ':'')+secName(KIND,sec):(n===DONE?'완료':''); /* v5.26: 한 단계(구매 내역서)는 1/1 표시 없이 */
   try{var tg=document.querySelector('#cust .top [data-tghost]');if(tg)tg.style.visibility=((inF&&(sec==='info'||sec==='hand')&&(!isRemote||(D&&D.t)))||(sec==='preview'&&(!D||D._ex)&&!isRemote&&TEST.cust()))?'visible':'hidden';}catch(e){}
-  $('custTitle').textContent=n===0?'세모폰 전자서류':KTITLE[KIND];
+  $('custTitle').textContent=n===0?'세모폰 전자서류':(preSell?'휴대폰 판매':KTITLE[KIND]);
+  if(preSell&&inF){$('prog').innerHTML='';$('stepTxt').textContent='판매자 정보';var no=document.querySelector('.stp[data-sec="info"] .sh .no');if(no)no.textContent='';}
+  show('infoPre',preFill&&sec==='info');
   if(sec==='preview'||sec==='sign'){if(sec==='sign'&&!cvOpen)PVZ=1;renderPreview();}
   if(sec==='receipt')renderReceipt();
   if(sec==='sign')setTimeout(SIG.size,0);
@@ -3817,16 +3870,26 @@ function tAuto(){if(tAutoRun)return;tAutoRun=true;tEnsureD();tFill();
         toast(idw?'🧪 신분증 단계에서 멈췄어요. 촬영하거나 예시 이미지를 넣어 주세요':'🧪 이 단계에서 멈췄어요. 빠진 곳을 확인해 주세요',5000);return;}loop();},350);},350);})();}
 function next(){
   if(step>=idxOf('preview')&&step<=NSTEP&&!D){toast(isMv(KIND)?'직원이 PC에서 개통 정보를 보내면 넘어갈 수 있어요':'직원이 PC에서 기기 정보를 보내면 넘어갈 수 있어요',4000);return;}
-  if(step>=1&&step<NSTEP){if(!validateStep(step))return;go(step+1);return;}
+  if(preSell&&secOf(step)==='info'){if(!validateStep(step))return;preSellDone();return;}
+  if(step>=1&&step<NSTEP){if(!validateStep(step))return;
+    /* v5.27: 첫 화면에서 판매자 정보를 다 적었으면 ② 정보는 건너뛰고(뒤로 가면 볼 수 있음) ③으로, 빠진 칸이 있으면 ②의 그 칸으로 */
+    if(preFill&&secOf(step)==='notice'&&secOf(step+1)==='info'){var ii=step+1;
+      if(validateStep(ii,true)&&secOf(ii+1)){try{history.pushState({ef:ii,id:sess},'');}catch(e){}go(ii+1);return;}
+      go(ii);infoFocus();return;}
+    go(step+1);return;}
   if(step===NSTEP)finish();}
 /* v3.0: 태블릿 → PC 상태 알림 (서류 종류·단계만) */
 var lastStat='';
-function pushStatus(force){if(!isTablet||previewOnly)return;var k=step===0?'none':KIND,key=k+'/'+step;if(!force&&key===lastStat)return;lastStat=key;
-  Transport.putStatus({k:k,s:step,ts:Date.now()}).catch(function(){});}
+function pushStatus(force){if(!isTablet||previewOnly||isRemote)return;var k=step===0?'none':KIND,s0=step;
+  /* v5.27: 첫 화면 단계 — pre_sellinfo(팔러 왔어요: 판매자 정보 입력) · pre_sell/buy/open(직원 서류 기다림). 기존 k 칸만 씀(규칙 그대로) */
+  if(preSell){k='pre_sellinfo';s0=0;}else if(step===0&&W.st==='hold'){k='pre_'+(W.want||'wait');}
+  var o={k:k,s:s0,ts:Date.now()},key=k+'/'+s0;if(!force&&key===lastStat)return;lastStat=key;
+  Transport.putStatus(o).catch(function(){});}
 function prev(){if(step<=1){toast('첫 단계예요');return;}history.back();}
 function onPop(e){
   if(!isTablet&&!previewOnly&&!isRemote)return;
   var st=e.state||{};
+  if(preSell){preSellBack();return;}
   if(step===0){history.pushState({ef:0,id:null},'');return;}
   if(isRemote&&step===DONE){history.pushState({ef:DONE,id:sess},'');return;}
   if(st.id!==sess||typeof st.ef!=='number'||st.ef<1){history.pushState({ef:step,id:sess},'');if(step===1)toast('첫 단계예요');return;}
@@ -4463,6 +4526,7 @@ function applyPre(pre,onlyEmpty){
     if(pre.gh&&(!onlyEmpty||!C.g.how)){C.g.how=pre.gh;C.g.time=pre.gt||hm(new Date());}putC(C.g,'staff','staffEtc',pre.gs,STAFF_G,ETC2);}
   syncUI();}
 function resetForm(){
+  preFill=false;
   faceIdBlob=null;if($('faceUp'))$('faceUp').textContent='';if($('bSaveFb'))$('bSaveFb').classList.add('hide');
   if($('paidBox'))$('paidBox').classList.add('hide');
   PVZ=1;
@@ -4483,6 +4547,7 @@ function newDoc(){window.__tOnce=false;timerStop();resetForm();D=null;curId=null
   showWait();}
 /* v3.0: 태블릿 첫 화면 = 서류 고르기. PC에서 보내면 그 서류로 자동으로 열려요 */
 function showWait(){timerStop();resetForm();D=null;curId=null;
+  wReset();
   $('cust').classList.remove('hide');$('staff').classList.add('hide');$('cMode').textContent=Transport.mode;var wf=document.querySelector('#cWait .wfoot');if(wf)wf.title=Transport.mode;pwRefresh();
   showStep(0);
   try{history.replaceState({ef:0,id:null},'');}catch(e){}
@@ -4499,16 +4564,55 @@ function loadPre(v){
   if(!Crypt.pw())return Promise.resolve({pre:null,msg:'[직원] 이 태블릿에 매장 비밀번호가 설정되지 않아 PC에서 보낸 손님 정보를 열 수 없어요. 서류 고르는 화면의 [설정]에서 PC와 같은 비밀번호를 넣어 주세요.'});
   return Crypt.dec(v.x,v.id).then(function(o){return {pre:o,msg:''};},function(){return {pre:null,msg:'[직원] 매장 비밀번호가 PC와 달라요 — PC에서 보낸 손님 정보를 열 수 없어요. 서류 고르는 화면에서 비밀번호를 PC와 같게 맞춰 주세요.'};});}
 function mkD(v){var o={id:v.id,ts:v.ts,k:v.k||'used',d:v.d,m:v.m,r:v.r,p:realP(v.p)};['sd','sa','mc','mp','mj','mu','fj','fu','fua','pay'].forEach(function(k){if(v[k]!==undefined)o[k]=v[k];});if(o.sd!==undefined)o.sd=String(o.sd||'').replace(/\D/g,'').slice(0,8);if(v.t||(isTablet&&!isRemote&&TEST.on()))o.t=1;return o;}
-function openCustomer(data,pre,msg){
+function openCustomer(data,pre,msg,keep){
+  preSell=false;document.body.classList.remove('presell');
   setKind(data.k||'used');
   D=mkD(data);curId=data.id;$('staff').classList.add('hide');$('cust').classList.remove('hide');
   if(!custReady){custInit();custReady=true;}
-  resetForm();applyPre(pre,false);if(isMv(KIND))C.mvNeed=!C.name||!C.phone;banner(msg||'');sess=Date.now();
+  resetForm();applyPre(pre,false);if(keep)mergeKeep(keep);if(isMv(KIND))C.mvNeed=!C.name||!C.phone;banner(msg||'');sess=Date.now();
   refreshDyn();
   if(!isRemote)timerStart();
   try{if(history.state&&history.state.ef===0)history.replaceState({ef:1,id:sess},'');else history.pushState({ef:1,id:sess},'');}catch(e){}
   showStep(1);
 }
+/* v5.27: 손님이 첫 화면에서 미리 적은 것 — PC가 보낸 값이 있으면 PC 값, 비어 있으면 손님 값 */
+function keepSnap(){if(isRemote||!C)return null;var k;try{k=JSON.parse(JSON.stringify(C));}catch(e){return null;}
+  k._sell=W.want==='sell'||preSell;k._done=!!W.info&&!preSell;return k;}
+function mergeKeep(K){if(!K)return;
+  if(!C.name&&K.name)C.name=K.name;
+  if(!C.phone&&K.phone&&vMobile(K.phone))C.phone=K.phone;
+  if(isBuy(KIND)&&K._sell){
+    if(!C.birth&&K.birth)C.birth=K.birth;
+    if(!C.bank&&K.bank){C.bank=K.bank;C.bankEtc=K.bankEtc||'';}
+    if(!C.acct&&K.acct)C.acct=K.acct;
+    if(!C.dep&&K.dep)C.dep=K.dep;
+    if(!C.us&&K.us){C.us=K.us;C.u=K.u||{};C.relAuto=!!K.relAuto;}
+    if(!C.hd&&K.hd){C.hd=true;C.h=K.h||{};}
+    if(!(C.g&&C.g.on)&&K.g&&K.g.on)C.g=K.g;
+    preFill=!!K._done;}
+  syncUI();}
+function wSet(st){W.st=st;$('wWhy').classList.toggle('hide',st!=='why');$('wHold').classList.toggle('hide',st!=='hold');
+  if(st==='hold')$('wBack2').textContent=W.want==='sell'?'◀ 적은 내용 고치기':'◀ 이전으로';
+  pushStatus(true);}
+function wReset(){W={st:'why',want:'',info:false};preSell=false;document.body.classList.remove('presell');if($('wWhy'))wSet('why');}
+function wInit(){
+  [].forEach.call(document.querySelectorAll('#wWhy [data-want]'),function(b){b.onclick=function(){W.want=b.getAttribute('data-want');
+    if(W.want==='sell'){preSellStart();return;}
+    W.info=false;wSet('hold');if(!tInt)timerStart();window.scrollTo(0,0);Transport.get().then(onPending,function(){});};});
+  $('wBack2').onclick=function(){if(W.want==='sell'){preSellStart();return;}W.want='';timerStop();wSet('why');};}
+/* '팔러 왔어요' — 4가지 매입 서류에 공통인 판매자 정보만 먼저 (서류 종류는 직원이 보낼 때 정해짐) */
+function preSellStart(){setKind('used');D=null;curId=null;preSell=true;W.info=false;document.body.classList.add('presell');
+  syncUI();clearMarks();sess=Date.now();
+  try{history.pushState({ef:idxOf('info'),id:sess},'');}catch(e){}
+  showStep(idxOf('info'));}
+function preSellBack(){preSell=false;document.body.classList.remove('presell');showStep(0);W.want='';timerStop();wSet('why');try{history.replaceState({ef:0,id:null},'');}catch(e){}}
+function preSellDone(){preSell=false;document.body.classList.remove('presell');W.info=true;showStep(0);wSet('hold');
+  try{history.replaceState({ef:0,id:null},'');}catch(e){}Transport.get().then(onPending,function(){});}
+/* 미리 적은 정보로 열린 서류: ② 정보 화면에서 아직 빈 첫 칸으로 */
+function infoFocus(){setTimeout(function(){var first=null;
+  Object.keys(FLD).forEach(function(k){var f=FLD[k];if(f.s!=='info'||!vis(k)||!f.chk())return;var w=fw(k);if(!w||w.offsetParent===null)return;
+    if(!first||(first.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_PRECEDING))first=w;});
+  if(first)first.scrollIntoView({block:'center',behavior:'smooth'});},80);}
 /* 다른 종류로 보내면 PC가 이겨요: 종류를 바꾸고, 겹치는 손님 정보는 두고, ①부터 다시 */
 function switchKind(k){var keep=C;setKind(k);C=blankC();
   ['name','birth','phone','carrier','bank','bankEtc','acct','dep','us','u','hd','h','g','relAuto','addr','buy'].forEach(function(x){if(keep[x]!==undefined)C[x]=keep[x];});
@@ -4534,7 +4638,7 @@ function onPending(v){
   if(v&&(v.st||doneIds[v.id]))return; // 완료·시간초과된 서류
   if(v&&!D&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
   if(!v||opening)return;
-  if(step===0){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0)return;openCustomer(v,r.pre,r.msg);toast('새 서류가 왔어요 ('+KN[v.k||'used']+')');},function(){opening=false;});return;}
+  if(step===0||preSell){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0&&!preSell)return;openCustomer(v,r.pre,r.msg,keepSnap());toast('새 서류가 왔어요 ('+KN[v.k||'used']+')');},function(){opening=false;});return;}
   if(step<1||step>NSTEP)return; // 완료 화면: [새 서류]를 누르면 열려요
   if(!D){opening=true;loadPre(v).then(function(r){opening=false;if(D||step<1||step>NSTEP)return;attach(v,r,false);},function(){opening=false;});return;}
   if(v.id!==curId){opening=true;loadPre(v).then(function(r){opening=false;if(step<1||step>NSTEP)return;attach(v,r,true);},function(){opening=false;});}

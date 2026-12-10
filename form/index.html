@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.28.1</title>
+<title>세모폰 전자서류 v5.28.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -342,6 +342,7 @@ input,select,textarea{font:inherit;color:inherit}
 /* v5.28.1 복원 신청 내용 칩 — 글자가 안 잘리게 칸 너비를 글자에 맞춰 자동으로 */
 .chips.rsc{grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr))}
 #cust .chips.rsc .chip{min-height:58px;white-space:normal;word-break:keep-all;line-height:1.25;overflow:visible;text-overflow:clip}
+.rsos{margin-top:10px;padding:10px 14px;border-radius:10px;background:#fff4e5;color:#b45309;font-weight:700;font-size:clamp(15px,4vw,18px);line-height:1.4;word-break:keep-all} /* v5.28.2 */
 .chips.rsc .chip small{display:block;font-size:.78em;font-weight:600;color:#888;margin-top:1px}.chips.rsc .chip.on small{color:inherit;opacity:.85}
 .rsch small{font-size:15px;font-weight:600;color:#888;margin-left:6px;white-space:nowrap}
 @media (max-width:520px){.rsch small{display:block;margin:4px 0 0}}
@@ -1465,7 +1466,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <!-- v5.28.1 신청 내용 — 손님이 고름 (직원이 미리 고른 건 골라진 채로 보이고 바꿀 수 있어요) -->
       <div class="h3 rsch">신청 내용 <small id="rsPreTip" class="hide">직원이 미리 골라 둔 것도 바꿀 수 있어요</small></div>
       <div class="fld" id="f_rit"><div class="q"><span class="req">*</span> 복구 항목 <small>여러 개 고를 수 있어요</small></div><div class="chips rsc" id="cRsIt"></div><div class="err"></div></div>
-      <div class="fld" id="f_rmed"><div class="q">복원 매체 <small><span class="nw">데이터를 받을 곳</span> · <span class="nw">이메일 발송은 안 돼요</span></small></div><div class="chips rsc" id="cRsMed"></div></div>
+      <div class="fld" id="f_rmed"><div class="q">복원 매체 <small><span class="nw">데이터를 받을 곳</span> · <span class="nw">이메일 발송은 안 돼요</span></small></div><div class="chips rsc" id="cRsMed"></div><div class="rsos hide" id="rsOsTip"><span class="nw">운영체제가 달라</span> <span class="nw">추가 비용이 있어요</span> <span class="nw">(직원 안내)</span></div></div>
       <div class="fld" id="f_rold"><div class="q">기존 단말 <small>복원 뒤 원래 폰은요?</small></div><div class="chips rsc" id="cRsOld"></div></div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
@@ -1880,15 +1881,19 @@ NOTICES.restore=[
   {r:0,t:'«사진·동영상·연락처,» «문자·메모·음성메모,» «앱 내 기록은» «옮길 수 있습니다.»\n«카카오톡처럼 한 기기만» «로그인되는 앱의 대화는» «대부분 복원이 어렵습니다.»',
     pt:'«사진·동영상·연락처, 문자·메모·음성메모, 앱 내 기록은 옮길 수 있습니다.» «카카오톡처럼 한 기기만 로그인되는 앱의 대화는 대부분 복원이 어렵습니다.»'}];
 /* 직원이 PC에서 고르는 칸 (시트 '단말기 정보'·'신청 내용') */
-var RS_SYM=['파손','침수','전원 불량','기타'],RS_REP=['없음','있음'],RS_IT=['전체','기본','카카오톡','보안폴더(2만 추가)'],RS_MED=['타 휴대폰','SD 메모리','USB','휴대폰 임대','메모리 임대'],RS_OLD=['초기화 후 매입','초기화 후 반송','초기화 없이 반송'];
+var RS_SYM=['파손','침수','전원 불량','기타'],RS_REP=['없음','있음'],RS_IT=['전체','기본','카카오톡','보안폴더(2만 추가)'],RS_MED=['다른 폰(아이폰)','다른 폰(안드로이드)','SD 메모리','USB','휴대폰 임대','메모리 임대'],RS_OLD=['초기화 후 매입','초기화 후 반송','초기화 없이 반송'];
 var RS_KEYS={sym:RS_SYM,it:RS_IT},RS_ONE={rep:RS_REP,med:RS_MED,old:RS_OLD};
 function rsClean(o){if(!o||typeof o!=='object')return null;var r={};
   Object.keys(RS_KEYS).forEach(function(k){var a=o[k];if(a&&a.filter){a=a.filter(function(x){return RS_KEYS[k].indexOf(x)>=0;});if(a.length)r[k]=a;}});
-  Object.keys(RS_ONE).forEach(function(k){if(RS_ONE[k].indexOf(o[k])>=0)r[k]=o[k];});
+  Object.keys(RS_ONE).forEach(function(k){if(RS_ONE[k].indexOf(o[k])>=0||(k==='med'&&o[k]==='타 휴대폰'))r[k]=o[k];}); /* v5.28.2: 예전 값 '타 휴대폰'도 살려 둠 */
   ['sx','cost'].forEach(function(k){var v=String(o[k]==null?'':o[k]).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,60);if(v)r[k]=v;});
   return r;}
 function rsWon(v){v=String(v||'').trim();return /^\d[\d,]*$/.test(v)?won(digits(v))+'원':v;}
 function isIphoneName(n){return /아이폰|iphone/i.test(String(n||''));}
+/* v5.28.2 복원 매체 — 다른 폰(아이폰/안드로이드). 원래 폰 OS는 모델명으로: 아이폰·iPhone·i15 같은 이름 = iOS, 나머지 = 안드로이드 */
+function rsMedLbl(v){return v==='타 휴대폰'?'다른 폰':v;}
+function rsOsDiff(model,med){var tg=med==='다른 폰(아이폰)'?'i':med==='다른 폰(안드로이드)'?'a':'';if(!tg)return false;var src=/아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(model||''))?'i':'a';return src!==tg;}
+var RS_OS_NOTE='운영체제 변경 — 추가 비용(직원 안내)';
 NOTICES.prepaid=[
   {r:1,t:'«본 알뜰폰 서비스는» «SK·KT·LG 통신망을 이용하는 서비스로,»\n«통신3사의 서비스가 아니에요.»\n«따라서 통신결합할인, 멤버십 혜택 등을» «제공하지 않으며,»\n«일부 부가서비스에 차이가 있어요.»'},
   {r:1,t:'요금제 상향 변경은 언제든 가능해요.\n불필요한 고액 요금제 가입은 피해 주세요.'},
@@ -2438,7 +2443,7 @@ function contractRestore(D,c,sig,stamp){
    '<tr><td class="k">패턴·비밀번호'+(ip?'<br>iCloud':'')+'</td><td class="v2" style="font-size:13px">'+lk+'</td></tr></table></div></div>';
   H+='<div class="sec"><div class="lb">신청<br>내용</div><div class="bd"><table class="kv"><colgroup><col style="width:96px"><col></colgroup>'+
    '<tr><td class="k">복구 항목</td><td class="ck">'+rsCk(RS_IT,rs.it||[])+'</td></tr>'+
-   '<tr><td class="k">복원 매체</td><td class="ck">'+rsCk(RS_MED,rs.med||'')+'&nbsp;&nbsp;&nbsp; <span class="nw gray">※ 이메일 발송 불가</span></td></tr>'+
+   '<tr><td class="k">복원 매체</td><td class="ck">'+(rs.med==='타 휴대폰'?rsCk(['다른 폰'].concat(RS_MED.slice(2)),'다른 폰'):rsCk(RS_MED,rs.med||''))+'<br><span class="nw gray">※ 이메일 발송 불가</span>'+(rsOsDiff(dv.name,rs.med)?'&nbsp;&nbsp;&nbsp; <b class="nw" style="color:#111">'+esc(RS_OS_NOTE)+'</b>':'')+'</td></tr>'+ /* v5.28.2: 칸이 넘치지 않게 2줄 */
    '<tr><td class="k">기존 단말</td><td class="ck">'+rsCk(RS_OLD,rs.old||'')+'</td></tr>'+
    '<tr><td class="k">예상 비용</td><td class="v2"><b>'+esc(rsWon(rs.cost))+'</b>'+(rs.cost?' &nbsp;':'')+'<span class="gray nw">(복원 실패 시 비용 없음 · 레벨4 제외)</span></td></tr>'+
    (D.r?'<tr><td class="k">비고</td><td class="v2">'+segNw(D.r,16)+'</td></tr>':'')+
@@ -2466,7 +2471,7 @@ function renderRsSum(el){var rs=rsView(D,C),dv=rsDev(D),m=[];
   if(rs.sym&&rs.sym.length)m.push(['고장 원인',rs.sym.map(function(x){return '<span class="nw">'+esc(x)+'</span>';}).join(' · ')]);
   if(rs.sx)m.push(['증상',segNw(rs.sx,12)]);
   if(rs.it&&rs.it.length)m.push(['복구 항목',rs.it.map(function(x){return '<span class="nw">'+esc(x)+'</span>';}).join(' · ')]);
-  if(rs.med)m.push(['복원 매체','<span class="nw">'+esc(rs.med)+'</span>']);
+  if(rs.med)m.push(['복원 매체','<span class="nw">'+esc(rsMedLbl(rs.med))+'</span>'+(rsOsDiff(dv.name,rs.med)?'<br><span class="nw" style="color:#c2410c">'+esc(RS_OS_NOTE)+'</span>':'')]);
   if(rs.old)m.push(['기존 단말','<span class="nw">'+esc(rs.old)+'</span>']);
   var H='<div class="psum"><div class="ph">복원 신청 내용</div><div class="pi"><div class="pn">'+esc(dv.short||'(모델명 없음)')+'</div>'+(m.length?'<div class="pm">'+m.map(function(v){return '<b>'+v[0]+'</b><span>'+v[1]+'</span>';}).join('')+'</div>':'')+'</div>'+
     '<div class="pt"><span>예상 비용</span><em>'+(rs.cost?esc(rsWon(rs.cost)):'<small style="font-size:.7em;color:#777">직원이 안내해요</small>')+'</em></div>'+
@@ -3818,7 +3823,7 @@ function rsView(D,c){var r={},s=(D&&D.rs)||{};for(var k in s)r[k]=s[k];var x=c&&
 function rsChipLbl(x){var m=/^(.+?)(\(.+\))$/.exec(x);return m?esc(m[1])+'<small>'+esc(m[2])+'</small>':esc(x);}
 function rsChipsSync(){if(!isRestore(KIND)||!$('cRsIt'))return;var r=rsC();
   [].forEach.call($('cRsIt').children,function(b){b.classList.toggle('on',r.it.indexOf(b.getAttribute('data-v'))>=0);});
-  setChip($('cRsMed'),r.med);setChip($('cRsOld'),r.old);$('rsPreTip').classList.toggle('hide',!C.rsPre);}
+  setChip($('cRsMed'),r.med);setChip($('cRsOld'),r.old);$('rsPreTip').classList.toggle('hide',!C.rsPre);$('rsOsTip').classList.toggle('hide',!rsOsDiff(rsDev(D).name,r.med));}
 function rsIphone(){return isRestore(KIND)&&!!D&&isIphoneName(rsDev(D).name);}
 /* 3×3 패턴 입력 — 끌어서 그리기 + 점 하나씩 누르기, 건너뛴 가운데 점은 자동 포함(안드로이드 규칙) */
 var LP=(function(){var seq=[],el=null,svg=null,live=null,drag=false,pid=null,got=0,cb=null;

@@ -9,7 +9,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.24.13</title>
+<title>세모폰 전자서류 v5.24.14</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1140,7 +1140,7 @@ body.remote #idHd{color:var(--o)}
 
 <!-- ========== 손님 화면 ========== -->
 <div id="cust" class="hide">
-  <div class="top"><b id="custTitle">세모폰 전자서류</b><span class="stw" style="display:inline-flex;align-items:center;white-space:nowrap"><span id="stepTxt"></span><button type="button" class="tghost" data-tghost aria-hidden="true" tabindex="-1"></button></span><span class="prog" id="prog"></span><a class="ttel" href="tel:01048375447" aria-label="세모폰 전화 문의 010-4837-5447">📞 <span class="ttx">전화 문의</span></a></div>
+  <div class="top"><b id="custTitle">세모폰 전자서류</b><small class="verTag" id="custVer" style="margin-left:8px;color:inherit"></small><span class="stw" style="display:inline-flex;align-items:center;white-space:nowrap"><span id="stepTxt"></span><button type="button" class="tghost" data-tghost aria-hidden="true" tabindex="-1"></button></span><span class="prog" id="prog"></span><a class="ttel" href="tel:01048375447" aria-label="세모폰 전화 문의 010-4837-5447">📞 <span class="ttx">전화 문의</span></a></div>
   <div class="tband hide" id="tBand">🧪 테스트 모드 — 실제 서류가 아니에요</div>
   <div class="banner hide" id="pwBanner"></div>
   <div id="cForm">
@@ -4013,7 +4013,8 @@ function routeRemote(){
     var g=document.querySelector('#cDone .guide');if(g)g.classList.add('hide');$('rDone').classList.remove('hide');
     var h=document.querySelector('#cDone h2');if(h)h.classList.add('hide');})
   .catch(function(e){remoteClosed(e&&(e.message==='closed'||/HTTP 40[13]/.test(e.message||''))?CLOSED:'링크를 열 수 없어요. 인터넷 연결을 확인하거나 세모폰 010-4837-5447로 연락 주세요.');});}
-(function(){var m=/v\d+(\.\d+)+/.exec(document.title||'');if(m)[].forEach.call(document.querySelectorAll('.verTag'),function(e){e.textContent=m[0];});})();
+(function(){var m=/v\d+(\.\d+)+/.exec(document.title||'');if(m)[].forEach.call(document.querySelectorAll('.verTag'),function(e){e.textContent=m[0];});
+  /* v5.24.14: 태블릿 왼쪽 위 버전은 첫 화면(서류 고르기)에서만 */var t=document.getElementById('custTitle'),v=document.getElementById('custVer');if(t&&v&&window.MutationObserver){var f=function(){v.style.display=t.textContent.replace(/[\s\u00a0]/g,'')==='세모폰전자서류'?'':'none';};f();new MutationObserver(f).observe(t,{childList:true,characterData:true,subtree:true});}})();
 function route(){
   if(isRemoteUrl()){routeRemote();return;}
   if(!isTabletUrl()&&FA.on&&FA.user()&&!isStaffAcct()){try{history.replaceState(null,'','#tablet');}catch(e){location.hash='#tablet';}} /* v5.16: 태블릿 계정은 직원 화면 못 엶 */
